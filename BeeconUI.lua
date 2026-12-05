@@ -1910,6 +1910,27 @@ local GUI = New("ScreenGui", {
 Library.GUI = GUI
 ProtectGui(GUI)
 
+Library.ScaleMode = "Auto"
+
+function Library.GetUIScale()
+	local w = Library.Window
+	if w and w.UIScale and typeof(w.UIScale.Scale) == "number" and w.UIScale.Scale > 0.05 then
+		return w.UIScale.Scale
+	end
+	return 1
+end
+
+function Library:SetUIScale(modeOrScale)
+	if modeOrScale == nil then
+		Library.ScaleMode = "Auto"
+	else
+		Library.ScaleMode = modeOrScale
+	end
+	if Library.Window and Library.Window.ApplyResponsiveScale then
+		Library.Window.ApplyResponsiveScale(true)
+	end
+end
+
 function Library:SafeCallback(Function, ...)
 	if not Function then
 		return
@@ -2733,7 +2754,8 @@ Components.Section = (function()
 		})
 
 		local function updateSize()
-			local contentY = Section.Layout.AbsoluteContentSize.Y
+			local scale = Library.GetUIScale and Library.GetUIScale() or 1
+			local contentY = math.ceil(Section.Layout.AbsoluteContentSize.Y / scale)
 			Section.Container.Size = UDim2.new(1, -12, 0, contentY)
 			if Section.Collapsed then
 				Section.Container.Visible = false
@@ -2850,10 +2872,11 @@ Components.Tab = (function()
 	end
 
 	function TabModule:GetCurrentTabPos()
+		local scale = Library.GetUIScale and Library.GetUIScale() or 1
 		local TabHolderPos = TabModule.Window.TabHolder.AbsolutePosition.Y
 		local TabPos = TabModule.Tabs[TabModule.SelectedTab].Frame.AbsolutePosition.Y
 
-		return TabPos - TabHolderPos
+		return (TabPos - TabHolderPos) / scale
 	end
 
 	function TabModule:New(Title, Icon, Parent)
@@ -3043,7 +3066,8 @@ Components.Tab = (function()
 		end)
 
 		Creator.AddSignal(ContainerLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
-			Tab.ContainerFrame.CanvasSize = UDim2.new(0, 0, 0, ContainerLayout.AbsoluteContentSize.Y + 2)
+			local scale = Library.GetUIScale and Library.GetUIScale() or 1
+			Tab.ContainerFrame.CanvasSize = UDim2.new(0, 0, 0, math.ceil(ContainerLayout.AbsoluteContentSize.Y / scale) + 2)
 		end)
 
 		Tab.Motor, Tab.SetTransparency = Creator.SpringMotor(0.96, Tab.Frame, "BackgroundTransparency")
@@ -3110,7 +3134,8 @@ Components.Tab = (function()
 				})
 
 				Creator.AddSignal(SubTabListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
-					self.SubTabHolder.CanvasSize = UDim2.new(0, SubTabListLayout.AbsoluteContentSize.X, 0, 40)
+					local scale = Library.GetUIScale and Library.GetUIScale() or 1
+					self.SubTabHolder.CanvasSize = UDim2.new(0, math.ceil(SubTabListLayout.AbsoluteContentSize.X / scale), 0, 40)
 				end)
 
 				local SubTabContainerHolder = New("Frame", {
@@ -3235,7 +3260,8 @@ Components.Tab = (function()
 
 			local SubTabLayout = SubTabContainer:FindFirstChild("UIListLayout")
 			Creator.AddSignal(SubTabLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
-				SubTabContainer.CanvasSize = UDim2.new(0, 0, 0, SubTabLayout.AbsoluteContentSize.Y + 2)
+				local scale = Library.GetUIScale and Library.GetUIScale() or 1
+				SubTabContainer.CanvasSize = UDim2.new(0, 0, 0, math.ceil(SubTabLayout.AbsoluteContentSize.Y / scale) + 2)
 			end)
 
 			local SubTabXMotor = Flipper.SingleMotor.new(0)
@@ -3350,7 +3376,8 @@ Components.Tab = (function()
 				Direction = 0
 			end
 
-			local ContainerSize = self.SubTabContainerHolder and self.SubTabContainerHolder.AbsoluteSize.X or 500
+			local scale = Library.GetUIScale and Library.GetUIScale() or 1
+			local ContainerSize = (self.SubTabContainerHolder and self.SubTabContainerHolder.AbsoluteSize.X / scale) or 500
 			local SlideDistance = math.min(ContainerSize * 0.15, 60)
 
 			self.SelectedSubTab = SubTabIndex
@@ -3522,7 +3549,8 @@ Components.Tab = (function()
 			Direction = 0
 		end
 		
-		local ContainerSize = Window.ContainerHolder and Window.ContainerHolder.AbsoluteSize.X or (Window.ContainerCanvas and Window.ContainerCanvas.AbsoluteSize.X or 500)
+		local scale = Library.GetUIScale and Library.GetUIScale() or 1
+		local ContainerSize = (Window.ContainerHolder and Window.ContainerHolder.AbsoluteSize.X / scale) or (Window.ContainerCanvas and Window.ContainerCanvas.AbsoluteSize.X / scale) or 500
 		local SlideDistance = math.min(ContainerSize * 0.15, 60)
 
 		TabModule.SelectedTab = Tab
@@ -3893,6 +3921,11 @@ Components.Notification = (function()
 	function Notification:Init(GUI)
 		Library.ActiveNotifications = Library.ActiveNotifications or {}
 
+		Notification.UIScale = New("UIScale", {
+			Scale = 1,
+		})
+		Library.NotificationUIScale = Notification.UIScale
+
 		Notification.Holder = New("Frame", {
 			Position = UDim2.new(1, -30, 1, -30),
 			Size = UDim2.new(0, 310, 1, -30),
@@ -3900,6 +3933,7 @@ Components.Notification = (function()
 			BackgroundTransparency = 1,
 			Parent = GUI,
 		}, {
+			Notification.UIScale,
 			New("UIListLayout", {
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
 				SortOrder = Enum.SortOrder.LayoutOrder,
@@ -3907,6 +3941,15 @@ Components.Notification = (function()
 				Padding = UDim.new(0, 20),
 			}),
 		})
+
+		Library._syncNotificationScale = function(winScale, isCompact)
+			if not Notification.Holder or not Notification.UIScale then return end
+			local ns = math.clamp(winScale or 1, 0.72, 1)
+			Notification.UIScale.Scale = ns
+			local pad = isCompact and -12 or -30
+			Notification.Holder.Position = UDim2.new(1, pad, 1, pad)
+			Notification.Holder.Size = UDim2.new(0, 310, 1 / ns, pad)
+		end
 	end
 
 	function Notification:New(Config)
@@ -4068,7 +4111,8 @@ Components.Notification = (function()
 		end
 
 		function NewNotification:Open()
-			local ContentSize = NewNotification.LabelHolder.AbsoluteSize.Y
+			local ns = (Notification.UIScale and Notification.UIScale.Scale > 0.05) and Notification.UIScale.Scale or 1
+			local ContentSize = math.ceil(NewNotification.LabelHolder.AbsoluteSize.Y / ns)
 			NewNotification.Holder.Size = UDim2.new(1, 0, 0, 58 + ContentSize)
 
 			RootMotor:setGoal({
@@ -4187,7 +4231,8 @@ Components.Textbox = (function()
 
 		local function Update()
 			local PADDING = 2
-			local Reveal = Textbox.Container.AbsoluteSize.X
+			local scale = Library.GetUIScale and Library.GetUIScale() or 1
+			local Reveal = Textbox.Container.AbsoluteSize.X / scale
 
 			if not Textbox.Input:IsFocused() or Textbox.Input.TextBounds.X <= Reveal - 2 * PADDING then
 				Textbox.Input.Position = UDim2.new(0, PADDING, 0, 0)
@@ -4438,17 +4483,80 @@ Components.Window = (function()
 
 	return function(Config)
 		local reqSize = Config.Size or UDim2.fromOffset(650, 445)
+		local reqW = reqSize.X.Offset
+		local reqH = reqSize.Y.Offset
+		local reqTabW = Config.TabWidth or 160
 		local vpInit = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
-		local initW = math.clamp(reqSize.X.Offset, 470, math.max(470, vpInit.X - 32))
-		local initH = math.clamp(reqSize.Y.Offset, 340, math.max(340, vpInit.Y - 44))
+
+		local function parseScaleMode(mode)
+			if mode == nil or mode == "Auto" then
+				return nil
+			end
+			if type(mode) == "number" then
+				return math.clamp(mode, 0.45, 1.25)
+			end
+			if type(mode) == "string" then
+				local num = tonumber((string.gsub(mode, "%%", "")))
+				if num then
+					if num > 3 then num = num / 100 end
+					return math.clamp(num, 0.45, 1.25)
+				end
+			end
+			return nil
+		end
+
+		local function computeResponsive(vp)
+			vp = vp or (Camera and Camera.ViewportSize) or Vector2.new(1280, 720)
+			local isTouchOnly = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+			local isCompact = Mobile or isTouchOnly or (vp.X > 0 and vp.X < 900) or (vp.Y > 0 and vp.Y < 540)
+			local isPortrait = vp.Y > vp.X and vp.X > 0
+			local targetW, targetH, targetTabW
+			if isCompact then
+				if isPortrait then
+					targetW = math.clamp(reqW, 440, 520)
+					targetH = math.clamp(reqH, 420, 520)
+					targetTabW = math.min(reqTabW, 130)
+				else
+					targetW = math.clamp(reqW, 540, 650)
+					targetH = math.clamp(reqH, 380, 440)
+					targetTabW = math.min(reqTabW, 138)
+				end
+			else
+				targetW = reqW
+				targetH = reqH
+				targetTabW = reqTabW
+			end
+
+			local padX = isCompact and 14 or 32
+			local padY = isCompact and 20 or 44
+			local availW = (vp.X > 0) and math.max(220, vp.X - padX) or targetW
+			local availH = (vp.Y > 0) and math.max(180, vp.Y - padY) or targetH
+			local fitScale = math.clamp(math.min(1, availW / targetW, availH / targetH), 0.45, 1.0)
+			local forced = parseScaleMode(Library.ScaleMode)
+			local finalScale = fitScale
+			if forced then
+				local maxAllowed = math.max(0.45, math.min(availW / targetW, availH / targetH))
+				finalScale = math.min(forced, math.max(1, maxAllowed))
+				if forced <= 1 then
+					finalScale = math.min(forced, maxAllowed)
+				end
+			end
+			return math.floor(targetW), math.floor(targetH), math.floor(targetTabW), finalScale, isCompact
+		end
+
+		local initW, initH, initTabW, initScale, initCompact = computeResponsive(vpInit)
 		local Window = {
 			Minimized = false,
 			Maximized = false,
-			Size = UDim2.fromOffset(math.floor(initW), math.floor(initH)),
+			Size = UDim2.fromOffset(initW, initH),
 			CurrentPos = 0,
-			TabWidth = 0,
+			TabWidth = initTabW,
 			Position = UDim2.fromOffset(0, 0),
 			DropdownsOutsideWindow = Config.DropdownsOutsideWindow == true,
+			UIScale = New("UIScale", { Scale = initScale }),
+			_reqSize = Vector2.new(reqW, reqH),
+			_reqTabWidth = reqTabW,
+			_isCompact = initCompact,
 			_searchIndex = {},
 			_tabsByIndex = {},
 		}
@@ -4463,24 +4571,16 @@ Components.Window = (function()
 
 		local function CenterWindow()
 			local vp = Camera.ViewportSize
-			if not Window.Maximized and vp.X > 0 and vp.Y > 0 then
-				local clampedW = math.clamp(Window.Size.X.Offset, 470, math.max(470, vp.X - 32))
-				local clampedH = math.clamp(Window.Size.Y.Offset, 340, math.max(340, vp.Y - 44))
-				if clampedW ~= Window.Size.X.Offset or clampedH ~= Window.Size.Y.Offset then
-					Window.Size = UDim2.fromOffset(math.floor(clampedW), math.floor(clampedH))
-					if Window.Root then
-						Window.Root.Size = Window.Size
-					end
-				end
-			end
-			local x = math.max(0, (vp.X - Window.Size.X.Offset) / 2)
-			local y = math.max(0, (vp.Y - Window.Size.Y.Offset) / 2)
+			local s = (Window.UIScale and Window.UIScale.Scale > 0.05) and Window.UIScale.Scale or 1
+			local visW = Window.Size.X.Offset * s
+			local visH = Window.Size.Y.Offset * s
+			local x = math.max(0, (vp.X - visW) / 2)
+			local y = math.max(0, (vp.Y - visH) / 2)
 			Window.Position = UDim2.fromOffset(math.floor(x), math.floor(y))
 			if Window.Root then
 				Window.Root.Position = Window.Position
 			end
 		end
-		Window.TabWidth = Config.TabWidth
 
 		local Selector = New("Frame", {
 			Size = UDim2.fromOffset(4, 0),
@@ -4547,8 +4647,9 @@ Components.Window = (function()
 				local scroller = tabObj and tabObj.ContainerFrame
 				if scroller and entry.frame and entry.frame.Parent then
 					pcall(function()
-						local relY = entry.frame.AbsolutePosition.Y - scroller.AbsolutePosition.Y + scroller.CanvasPosition.Y
-						local targetY = math.max(0, relY - scroller.AbsoluteSize.Y * 0.25)
+						local scale = Library.GetUIScale and Library.GetUIScale() or 1
+						local relY = (entry.frame.AbsolutePosition.Y - scroller.AbsolutePosition.Y) / scale + scroller.CanvasPosition.Y
+						local targetY = math.max(0, relY - (scroller.AbsoluteSize.Y / scale) * 0.25)
 						TweenService:Create(scroller, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 							CanvasPosition = Vector2.new(0, targetY),
 						}):Play()
@@ -5092,6 +5193,7 @@ Components.Window = (function()
 			}),
 		})
 
+		table.insert(rootChildren, Window.UIScale)
 		table.insert(rootChildren, Window.AcrylicPaint.Frame)
 		table.insert(rootChildren, SidebarBackdrop)
 		table.insert(rootChildren, TopAccentBar)
@@ -5108,9 +5210,9 @@ Components.Window = (function()
 		}, rootChildren)
 
 		CenterWindow()
-		Creator.AddSignal(Camera:GetPropertyChangedSignal("ViewportSize"), function()
-			CenterWindow()
-		end)
+		if Library._syncNotificationScale then
+			Library._syncNotificationScale(initScale, initCompact)
+		end
 
 
 		Window.TitleBar = Components.TitleBar({
@@ -5271,6 +5373,67 @@ Components.Window = (function()
 			Window.Root.Position = UDim2.new(0, values.X, 0, values.Y)
 		end)
 
+		local function applyTabWidth(newTabW)
+			if not newTabW or Window.TabWidth == newTabW then return end
+			Window.TabWidth = newTabW
+			TabFrame.Size = UDim2.new(0, Window.TabWidth, 1, Window.ShowSearch and -63 or -31)
+			SidebarBackdrop.Size = UDim2.new(0, Window.TabWidth + 20, 1, -44)
+			Window.TabDisplay.Size = UDim2.new(1, -(Window.TabWidth + 36), 0, 28)
+			Window.TabDisplay.Position = UDim2.fromOffset(Window.TabWidth + 26, 50)
+			Window.ContainerCanvas.Size = UDim2.new(1, -Window.TabWidth - 34, 1, -94)
+			Window.ContainerCanvas.Position = UDim2.fromOffset(Window.TabWidth + 24, 84)
+			if Window.UpdateTabHolderLayout then
+				Window:UpdateTabHolderLayout()
+			end
+		end
+
+		function Window.ApplyResponsiveScale(recenter)
+			local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+			local targetW, targetH, targetTabW, finalScale, isCompact = computeResponsive(vp)
+			Window._isCompact = isCompact
+			Window.UIScale.Scale = finalScale
+
+			if Library._syncNotificationScale then
+				Library._syncNotificationScale(finalScale, isCompact)
+			end
+			for _, openFrame in next, Library.OpenFrames do
+				if openFrame and openFrame.Parent then
+					local dScale = openFrame:FindFirstChild("DropdownUIScale")
+					if dScale then dScale.Scale = finalScale end
+				end
+			end
+
+			applyTabWidth(targetTabW)
+			if Window.Maximized then
+				local maxW = math.floor(vp.X / finalScale)
+				local maxH = math.floor(vp.Y / finalScale)
+				Window.Size = UDim2.fromOffset(maxW, maxH)
+				SizeMotor:setGoal({
+					X = Instant(maxW),
+					Y = Instant(maxH),
+				})
+				Window.Root.Size = Window.Size
+			else
+				Window.Size = UDim2.fromOffset(targetW, targetH)
+				SizeMotor:setGoal({
+					X = Instant(targetW),
+					Y = Instant(targetH),
+				})
+				Window.Root.Size = Window.Size
+				if recenter ~= false then
+					CenterWindow()
+					PosMotor:setGoal({
+						X = Instant(Window.Position.X.Offset),
+						Y = Instant(Window.Position.Y.Offset),
+					})
+				end
+			end
+		end
+
+		Creator.AddSignal(Camera:GetPropertyChangedSignal("ViewportSize"), function()
+			Window.ApplyResponsiveScale(true)
+		end)
+
 		local LastValue = 0
 		local LastTime = 0
 		Window.SelectorPosMotor:onStep(function(Value)
@@ -5353,12 +5516,13 @@ Components.Window = (function()
 			Window.Maximized = Value
 			Window.TitleBar.MaxButton.Frame.Icon.Image = Value and Components.Assets.Restore or Components.Assets.Max
 
+			local s = Library.GetUIScale and Library.GetUIScale() or 1
 			if Value then
 				OldSizeX = Window.Size.X.Offset
 				OldSizeY = Window.Size.Y.Offset
 			end
-			local SizeX = Value and Camera.ViewportSize.X or OldSizeX
-			local SizeY = Value and Camera.ViewportSize.Y or OldSizeY
+			local SizeX = Value and math.floor(Camera.ViewportSize.X / s) or OldSizeX
+			local SizeY = Value and math.floor(Camera.ViewportSize.Y / s) or OldSizeY
 			SizeMotor:setGoal({
 				X = Flipper[Instant and "Instant" or "Spring"].new(SizeX, { frequency = 6 }),
 				Y = Flipper[Instant and "Instant" or "Spring"].new(SizeY, { frequency = 6 }),
@@ -5383,9 +5547,10 @@ Components.Window = (function()
 				StartPos = Window.Root.Position
 
 				if Window.Maximized then
+					local s = Library.GetUIScale and Library.GetUIScale() or 1
 					StartPos = UDim2.fromOffset(
-						Mouse.X - (Mouse.X * ((OldSizeX - 100) / Window.Root.AbsoluteSize.X)),
-						Mouse.Y - (Mouse.Y * (OldSizeY / Window.Root.AbsoluteSize.Y))
+						Mouse.X - (Mouse.X * (((OldSizeX - 100) * s) / Window.Root.AbsoluteSize.X)),
+						Mouse.Y - (Mouse.Y * ((OldSizeY * s) / Window.Root.AbsoluteSize.Y))
 					)
 				end
 
@@ -5419,7 +5584,12 @@ Components.Window = (function()
 		Creator.AddSignal(UserInputService.InputChanged, function(Input)
 			if Input == DragInput and Dragging then
 				local Delta = Input.Position - MousePos
-				Window.Position = UDim2.fromOffset(StartPos.X.Offset + Delta.X, StartPos.Y.Offset + Delta.Y)
+				local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+				local s = Library.GetUIScale and Library.GetUIScale() or 1
+				local visW = Window.Size.X.Offset * s
+				local newX = math.clamp(StartPos.X.Offset + Delta.X, -visW + 80, math.max(0, vp.X - 80))
+				local newY = math.clamp(StartPos.Y.Offset + Delta.Y, 0, math.max(0, vp.Y - 40))
+				Window.Position = UDim2.fromOffset(newX, newY)
 				PosMotor:setGoal({
 					X = Instant(Window.Position.X.Offset),
 					Y = Instant(Window.Position.Y.Offset),
@@ -5434,12 +5604,13 @@ Components.Window = (function()
 				(Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch)
 				and Resizing
 			then
-				local Delta = Input.Position - ResizePos
+				local s = Library.GetUIScale and Library.GetUIScale() or 1
+				local Delta = (Input.Position - ResizePos) / s
 				local StartSize = Window.Size
 
 				local TargetSize = Vector3.new(StartSize.X.Offset, StartSize.Y.Offset, 0) + Vector3.new(1, 1, 0) * Delta
 				local TargetSizeClamped =
-					Vector2.new(math.clamp(TargetSize.X, 470, 2048), math.clamp(TargetSize.Y, 380, 2048))
+					Vector2.new(math.clamp(TargetSize.X, 420, 2048), math.clamp(TargetSize.Y, 300, 2048))
 
 				SizeMotor:setGoal({
 					X = Flipper.Instant.new(TargetSizeClamped.X),
@@ -5457,10 +5628,11 @@ Components.Window = (function()
 
 		Creator.AddSignal(Window.TabHolder.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function()
 			if Window.TabHolder and Window.TabHolder.UIListLayout then
+				local scale = Library.GetUIScale and Library.GetUIScale() or 1
 				local padding = Window.TabHolder:FindFirstChild("UIPadding")
 				local paddingTop = padding and padding.PaddingTop.Offset or 6
 				local paddingBottom = padding and padding.PaddingBottom.Offset or 6
-				local contentSize = Window.TabHolder.UIListLayout.AbsoluteContentSize.Y + paddingTop + paddingBottom
+				local contentSize = math.ceil(Window.TabHolder.UIListLayout.AbsoluteContentSize.Y / scale) + paddingTop + paddingBottom
 				if contentSize > 0 then
 					Window.TabHolder.CanvasSize = UDim2.new(0, 0, 0, contentSize)
 				end
@@ -5670,18 +5842,20 @@ Components.Window = (function()
 			})
 
 			New("UISizeConstraint", {
-				MinSize = Vector2.new(300, 165),
+				MinSize = Vector2.new(260, 150),
 				MaxSize = Vector2.new(620, math.huge),
 				Parent = Dialog.Root,
 			})
 
-			local maxWidth = math.min(620, Window.Size.X.Offset - 120)
-			local baseWidth = math.max(300, math.min(maxWidth, Content.TextBounds.X + 40))
+			local maxWidth = math.max(260, math.min(620, Window.Size.X.Offset - 60))
+			local minWidth = math.min(300, maxWidth)
+			local baseWidth = math.max(minWidth, math.min(maxWidth, Content.TextBounds.X + 40))
 			Dialog.Root.Size = UDim2.fromOffset(baseWidth, 165)
 			ContentHolder.Size = UDim2.new(1, -40, 1, -110)
 			task.defer(function()
 				local contentHeight = Content.TextBounds.Y
-				local desired = math.clamp(contentHeight + 110, 165, 420)
+				local maxH = math.max(170, math.min(420, Window.Size.Y.Offset - 24))
+				local desired = math.clamp(contentHeight + 110, 150, maxH)
 				Dialog.Root.Size = UDim2.fromOffset(baseWidth, desired)
 				ContentHolder.CanvasSize = UDim2.fromOffset(0, contentHeight)
 			end)
@@ -6116,12 +6290,19 @@ ElementsTable.Dropdown = (function()
 			New("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1.2, ThemeTag = { Color = "DropdownBorder" } }),
 		})
 
+		local DropdownScale = New("UIScale", {
+			Name = "DropdownUIScale",
+			Scale = Library.GetUIScale and Library.GetUIScale() or 1,
+		})
+
 		local DropdownHolderCanvas = New("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.fromOffset(210, 240),
 			Parent = Library.GUI,
 			Visible = false,
 			ZIndex = 22,
+		}, {
+			DropdownScale,
 		})
 		DropdownHolderFrame.Parent = DropdownHolderCanvas
 		table.insert(Library.OpenFrames, DropdownHolderCanvas)
@@ -6129,10 +6310,13 @@ ElementsTable.Dropdown = (function()
 		local ListSizeX = 185
 
 		RecalculateCanvasSize = function()
-			DropdownScrollFrame.CanvasSize = UDim2.fromOffset(0, DropdownListLayout.AbsoluteContentSize.Y)
+			local ds = (DropdownScale and DropdownScale.Scale > 0.05) and DropdownScale.Scale or 1
+			DropdownScrollFrame.CanvasSize = UDim2.fromOffset(0, math.ceil(DropdownListLayout.AbsoluteContentSize.Y / ds))
 		end
 
 		RecalculateListSize = function()
+			local ds = Library.GetUIScale and Library.GetUIScale() or 1
+			if DropdownScale then DropdownScale.Scale = ds end
 			local visibleCount = 0
 			for _, el in next, DropdownScrollFrame:GetChildren() do
 				if not el:IsA("UIListLayout") and el.Visible then
@@ -6141,20 +6325,24 @@ ElementsTable.Dropdown = (function()
 			end
 			local headerH = topOffset + 8
 			local contentH = (visibleCount > 0) and (visibleCount * 30 + (visibleCount - 1) * 2) or 28
-			local vpH = (Camera and Camera.ViewportSize.Y or 720) - 24
-			local targetH = math.min(contentH + headerH, math.min(300, math.max(140, vpH - 40)))
-			local targetW = math.clamp(math.max(195, ListSizeX + 26), 180, 310)
-			DropdownHolderCanvas.Size = UDim2.fromOffset(targetW, targetH)
+			local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
+			local vpH = math.max(120, (vp.Y - 24) / ds)
+			local vpW = math.max(160, (vp.X - 16) / ds)
+			local targetH = math.min(contentH + headerH, math.min(300, math.max(120, vpH - 24)))
+			local targetW = math.clamp(math.max(195, ListSizeX + 26), 160, math.min(310, vpW))
+			DropdownHolderCanvas.Size = UDim2.fromOffset(math.floor(targetW), math.floor(targetH))
 		end
 
 		RecalculateListPosition = function()
 			if not DropdownHolderCanvas or not DropdownInner then return end
+			local ds = Library.GetUIScale and Library.GetUIScale() or 1
+			if DropdownScale then DropdownScale.Scale = ds end
 			local vp = Camera and Camera.ViewportSize or Vector2.new(1280, 720)
 			local ix, iy = DropdownInner.AbsolutePosition.X, DropdownInner.AbsolutePosition.Y
 			local iw, ih = DropdownInner.AbsoluteSize.X, DropdownInner.AbsoluteSize.Y
 			local cw, ch = DropdownHolderCanvas.AbsoluteSize.X, DropdownHolderCanvas.AbsoluteSize.Y
-			if cw <= 0 then cw = 210 end
-			if ch <= 0 then ch = 200 end
+			if cw <= 0 then cw = DropdownHolderCanvas.Size.X.Offset * ds end
+			if ch <= 0 then ch = DropdownHolderCanvas.Size.Y.Offset * ds end
 
 			local tx = math.clamp(ix - (cw - iw), 8, math.max(8, vp.X - cw - 8))
 			local spaceBelow = vp.Y - (iy + ih) - 8
@@ -9578,6 +9766,7 @@ local InterfaceManager = {} do
 
 	InterfaceManager.Settings = {
 		Theme = "Beecon",
+		UIScale = "Auto",
 		Acrylic = false,
 		Transparency = true,
 		MenuKeybind = "M"
@@ -9774,6 +9963,22 @@ local InterfaceManager = {} do
 
 		if type(Settings.Theme) == "string" and table.find(Library.Themes, Settings.Theme) then
 			InterfaceTheme:SetValue(Settings.Theme)
+		end
+
+		local UIScaleChoices = { "Auto", "65%", "75%", "85%", "95%", "100%", "110%" }
+		local InterfaceUIScale = section:AddDropdown("InterfaceUIScale", {
+			Title = "UI Scale",
+			Description = "Auto-fits small/mobile screens or sets a custom window scale.",
+			Values = UIScaleChoices,
+			Default = Settings.UIScale or "Auto",
+			Callback = function(Value)
+				Library:SetUIScale(Value)
+				Settings.UIScale = Value
+				InterfaceManager:SaveSettings()
+			end
+		})
+		if Settings.UIScale ~= nil and table.find(UIScaleChoices, Settings.UIScale) then
+			InterfaceUIScale:SetValue(Settings.UIScale)
 		end
 
 
