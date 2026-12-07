@@ -1912,6 +1912,266 @@ ProtectGui(GUI)
 
 Library.ScaleMode = "Auto"
 
+Library.Languages = {
+	"English",
+	"Tiếng Việt",
+	"Русский",
+	"Español",
+	"Português",
+	"Bahasa Indonesia",
+	"ไทย",
+	"中文",
+	"Türkçe",
+	"Filipino",
+}
+
+local LANGUAGE_ALIASES = {
+	english = { "en", "English", "English" },
+	en = { "en", "English", "English" },
+	vietnamese = { "vi", "Tiếng Việt", "Vietnamese" },
+	["tiếng việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
+	["tieng viet"] = { "vi", "Tiếng Việt", "Vietnamese" },
+	vi = { "vi", "Tiếng Việt", "Vietnamese" },
+	russian = { "ru", "Русский", "Russian" },
+	["русский"] = { "ru", "Русский", "Russian" },
+	ru = { "ru", "Русский", "Russian" },
+	spanish = { "es", "Español", "Spanish" },
+	["español"] = { "es", "Español", "Spanish" },
+	espanol = { "es", "Español", "Spanish" },
+	es = { "es", "Español", "Spanish" },
+	portuguese = { "pt", "Português", "Portuguese" },
+	["português"] = { "pt", "Português", "Portuguese" },
+	portugues = { "pt", "Português", "Portuguese" },
+	pt = { "pt", "Português", "Portuguese" },
+	indonesian = { "id", "Bahasa Indonesia", "Indonesian" },
+	["bahasa indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
+	id = { "id", "Bahasa Indonesia", "Indonesian" },
+	thai = { "th", "ไทย", "Thai" },
+	["ไทย"] = { "th", "ไทย", "Thai" },
+	th = { "th", "ไทย", "Thai" },
+	chinese = { "zh", "中文", "Chinese" },
+	["中文"] = { "zh", "中文", "Chinese" },
+	zh = { "zh", "中文", "Chinese" },
+	turkish = { "tr", "Türkçe", "Turkish" },
+	["türkçe"] = { "tr", "Türkçe", "Turkish" },
+	turkce = { "tr", "Türkçe", "Turkish" },
+	tr = { "tr", "Türkçe", "Turkish" },
+	filipino = { "tl", "Filipino", "Filipino" },
+	tagalog = { "tl", "Filipino", "Filipino" },
+	tl = { "tl", "Filipino", "Filipino" },
+}
+
+Library.Language = "English"
+Library.LanguageCode = "en"
+Library.LanguageAscii = "English"
+Library._translatables = {}
+Library._onLanguageChanged = {}
+Library._settingLanguage = false
+
+local I18N_EXACT = {
+	-- Tabs
+	["Home"] = { vi = "Trang chủ", ru = "Главная", es = "Inicio", pt = "Início", id = "Beranda", th = "หน้าหลัก", zh = "主页", tr = "Ana Sayfa", tl = "Tahanan" },
+	["Farming"] = { vi = "Cày mật", ru = "Фарм", es = "Farmeo", pt = "Farm", id = "Farming", th = "ฟาร์ม", zh = "采集", tr = "Farm", tl = "Pag-farm" },
+	["Quests"] = { vi = "Nhiệm vụ", ru = "Квесты", es = "Misiones", pt = "Missões", id = "Misi", th = "เควสต์", zh = "任务", tr = "Görevler", tl = "Mga Misyon" },
+	["Combat"] = { vi = "Chiến đấu", ru = "Бой", es = "Combate", pt = "Combate", id = "Tempur", th = "ต่อสู้", zh = "战斗", tr = "Savaş", tl = "Labanan" },
+	["Planters"] = { vi = "Chậu cây", ru = "Плантеры", es = "Macetas", pt = "Vasos", id = "Planter", th = "กระถาง", zh = "种植盆", tr = "Saksılar", tl = "Mga Planter" },
+	["Hive & Gear"] = { vi = "Tổ & Trang bị", ru = "Улей и Снаряж.", es = "Colmena y Equipo", pt = "Colmeia e Equip.", id = "Sarang & Gear", th = "รังและอุปกรณ์", zh = "蜂巢与装备", tr = "Kovan ve Ekipman", tl = "Hive at Gamit" },
+	["Activities"] = { vi = "Hoạt động", ru = "Активности", es = "Actividades", pt = "Atividades", id = "Aktivitas", th = "กิจกรรม", zh = "活动", tr = "Etkinlikler", tl = "Mga Aktibidad" },
+	["Utility & Safety"] = { vi = "Tiện ích & An toàn", ru = "Утилиты и Защита", es = "Utilidad y Seg.", pt = "Utilidade e Seg.", id = "Utilitas & Aman", th = "เครื่องมือ/ปลอดภัย", zh = "工具与安全", tr = "Araçlar ve Güvenlik", tl = "Gamit at Ligtas" },
+	["Priority"] = { vi = "Ưu tiên", ru = "Приоритет", es = "Prioridad", pt = "Prioridade", id = "Prioritas", th = "ลำดับสำคัญ", zh = "优先级", tr = "Öncelik", tl = "Prayoridad" },
+	["AI Advisor"] = { vi = "Cố vấn AI", ru = "ИИ-Советник", es = "Asesor IA", pt = "Consultor IA", id = "Penasihat AI", th = "ผู้ช่วย AI", zh = "AI 顾问", tr = "AI Danışman", tl = "AI Tagapayo" },
+	["Settings"] = { vi = "Cài đặt", ru = "Настройки", es = "Ajustes", pt = "Configurações", id = "Pengaturan", th = "ตั้งค่า", zh = "设置", tr = "Ayarlar", tl = "Mga Setting" },
+	["Update Logs"] = { vi = "Nhật ký cập nhật", ru = "Обновления", es = "Registro de Cambios", pt = "Atualizações", id = "Log Pembaruan", th = "ประวัติอัปเดต", zh = "更新日志", tr = "Güncelleme Notları", tl = "Mga Update" },
+	-- Section Titles
+	["Live Dashboard"] = { vi = "Bảng điều khiển trực tiếp", ru = "Живая панель", es = "Panel en Vivo", pt = "Painel ao Vivo", id = "Dasbor Langsung", th = "แดชบอร์ดสด", zh = "实时仪表盘", tr = "Canlı Panel", tl = "Live na Dashboard" },
+	["Quick Actions"] = { vi = "Thao tác nhanh", ru = "Быстрые действия", es = "Acciones Rápidas", pt = "Ações Rápidas", id = "Aksi Cepat", th = "คำสั่งด่วน", zh = "快捷操作", tr = "Hızlı İşlemler", tl = "Mabilis na Aksyon" },
+	["Global Loot & Rare Drops"] = { vi = "Nhặt đồ & Vật phẩm hiếm", ru = "Дроп и Редкие предметы", es = "Botín Global y Raros", pt = "Loot Global e Raros", id = "Loot Global & Langka", th = "ของดรอปและของหายาก", zh = "全局掉落与稀有道具", tr = "Global Ganimet ve Nadir", tl = "Global Loot at Bihira" },
+	["Global Strategy & Priority"] = { vi = "Chiến lược & Ưu tiên chung", ru = "Общая стратегия", es = "Estrategia Global", pt = "Estratégia Global", id = "Strategi & Prioritas", th = "กลยุทธ์และลำดับสำคัญ", zh = "全局策略与优先级", tr = "Genel Strateji ve Öncelik", tl = "Global na Estratehiya" },
+	["Navigation & Speed Safety"] = { vi = "Di chuyển & An toàn tốc độ", ru = "Навигация и Скорость", es = "Navegación y Velocidad", pt = "Navegação e Velocidade", id = "Navigasi & Kecepatan", th = "การเดินทางและความเร็ว", zh = "移动与速度安全", tr = "Navigasyon ve Hız", tl = "Nabigasyon at Bilis" },
+	["Field & Method Setup"] = { vi = "Cài đặt Bãi & Cách Farm", ru = "Поле и Метод фарма", es = "Campo y Método", pt = "Campo e Método", id = "Pengaturan Ladang", th = "ตั้งค่าทุ่งและวิธีฟาร์ม", zh = "花田与采集方式", tr = "Tarla ve Farm Yöntemi", tl = "Field at Paraan" },
+	["Conversion & Balloons"] = { vi = "Xả túi & Bong bóng", ru = "Конвертация и Шары", es = "Conversión y Globos", pt = "Conversão e Balões", id = "Konversi & Balon", th = "แปลงน้ำผึ้งและลูกโป่ง", zh = "转换蜂蜜与气球", tr = "Dönüştürme ve Balonlar", tl = "Pag-convert at Lobo" },
+	["Boosts & Sprouts"] = { vi = "Boost & Chồi non", ru = "Бусты и Ростки", es = "Potenciadores y Brotes", pt = "Boosts e Brotos", id = "Boost & Tunas", th = "บูสต์และต้นอ่อน", zh = "增益与豆芽", tr = "Güçlendirme ve Filizler", tl = "Mga Boost at Sprout" },
+	["Quest Settings"] = { vi = "Cài đặt Nhiệm vụ", ru = "Настройки квестов", es = "Ajustes de Misiones", pt = "Config. de Missões", id = "Pengaturan Misi", th = "ตั้งค่าเควสต์", zh = "任务设置", tr = "Görev Ayarları", tl = "Setting ng Misyon" },
+	["Mob & Boss Farming"] = { vi = "Đánh Quái & Boss", ru = "Фарм мобов и боссов", es = "Mobs y Jefes", pt = "Mobs e Chefes", id = "Farm Mob & Bos", th = "ตีมอนและบอส", zh = "怪物与首领", tr = "Canavar ve Boss Farm", tl = "Mob at Boss Farm" },
+	["Puffshroom Farming"] = { vi = "Farm Nấm Puffshroom", ru = "Фарм Пуффшрумов", es = "Farmeo de Puffshrooms", pt = "Farm de Puffshroom", id = "Farm Puffshroom", th = "ฟาร์มเห็ดพัฟชรูม", zh = "收集烟雾蘑菇", tr = "Puffshroom Farm", tl = "Puffshroom Farm" },
+	["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" },
+	["Hive Management"] = { vi = "Quản lý Tổ ong", ru = "Управление ульем", es = "Gestión de Colmena", pt = "Gestão da Colmeia", id = "Manajemen Sarang", th = "จัดการรังผึ้ง", zh = "蜂巢管理", tr = "Kovan Yönetimi", tl = "Pamamahala ng Hive" },
+	["Gear Upgrades"] = { vi = "Nâng cấp Trang bị", ru = "Улучшение снаряж.", es = "Mejoras de Equipo", pt = "Melhorias de Equip.", id = "Upgrade Perlengkapan", th = "อัปเกรดอุปกรณ์", zh = "装备升级", tr = "Ekipman Yükseltme", tl = "Pag-upgrade ng Gamit" },
+	["Interface"] = { vi = "Giao diện", ru = "Интерфейс", es = "Interfaz", pt = "Interface", id = "Antarmuka", th = "อินเทอร์เฟซ", zh = "界面设置", tr = "Arayüz", tl = "Interface" },
+	["Configuration"] = { vi = "Cấu hình", ru = "Конфигурация", es = "Configuración", pt = "Configuração", id = "Konfigurasi", th = "การกำหนดค่า", zh = "配置管理", tr = "Yapılandırma", tl = "Konpigurasyon" },
+	["Shareable Settings (Copy & Import)"] = { vi = "Chia sẻ Cài đặt (Sao chép & Nhập)", ru = "Обмен настройками", es = "Compartir Ajustes", pt = "Compartilhar Config.", id = "Bagikan Pengaturan", th = "แชร์การตั้งค่า", zh = "分享配置 (复制与导入)", tr = "Ayarları Paylaş", tl = "Ibahagi ang Settings" },
+	["About & Safety Notice"] = { vi = "Thông tin & Lưu ý an toàn", ru = "О скрипте и Безопасность", es = "Acerca de y Seguridad", pt = "Sobre e Segurança", id = "Tentang & Keamanan", th = "เกี่ยวกับและความปลอดภัย", zh = "关于与安全提示", tr = "Hakkında ve Güvenlik", tl = "Tungkol at Ligtas" },
+	["Latest Update"] = { vi = "Cập nhật mới nhất", ru = "Последнее обновление", es = "Última Actualización", pt = "Última Atualização", id = "Pembaruan Terbaru", th = "อัปเดตล่าสุด", zh = "最新更新", tr = "Son Güncelleme", tl = "Pinakabagong Update" },
+	["Update History"] = { vi = "Lịch sử cập nhật", ru = "История обновлений", es = "Historial de Cambios", pt = "Histórico de Updates", id = "Riwayat Pembaruan", th = "ประวัติการอัปเดต", zh = "更新历史", tr = "Güncelleme Geçmişi", tl = "Kasaysayan ng Update" },
+	-- Dashboard & Key Elements
+	["Bot Status"] = { vi = "Trạng thái Bot", ru = "Статус бота", es = "Estado del Bot", pt = "Status do Bot", id = "Status Bot", th = "สถานะบอท", zh = "脚本状态", tr = "Bot Durumu", tl = "Katayuan ng Bot" },
+	["Economy & Planters"] = { vi = "Kinh tế & Chậu cây", ru = "Экономика и Плантеры", es = "Economía y Macetas", pt = "Economia e Vasos", id = "Ekonomi & Planter", th = "รายได้และกระถาง", zh = "收益与种植盆", tr = "Ekonomi ve Saksılar", tl = "Ekonomiya at Planter" },
+	["Quests & Combat"] = { vi = "Nhiệm vụ & Chiến đấu", ru = "Квесты и Бой", es = "Misiones y Combate", pt = "Missões e Combate", id = "Misi & Tempur", th = "เควสต์และการต่อสู้", zh = "任务与战斗", tr = "Görevler ve Savaş", tl = "Misyon at Laban" },
+	["Session Summary"] = { vi = "Tóm tắt phiên", ru = "Итоги сессии", es = "Resumen de Sesión", pt = "Resumo da Sessão", id = "Ringkasan Sesi", th = "สรุปเซสชัน", zh = "本次会话统计", tr = "Oturum Özeti", tl = "Buod ng Sesyon" },
+	["Quick Start (Farm + Quests)"] = { vi = "Chạy Nhanh (Farm + Nhiệm vụ)", ru = "Быстрый старт (Фарм + Квесты)", es = "Inicio Rápido (Farm + Misiones)", pt = "Início Rápido (Farm + Missões)", id = "Mulai Cepat (Farm + Misi)", th = "เริ่มด่วน (ฟาร์ม + เควสต์)", zh = "一键启动 (采集 + 任务)", tr = "Hızlı Başlat (Farm + Görev)", tl = "Mabilisang Simula" },
+	["Applies safe starter Farm + Quest + Sprinkler settings and starts gathering."] = { vi = "Áp dụng nhanh cấu hình Farm + Nhiệm vụ + Sprinkler an toàn và bắt đầu chạy.", ru = "Применяет безопасные настройки фарма, квестов и разбрызгивателей.", es = "Aplica ajustes seguros iniciales de farm, misiones y aspersores.", pt = "Aplica configurações seguras de farm, missões e aspersores.", id = "Menerapkan pengaturan awal aman untuk Farm + Misi + Sprinkler.", th = "ใช้การตั้งค่าฟาร์ม เควสต์ และสปริงเกอร์ที่ปลอดภัยและเริ่มทำงานทันที", zh = "应用安全的采集 + 任务 + 洒水器预设并立即开始。", tr = "Güvenli Farm + Görev + Fıskiye ayarlarını uygular ve başlatır.", tl = "Inilalapat ang ligtas na Farm + Misyon + Sprinkler settings." },
+	["Stop All Automation"] = { vi = "Tạm dừng toàn bộ Auto", ru = "Остановить всю автоматизацию", es = "Detener Automatización", pt = "Parar Toda Automação", id = "Hentikan Semua Otomasi", th = "หยุดระบบอัตโนมัติทั้งหมด", zh = "暂停所有自动化", tr = "Tüm Otomasyonu Durdur", tl = "Itigil Lahat ng Auto" },
+	["Toggle ON to pause every running task safely (remembers your toggles so turning OFF restores them)."] = { vi = "Bật để tạm dừng an toàn mọi tác vụ (tự nhớ cấu hình để bật lại khi tắt).", ru = "Включите для безопасной паузы всех задач (запоминает ваши переключатели).", es = "Activa para pausar todas las tareas de forma segura (recuerda tus opciones).", pt = "Ative para pausar todas as tarefas com segurança (lembra suas opções).", id = "Aktifkan untuk menjeda semua tugas dengan aman.", th = "เปิดเพื่อหยุดทุกงานชั่วคราวอย่างปลอดภัย (จำค่าเดิมไว้)", zh = "开启以安全暂停所有任务（会记住当前开关，关闭即可恢复）。", tr = "Tüm görevleri güvenle duraklatmak için açın (ayarları hatırlar).", tl = "I-on upang pansamantalang ihinto ang lahat nang ligtas." },
+	["GUI Language"] = { vi = "Ngôn ngữ Giao diện", ru = "Язык интерфейса", es = "Idioma de la Interfaz", pt = "Idioma da Interface", id = "Bahasa Antarmuka", th = "ภาษาของเมนู", zh = "界面语言", tr = "Arayüz Dili", tl = "Wika ng GUI" },
+	["Switch display language across tabs, sections, and controls."] = { vi = "Đổi ngôn ngữ hiển thị cho toàn bộ tab, mục và nút điều khiển.", ru = "Переключение языка интерфейса для вкладок, разделов и настроек.", es = "Cambia el idioma en pestañas, secciones y controles.", pt = "Muda o idioma de exibição em abas, seções e controles.", id = "Ubah bahasa tampilan di semua tab dan kontrol.", th = "เปลี่ยนภาษาที่แสดงผลในทุกแท็บและเมนูควบคุม", zh = "切换所有标签页、分区与控件的显示语言。", tr = "Sekmeler ve kontroller için arayüz dilini değiştirir.", tl = "Palitan ang wika ng UI sa lahat ng tab at kontrol." },
+	["Language"] = { vi = "Ngôn ngữ", ru = "Язык", es = "Idioma", pt = "Idioma", id = "Bahasa", th = "ภาษา", zh = "语言", tr = "Dil", tl = "Wika" },
+	["Changes the display language of the interface."] = { vi = "Thay đổi ngôn ngữ hiển thị của giao diện.", ru = "Изменяет язык отображения интерфейса.", es = "Cambia el idioma de visualización de la interfaz.", pt = "Altera o idioma de exibição da interface.", id = "Mengubah bahasa tampilan antarmuka.", th = "เปลี่ยนภาษาที่แสดงบนหน้าต่างเมนู", zh = "更改界面的显示语言。", tr = "Arayüzün görüntüleme dilini değiştirir.", tl = "Pinapalitan ang wika ng interface." },
+	["Anti AFK"] = { vi = "Chống AFK", ru = "Анти-АФК", es = "Anti AFK", pt = "Anti AFK", id = "Anti AFK", th = "กันหลุด AFK", zh = "防挂机踢出", tr = "Anti AFK", tl = "Anti AFK" },
+	["Auto Rejoin When Kicked"] = { vi = "Tự vào lại khi bị Kick", ru = "Авто-перезаход при кике", es = "Reconectar al ser Expulsado", pt = "Reconectar se Expulso", id = "Gabung Ulang Otomatis", th = "เข้าเซิร์ฟใหม่อัตโนมัติเมื่อโดนเตะ", zh = "被踢出时自动重连", tr = "Atılınca Tekrar Bağlan", tl = "Auto Rejoin kapag Na-kick" },
+	["Drop Token Priority"] = { vi = "Ưu tiên nhặt Token rơi", ru = "Приоритет подбора дропа", es = "Prioridad de Drops", pt = "Prioridade de Drops", id = "Prioritas Token Jatuh", th = "ลำดับการเก็บของดรอป", zh = "掉落物拾取优先级", tr = "Düşen Token Önceliği", tl = "Prayoridad ng Drop Token" },
+	["Rare Items to Instant TP"] = { vi = "Vật phẩm hiếm để TP nhặt ngay", ru = "Редкие предметы для ТП", es = "Objetos Raros (TP Instant.)", pt = "Itens Raros (TP Instant.)", id = "Item Langka untuk TP Instan", th = "ของหายากสำหรับ TP เก็บทันที", zh = "瞬移拾取的稀有道具", tr = "Anında TP Nadir Eşyalar", tl = "Bihirang Item para i-TP" },
+	["Auto Collect Rare Items (Instant TP)"] = { vi = "Tự nhặt vật phẩm hiếm (Instant TP)", ru = "Автосбор редких (ТП)", es = "Recoger Raros (TP Instant.)", pt = "Coletar Raros (TP Instant.)", id = "Ambil Item Langka (TP Instan)", th = "เก็บของหายากอัตโนมัติ (TP)", zh = "自动瞬移拾取稀有道具", tr = "Nadir Eşyaları Otomatik Topla", tl = "Auto Kolekta ng Bihira (TP)" },
+	["Remote Activation Mode"] = { vi = "Chế độ kích hoạt Remote", ru = "Режим активации объектов", es = "Modo de Activación Remota", pt = "Modo de Ativação Remota", id = "Mode Aktivasi Remote", th = "โหมดเปิดใช้งาน Toy/Remote", zh = "远程触发模式", tr = "Uzaktan Tetikleme Modu", tl = "Remote Activation Mode" },
+	["Priority Preset"] = { vi = "Mẫu ưu tiên", ru = "Профиль приоритетов", es = "Perfil de Prioridad", pt = "Perfil de Prioridade", id = "Preset Prioritas", th = "พรีเซ็ตลำดับสำคัญ", zh = "优先级预设", tr = "Öncelik Ön Ayarı", tl = "Preset ng Prayoridad" },
+	["Field Priority Mode"] = { vi = "Thứ tự ưu tiên chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad de Campo", pt = "Prioridade de Campo", id = "Mode Prioritas Ladang", th = "ลำดับการเลือกทุ่งฟาร์ม", zh = "花田选择优先级", tr = "Tarla Öncelik Modu", tl = "Paraan ng Prayoridad ng Field" },
+	["Allow Gather Interrupt"] = { vi = "Cho phép ngắt Farm để làm việc khác", ru = "Разрешить прерывание фарма", es = "Permitir Interrumpir Farmeo", pt = "Permitir Interromper Farm", id = "Izinkan Jeda Farm", th = "อนุญาตให้แทรกงานอื่นขณะฟาร์ม", zh = "允许打断当前采集执行高优任务", tr = "Toplamayı Bölmeye İzin Ver", tl = "Payagan ang Pagputol sa Farm" },
+	["Gather Interrupt Whitelist"] = { vi = "Danh sách được phép ngắt Farm", ru = "Разрешённые прерывания", es = "Lista Blanca de Interrupción", pt = "Lista de Interrupção", id = "Daftar Putih Interupsi", th = "รายการงานที่แทรกฟาร์มได้", zh = "允许打断采集的任务白名单", tr = "Bölme Beyaz Listesi", tl = "Whitelist ng Pagputol" },
+	["Default Mask"] = { vi = "Mặt nạ mặc định", ru = "Маска по умолчанию", es = "Máscara Predeterminada", pt = "Máscara Padrão", id = "Masker Default", th = "หน้ากากเริ่มต้น", zh = "默认面具", tr = "Varsayılan Maske", tl = "Default na Maskara" },
+	["High-Speed Mode"] = { vi = "Chế độ Tốc độ cao (Tween)", ru = "Быстрый режим (Tween)", es = "Modo Alta Velocidad", pt = "Modo Alta Velocidade", id = "Mode Kecepatan Tinggi", th = "โหมดความเร็วสูง (Tween)", zh = "高速飞行模式 (Tween)", tr = "Yüksek Hız Modu", tl = "High-Speed Mode" },
+	["Legit Cannon & Glider Travel"] = { vi = "Bắn Đại bác & Lướt Dù hợp lệ", ru = "Быстрый перелёт (Пушка + Планер)", es = "Viaje con Cañón y Planeador", pt = "Viagem de Canhão e Planador", id = "Terbang Meriam & Glider", th = "ยิงปืนใหญ่ + ร่มร่อนข้ามแผนที่", zh = "大炮与滑翔伞合法快速赶路", tr = "Top ve Planör ile Hızlı Seyahat", tl = "Legit Cannon at Glider" },
+	["Uses Red/Blue/Yellow Cannons, Portals, and Glider for 3x-5x faster legit map travel (auto-falls back to walking)."] = { vi = "Dùng Red/Blue/Yellow Cannon, Portal và Dù để bay nhanh 3x-5x hoàn toàn hợp lệ (tự đi bộ tiếp khi hạ cánh).", ru = "Использует пушки, порталы и планер для быстрого легитного перемещения (3x-5x быстрее).", es = "Usa cañones, portales y planeador para viajar 3x-5x más rápido de forma legítima.", pt = "Usa canhões, portais e planador para viajar 3x-5x mais rápido de forma legítima.", id = "Memakai meriam, portal, dan glider agar perjalanan 3x-5x lebih cepat secara aman.", th = "ใช้ปืนใหญ่ พอร์ทัล และร่มร่อนเดินทางเร็วขึ้น 3-5 เท่าแบบปลอดภัย (เดินต่ออัตโนมัติเมื่อลงพื้น)", zh = "自动使用红/蓝/黄大炮、传送门与滑翔伞进行 3-5 倍合法加速赶路，落地后自动步行微调。", tr = "Toplar, portallar ve planör ile 3x-5x daha hızlı meşru seyahat sağlar.", tl = "Gumagamit ng Cannon, Portal, at Glider para sa 3x-5x mas mabilis na paglipat." },
+	["Select Field"] = { vi = "Chọn Bãi Farm", ru = "Выбор поля", es = "Seleccionar Campo", pt = "Selecionar Campo", id = "Pilih Ladang", th = "เลือกทุ่งฟาร์ม", zh = "选择花田", tr = "Tarla Seç", tl = "Piliin ang Field" },
+	["Select Field 2 (Rotation)"] = { vi = "Chọn Bãi 2 (Xoay vòng)", ru = "Поле 2 (Ротация)", es = "Campo 2 (Rotación)", pt = "Campo 2 (Rotação)", id = "Ladang 2 (Rotasi)", th = "ทุ่งที่ 2 (สลับฟาร์ม)", zh = "轮换花田 2", tr = "2. Tarla (Döngü)", tl = "Field 2 (Rotasyon)" },
+	["Select Field 3 (Rotation)"] = { vi = "Chọn Bãi 3 (Xoay vòng)", ru = "Поле 3 (Ротация)", es = "Campo 3 (Rotación)", pt = "Campo 3 (Rotação)", id = "Ladang 3 (Rotasi)", th = "ทุ่งที่ 3 (สลับฟาร์ม)", zh = "轮换花田 3", tr = "3. Tarla (Döngü)", tl = "Field 3 (Rotasyon)" },
+	["Field Rotation Interval (min)"] = { vi = "Thời gian đổi bãi (phút)", ru = "Интервал смены поля (мин)", es = "Intervalo de Rotación (min)", pt = "Intervalo de Rotação (min)", id = "Interval Rotasi (menit)", th = "เวลาสลับทุ่ง (นาที)", zh = "花田轮换间隔 (分钟)", tr = "Tarla Değişim Süresi (dk)", tl = "Oras ng Pagpalit (min)" },
+	["Field Pattern"] = { vi = "Mẫu di chuyển trong Bãi", ru = "Паттерн движения на поле", es = "Patrón de Campo", pt = "Padrão no Campo", id = "Pola Gerak Ladang", th = "รูปแบบการเดินในทุ่ง", zh = "花田走位模式", tr = "Tarla Hareket Deseni", tl = "Pattern sa Field" },
+	["Smart Token AI (Cluster & Link)"] = { vi = "AI Nhặt Token Thông Minh (Cụm & Link)", ru = "Умный ИИ токенов (Кластеры и Link)", es = "IA Inteligente de Tokens", pt = "IA Inteligente de Tokens", id = "AI Token Pintar (Klaster & Link)", th = "AI เก็บโทเค็นอัจฉริยะ (กลุ่ม & Link)", zh = "智能 Token AI (密集区与连锁)", tr = "Akıllı Token Yapay Zekası", tl = "Smart Token AI (Cluster at Link)" },
+	["Prioritizes Token Link clusters, expiring buff tokens, and smooth sweep paths."] = { vi = "Ưu tiên Token Link gần nhiều token, cứu token buff sắp biến mất và đi theo lộ trình mượt.", ru = "Выбирает Token Link в скоплениях, спасает исчезающие баффы и сглаживает маршрут.", es = "Prioriza grupos de Token Link, buffs por expirar y rutas suaves.", pt = "Prioriza grupos de Token Link, buffs expirando e rotas suaves.", id = "Memprioritaskan Token Link di kerumunan dan buff yang hampir hilang.", th = "ให้ความสำคัญ Token Link ใกล้กลุ่มโทเค็นและช่วยเก็บโทเค็นบัฟที่ใกล้หมดเวลา", zh = "优先拾取密集区的 Token Link、即将消失的增益令牌，并保持平滑路线。", tr = "Token Link kümelerini ve süresi dolan güçlendirmeleri önceliklendirir.", tl = "Inuuna ang Token Link clusters at naglalahong buff tokens." },
+	["Select Farm Method"] = { vi = "Chọn Phương thức Farm", ru = "Методы фарма", es = "Métodos de Farmeo", pt = "Métodos de Farm", id = "Pilih Metode Farm", th = "เลือกวิธีฟาร์ม", zh = "选择采集方式", tr = "Farm Yöntemleri", tl = "Paraan ng Pag-farm" },
+	["Bee Token Priority"] = { vi = "Ưu tiên Token Ong", ru = "Приоритет токенов пчёл", es = "Prioridad de Tokens de Abeja", pt = "Prioridade de Tokens", id = "Prioritas Token Lebah", th = "ลำดับความสำคัญโทเค็นผึ้ง", zh = "蜜蜂技能令牌优先级", tr = "Arı Token Önceliği", tl = "Prayoridad ng Bee Token" },
+	["Auto Dig"] = { vi = "Tự động đào (Auto Dig)", ru = "Авто-копание", es = "Cavar Automático", pt = "Escavação Automática", id = "Gali Otomatis", th = "ขุดอัตโนมัติ", zh = "自动挥铲收集", tr = "Otomatik Kazma", tl = "Auto Dig" },
+	["Auto Farm Selected Field"] = { vi = "Tự động Farm Bãi đã chọn", ru = "Авто-фарм выбранного поля", es = "Autofarmear Campo", pt = "Auto Farmar Campo", id = "Auto Farm Ladang", th = "ฟาร์มทุ่งที่เลือกอัตโนมัติ", zh = "自动采集选定花田", tr = "Seçili Tarlayı Otomatik Farmla", tl = "Auto Farm sa Field" },
+	["Auto Use Sprinkler"] = { vi = "Tự đặt Sprinkler", ru = "Авто-разбрызгиватель", es = "Usar Aspersor Auto.", pt = "Usar Aspersor Auto.", id = "Pasang Sprinkler Otomatis", th = "วางสปริงเกอร์อัตโนมัติ", zh = "自动放置洒水器", tr = "Otomatik Fıskiye", tl = "Auto Gamit ng Sprinkler" },
+	["Auto Convert"] = { vi = "Tự về Tổ xả mật", ru = "Авто-конвертация", es = "Convertir Automático", pt = "Converter Automático", id = "Konversi Otomatis", th = "กลับรังแปลงน้ำผึ้งอัตโนมัติ", zh = "自动回巢转换蜂蜜", tr = "Otomatik Dönüştür", tl = "Auto Convert" },
+	["Auto Quests"] = { vi = "Tự làm Nhiệm vụ", ru = "Авто-квесты", es = "Misiones Automáticas", pt = "Missões Automáticas", id = "Misi Otomatis", th = "ทำเควสต์อัตโนมัติ", zh = "自动做任务", tr = "Otomatik Görevler", tl = "Auto Quests" },
+	["Auto Claim Completed Quests"] = { vi = "Tự nhận & trả Nhiệm vụ", ru = "Авто-сдача квестов", es = "Reclamar Misiones Auto.", pt = "Resgatar Missões Auto.", id = "Klaim Misi Selesai", th = "ส่งเควสต์อัตโนมัติ", zh = "自动领取/提交已完成任务", tr = "Tamamlanan Görevleri Al", tl = "Auto Claim ng Misyon" },
+	-- Settings, Theme, Search, Dialog, SaveManager
+	["Theme"] = { vi = "Chủ đề", ru = "Тема", es = "Tema", pt = "Tema", id = "Tema", th = "ธีม", zh = "界面主题", tr = "Tema", tl = "Tema" },
+	["Changes the interface theme."] = { vi = "Đổi bảng màu giao diện.", ru = "Меняет цветовую тему интерфейса.", es = "Cambia el tema de la interfaz.", pt = "Muda o tema da interface.", id = "Mengubah tema antarmuka.", th = "เปลี่ยนธีมสีของหน้าต่าง", zh = "更改界面配色主题。", tr = "Arayüz temasını değiştirir.", tl = "Pinapalitan ang tema ng UI." },
+	["UI Scale"] = { vi = "Tỉ lệ kích thước UI", ru = "Масштаб интерфейса", es = "Escala de Interfaz", pt = "Escala da Interface", id = "Skala UI", th = "ขนาดหน้าต่าง (Scale)", zh = "界面缩放比例", tr = "Arayüz Ölçeği", tl = "Laki ng UI" },
+	["Auto-fits small/mobile screens or sets a custom window scale."] = { vi = "Tự co giãn cho màn hình nhỏ/điện thoại hoặc đặt tỉ lệ tùy chỉnh.", ru = "Автоподстройка под мобильный экран или ручной масштаб.", es = "Ajusta la ventana para móviles o escala personalizada.", pt = "Ajusta a tela para celular ou define escala personalizada.", id = "Menyesuaikan ukuran layar HP atau skala khusus.", th = "ปรับขนาดอัตโนมัติสำหรับมือถือหรือกำหนดเอง", zh = "自动适配手机小屏或手动设置窗口缩放。", tr = "Mobil ekranlara uyarlar veya özel ölçek ayarlar.", tl = "Kusang umaakma sa mobile screen o custom scale." },
+	["Window Transparency"] = { vi = "Độ trong suốt cửa sổ", ru = "Прозрачность окна", es = "Transparencia", pt = "Transparência", id = "Transparansi Jendela", th = "ความโปร่งใสหน้าต่าง", zh = "窗口透明度", tr = "Pencere Şeffaflığı", tl = "Transparency ng Window" },
+	["Adjusts the window transparency."] = { vi = "Điều chỉnh độ mờ/trong suốt của cửa sổ.", ru = "Настраивает прозрачность окна.", es = "Ajusta la transparencia de la ventana.", pt = "Ajusta a transparência da janela.", id = "Mengatur transparansi jendela.", th = "ปรับความโปร่งใสของหน้าต่าง", zh = "调整窗口背景透明度。", tr = "Pencere şeffaflığını ayarlar.", tl = "Inaayos ang transparency ng window." },
+	["Minimize Bind"] = { vi = "Phím thu gọn UI", ru = "Клавиша скрытия", es = "Tecla Minimizar", pt = "Tecla Minimizar", id = "Tombol Minimize", th = "ปุ่มย่อหน้าต่าง", zh = "最小化快捷键", tr = "Küçültme Tuşu", tl = "Keybind sa Pag-minimize" },
+	["Config name"] = { vi = "Tên cấu hình", ru = "Имя конфига", es = "Nombre del perfil", pt = "Nome da config.", id = "Nama konfigurasi", th = "ชื่อไฟล์ตั้งค่า", zh = "配置名称", tr = "Yapılandırma adı", tl = "Pangalan ng config" },
+	["Config list"] = { vi = "Danh sách cấu hình", ru = "Список конфигов", es = "Lista de perfiles", pt = "Lista de configs", id = "Daftar konfigurasi", th = "รายการตั้งค่า", zh = "配置列表", tr = "Yapılandırma listesi", tl = "Listahan ng config" },
+	["Create config"] = { vi = "Tạo cấu hình", ru = "Создать конфиг", es = "Crear perfil", pt = "Criar config.", id = "Buat konfigurasi", th = "สร้างไฟล์ตั้งค่า", zh = "创建配置", tr = "Yapılandırma oluştur", tl = "Gumawa ng config" },
+	["Load config"] = { vi = "Tải cấu hình", ru = "Загрузить конфиг", es = "Cargar perfil", pt = "Carregar config.", id = "Muat konfigurasi", th = "โหลดตั้งค่า", zh = "加载配置", tr = "Yapılandırmayı yükle", tl = "I-load ang config" },
+	["Overwrite config"] = { vi = "Ghi đè cấu hình", ru = "Перезаписать конфиг", es = "Sobrescribir perfil", pt = "Sobrescrever", id = "Timpa konfigurasi", th = "บันทึกทับ", zh = "覆盖配置", tr = "Üzerine yaz", tl = "I-overwrite ang config" },
+	["Refresh list"] = { vi = "Làm mới danh sách", ru = "Обновить список", es = "Actualizar lista", pt = "Atualizar lista", id = "Segarkan daftar", th = "รีเฟรชรายการ", zh = "刷新列表", tr = "Listeyi yenile", tl = "I-refresh ang list" },
+	["Set as autoload"] = { vi = "Đặt tự tải khi mở", ru = "Автозагрузка", es = "Auto-cargar", pt = "Auto-carregar", id = "Muat Otomatis", th = "ตั้งเป็นโหลดอัตโนมัติ", zh = "设为自动加载", tr = "Otomatik yükle yap", tl = "Itakda na autoload" },
+	["Settings Share Code"] = { vi = "Mã chia sẻ cấu hình", ru = "Код экспорта настроек", es = "Código de Ajustes", pt = "Código de Config.", id = "Kode Bagikan Pengaturan", th = "โค้ดแชร์การตั้งค่า", zh = "配置分享码", tr = "Ayar Paylaşım Kodu", tl = "Code ng Settings" },
+	["Copy Settings Code"] = { vi = "Sao chép mã cấu hình", ru = "Копировать код настроек", es = "Copiar Código", pt = "Copiar Código", id = "Salin Kode Pengaturan", th = "คัดลอกโค้ดตั้งค่า", zh = "复制分享码", tr = "Ayar Kodunu Kopyala", tl = "Kopyahin ang Code" },
+	["Import Settings Code"] = { vi = "Nhập mã cấu hình", ru = "Импортировать код", es = "Importar Código", pt = "Importar Código", id = "Impor Kode Pengaturan", th = "นำเข้าโค้ดตั้งค่า", zh = "导入分享码", tr = "Ayar Kodunu İçe Aktar", tl = "I-import ang Code" },
+	["Search..."] = { vi = "Tìm kiếm...", ru = "Поиск...", es = "Buscar...", pt = "Buscar...", id = "Cari...", th = "ค้นหา...", zh = "搜索...", tr = "Ara...", tl = "Maghanap..." },
+	["Close"] = { vi = "Đóng", ru = "Закрыть", es = "Cerrar", pt = "Fechar", id = "Tutup", th = "ปิด", zh = "关闭", tr = "Kapat", tl = "Isara" },
+	["Are you sure you want to unload the interface?"] = { vi = "Bạn có chắc muốn đóng giao diện không?", ru = "Вы уверены, что хотите закрыть интерфейс?", es = "¿Seguro que quieres cerrar la interfaz?", pt = "Tem certeza que deseja fechar a interface?", id = "Yakin ingin menutup antarmuka?", th = "คุณแน่ใจหรือไม่ว่าต้องการปิดหน้าต่างนี้?", zh = "确定要卸载界面吗？", tr = "Arayüzü kapatmak istediğinize emin misiniz?", tl = "Sigurado ka bang isasara ang interface?" },
+	["Yes"] = { vi = "Có", ru = "Да", es = "Sí", pt = "Sim", id = "Ya", th = "ใช่", zh = "是", tr = "Evet", tl = "Oo" },
+	["No"] = { vi = "Không", ru = "Нет", es = "No", pt = "Não", id = "Tidak", th = "ไม่", zh = "否", tr = "Hayır", tl = "Hindi" },
+	["The script has been loaded."] = { vi = "Đã tải xong script.", ru = "Скрипт загружен.", es = "Script cargado.", pt = "Script carregado.", id = "Skrip berhasil dimuat.", th = "โหลดสคริปต์เสร็จสิ้นแล้ว", zh = "脚本已加载完成。", tr = "Script yüklendi.", tl = "Na-load na ang script." },
+	["Quick Start Ready"] = { vi = "Sẵn sàng chạy nhanh", ru = "Быстрый старт готов", es = "Inicio Rápido Listo", pt = "Início Rápido Pronto", id = "Mulai Cepat Siap", th = "พร้อมเริ่มใช้งานด่วน", zh = "快捷启动已就绪", tr = "Hızlı Başlat Hazır", tl = "Handa na ang Quick Start" },
+	["Language Changed"] = { vi = "Đã đổi ngôn ngữ", ru = "Язык изменён", es = "Idioma Cambiado", pt = "Idioma Alterado", id = "Bahasa Diubah", th = "เปลี่ยนภาษาแล้ว", zh = "语言已切换", tr = "Dil Değiştirildi", tl = "Napalitan ang Wika" },
+}
+
+local I18N_PREFIXES = {
+	{ prefix = "Latest Update: ", map = { vi = "Cập nhật: ", ru = "Обновлено: ", es = "Última Act.: ", pt = "Atualização: ", id = "Pembaruan: ", th = "อัปเดตล่าสุด: ", zh = "最后更新: ", tr = "Son Güncelleme: ", tl = "Huling Update: " } },
+	{ prefix = "Total Updates Logged: ", map = { vi = "Tổng số bản cập nhật: ", ru = "Всего обновлений: ", es = "Total de actualizaciones: ", pt = "Total de atualizações: ", id = "Total pembaruan: ", th = "จำนวนอัปเดตทั้งหมด: ", zh = "已记录更新总数: ", tr = "Toplam güncelleme: ", tl = "Kabuuang update: " } },
+	{ prefix = "Current autoload config: ", map = { vi = "Cấu hình tự tải hiện tại: ", ru = "Автозагрузка конфига: ", es = "Perfil auto-cargado: ", pt = "Config. automática: ", id = "Konfig muat otomatis: ", th = "ค่าโหลดอัตโนมัติ: ", zh = "当前自动加载配置: ", tr = "Otomatik yüklenen: ", tl = "Kasalukuyang autoload: " } },
+	{ prefix = "Took: ", map = { vi = "Mất: ", ru = "Время: ", es = "Tardó: ", pt = "Tempo: ", id = "Waktu: ", th = "ใช้เวลา: ", zh = "耗时: ", tr = "Süre: ", tl = "Inabot: " } },
+	{ prefix = "Search Results (", map = { vi = "Kết quả tìm (", ru = "Результаты (", es = "Resultados (", pt = "Resultados (", id = "Hasil Cari (", th = "ผลลัพธ์ (", zh = "搜索结果 (", tr = "Sonuçlar (", tl = "Resulta (" } },
+}
+
+function Library:NormalizeLanguage(lang)
+	if type(lang) ~= "string" then
+		return "en", "English", "English"
+	end
+	local trimmed = lang:gsub("^%s+", ""):gsub("%s+$", "")
+	local low = string.lower(trimmed)
+	local hit = LANGUAGE_ALIASES[low]
+	if hit then
+		return hit[1], hit[2], hit[3]
+	end
+	return "en", "English", "English"
+end
+
+function Library:Translate(text)
+	if text == nil then
+		return ""
+	end
+	local s = tostring(text)
+	local code = Library.LanguageCode or "en"
+	if code == "en" or s == "" then
+		return s
+	end
+	local exactEntry = I18N_EXACT[s]
+	if exactEntry and exactEntry[code] then
+		return exactEntry[code]
+	end
+	for _, rule in ipairs(I18N_PREFIXES) do
+		local p = rule.prefix
+		if s:sub(1, #p) == p then
+			local trP = rule.map[code]
+			if trP then
+				return trP .. s:sub(#p + 1)
+			end
+		end
+	end
+	return s
+end
+
+function Library:RegisterTranslatable(target, applyFn)
+	if type(applyFn) ~= "function" then
+		return
+	end
+	table.insert(Library._translatables, {
+		target = target,
+		apply = applyFn,
+	})
+end
+
+function Library:OnLanguageChanged(cb)
+	if type(cb) == "function" then
+		table.insert(Library._onLanguageChanged, cb)
+	end
+end
+
+function Library:SetLanguage(lang)
+	local code, displayName, asciiName = Library:NormalizeLanguage(lang)
+	local changed = (Library.LanguageCode ~= code) or (Library.Language ~= displayName)
+	Library.LanguageCode = code
+	Library.Language = displayName
+	Library.LanguageAscii = asciiName
+	for i = #Library._translatables, 1, -1 do
+		local rec = Library._translatables[i]
+		local tgt = rec.target
+		local alive = true
+		if typeof(tgt) == "Instance" then
+			local okP, par = pcall(function() return tgt.Parent end)
+			if not okP or par == nil then
+				alive = false
+			end
+		end
+		if not alive then
+			table.remove(Library._translatables, i)
+		else
+			pcall(rec.apply)
+		end
+	end
+	if Library._refreshSearchLanguage then
+		pcall(Library._refreshSearchLanguage)
+	end
+	if changed and not Library._settingLanguage then
+		Library._settingLanguage = true
+		for _, cb in ipairs(Library._onLanguageChanged) do
+			pcall(cb, code, asciiName, displayName)
+		end
+		Library._settingLanguage = false
+	end
+	return code, displayName, asciiName
+end
+
+Library.ScaleMode = "Auto"
+
 function Library.GetUIScale()
 	local w = Library.Window
 	if w and w.UIScale and typeof(w.UIScale.Scale) == "number" and w.UIScale.Scale > 0.05 then
@@ -1923,6 +2183,266 @@ end
 function Library:SetUIScale(modeOrScale)
 	if modeOrScale == nil then
 		Library.ScaleMode = "Auto"
+
+Library.Languages = {
+	"English",
+	"Tiếng Việt",
+	"Русский",
+	"Español",
+	"Português",
+	"Bahasa Indonesia",
+	"ไทย",
+	"中文",
+	"Türkçe",
+	"Filipino",
+}
+
+local LANGUAGE_ALIASES = {
+	english = { "en", "English", "English" },
+	en = { "en", "English", "English" },
+	vietnamese = { "vi", "Tiếng Việt", "Vietnamese" },
+	["tiếng việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
+	["tieng viet"] = { "vi", "Tiếng Việt", "Vietnamese" },
+	vi = { "vi", "Tiếng Việt", "Vietnamese" },
+	russian = { "ru", "Русский", "Russian" },
+	["русский"] = { "ru", "Русский", "Russian" },
+	ru = { "ru", "Русский", "Russian" },
+	spanish = { "es", "Español", "Spanish" },
+	["español"] = { "es", "Español", "Spanish" },
+	espanol = { "es", "Español", "Spanish" },
+	es = { "es", "Español", "Spanish" },
+	portuguese = { "pt", "Português", "Portuguese" },
+	["português"] = { "pt", "Português", "Portuguese" },
+	portugues = { "pt", "Português", "Portuguese" },
+	pt = { "pt", "Português", "Portuguese" },
+	indonesian = { "id", "Bahasa Indonesia", "Indonesian" },
+	["bahasa indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
+	id = { "id", "Bahasa Indonesia", "Indonesian" },
+	thai = { "th", "ไทย", "Thai" },
+	["ไทย"] = { "th", "ไทย", "Thai" },
+	th = { "th", "ไทย", "Thai" },
+	chinese = { "zh", "中文", "Chinese" },
+	["中文"] = { "zh", "中文", "Chinese" },
+	zh = { "zh", "中文", "Chinese" },
+	turkish = { "tr", "Türkçe", "Turkish" },
+	["türkçe"] = { "tr", "Türkçe", "Turkish" },
+	turkce = { "tr", "Türkçe", "Turkish" },
+	tr = { "tr", "Türkçe", "Turkish" },
+	filipino = { "tl", "Filipino", "Filipino" },
+	tagalog = { "tl", "Filipino", "Filipino" },
+	tl = { "tl", "Filipino", "Filipino" },
+}
+
+Library.Language = "English"
+Library.LanguageCode = "en"
+Library.LanguageAscii = "English"
+Library._translatables = {}
+Library._onLanguageChanged = {}
+Library._settingLanguage = false
+
+local I18N_EXACT = {
+	-- Tabs
+	["Home"] = { vi = "Trang chủ", ru = "Главная", es = "Inicio", pt = "Início", id = "Beranda", th = "หน้าหลัก", zh = "主页", tr = "Ana Sayfa", tl = "Tahanan" },
+	["Farming"] = { vi = "Cày mật", ru = "Фарм", es = "Farmeo", pt = "Farm", id = "Farming", th = "ฟาร์ม", zh = "采集", tr = "Farm", tl = "Pag-farm" },
+	["Quests"] = { vi = "Nhiệm vụ", ru = "Квесты", es = "Misiones", pt = "Missões", id = "Misi", th = "เควสต์", zh = "任务", tr = "Görevler", tl = "Mga Misyon" },
+	["Combat"] = { vi = "Chiến đấu", ru = "Бой", es = "Combate", pt = "Combate", id = "Tempur", th = "ต่อสู้", zh = "战斗", tr = "Savaş", tl = "Labanan" },
+	["Planters"] = { vi = "Chậu cây", ru = "Плантеры", es = "Macetas", pt = "Vasos", id = "Planter", th = "กระถาง", zh = "种植盆", tr = "Saksılar", tl = "Mga Planter" },
+	["Hive & Gear"] = { vi = "Tổ & Trang bị", ru = "Улей и Снаряж.", es = "Colmena y Equipo", pt = "Colmeia e Equip.", id = "Sarang & Gear", th = "รังและอุปกรณ์", zh = "蜂巢与装备", tr = "Kovan ve Ekipman", tl = "Hive at Gamit" },
+	["Activities"] = { vi = "Hoạt động", ru = "Активности", es = "Actividades", pt = "Atividades", id = "Aktivitas", th = "กิจกรรม", zh = "活动", tr = "Etkinlikler", tl = "Mga Aktibidad" },
+	["Utility & Safety"] = { vi = "Tiện ích & An toàn", ru = "Утилиты и Защита", es = "Utilidad y Seg.", pt = "Utilidade e Seg.", id = "Utilitas & Aman", th = "เครื่องมือ/ปลอดภัย", zh = "工具与安全", tr = "Araçlar ve Güvenlik", tl = "Gamit at Ligtas" },
+	["Priority"] = { vi = "Ưu tiên", ru = "Приоритет", es = "Prioridad", pt = "Prioridade", id = "Prioritas", th = "ลำดับสำคัญ", zh = "优先级", tr = "Öncelik", tl = "Prayoridad" },
+	["AI Advisor"] = { vi = "Cố vấn AI", ru = "ИИ-Советник", es = "Asesor IA", pt = "Consultor IA", id = "Penasihat AI", th = "ผู้ช่วย AI", zh = "AI 顾问", tr = "AI Danışman", tl = "AI Tagapayo" },
+	["Settings"] = { vi = "Cài đặt", ru = "Настройки", es = "Ajustes", pt = "Configurações", id = "Pengaturan", th = "ตั้งค่า", zh = "设置", tr = "Ayarlar", tl = "Mga Setting" },
+	["Update Logs"] = { vi = "Nhật ký cập nhật", ru = "Обновления", es = "Registro de Cambios", pt = "Atualizações", id = "Log Pembaruan", th = "ประวัติอัปเดต", zh = "更新日志", tr = "Güncelleme Notları", tl = "Mga Update" },
+	-- Section Titles
+	["Live Dashboard"] = { vi = "Bảng điều khiển trực tiếp", ru = "Живая панель", es = "Panel en Vivo", pt = "Painel ao Vivo", id = "Dasbor Langsung", th = "แดชบอร์ดสด", zh = "实时仪表盘", tr = "Canlı Panel", tl = "Live na Dashboard" },
+	["Quick Actions"] = { vi = "Thao tác nhanh", ru = "Быстрые действия", es = "Acciones Rápidas", pt = "Ações Rápidas", id = "Aksi Cepat", th = "คำสั่งด่วน", zh = "快捷操作", tr = "Hızlı İşlemler", tl = "Mabilis na Aksyon" },
+	["Global Loot & Rare Drops"] = { vi = "Nhặt đồ & Vật phẩm hiếm", ru = "Дроп и Редкие предметы", es = "Botín Global y Raros", pt = "Loot Global e Raros", id = "Loot Global & Langka", th = "ของดรอปและของหายาก", zh = "全局掉落与稀有道具", tr = "Global Ganimet ve Nadir", tl = "Global Loot at Bihira" },
+	["Global Strategy & Priority"] = { vi = "Chiến lược & Ưu tiên chung", ru = "Общая стратегия", es = "Estrategia Global", pt = "Estratégia Global", id = "Strategi & Prioritas", th = "กลยุทธ์และลำดับสำคัญ", zh = "全局策略与优先级", tr = "Genel Strateji ve Öncelik", tl = "Global na Estratehiya" },
+	["Navigation & Speed Safety"] = { vi = "Di chuyển & An toàn tốc độ", ru = "Навигация и Скорость", es = "Navegación y Velocidad", pt = "Navegação e Velocidade", id = "Navigasi & Kecepatan", th = "การเดินทางและความเร็ว", zh = "移动与速度安全", tr = "Navigasyon ve Hız", tl = "Nabigasyon at Bilis" },
+	["Field & Method Setup"] = { vi = "Cài đặt Bãi & Cách Farm", ru = "Поле и Метод фарма", es = "Campo y Método", pt = "Campo e Método", id = "Pengaturan Ladang", th = "ตั้งค่าทุ่งและวิธีฟาร์ม", zh = "花田与采集方式", tr = "Tarla ve Farm Yöntemi", tl = "Field at Paraan" },
+	["Conversion & Balloons"] = { vi = "Xả túi & Bong bóng", ru = "Конвертация и Шары", es = "Conversión y Globos", pt = "Conversão e Balões", id = "Konversi & Balon", th = "แปลงน้ำผึ้งและลูกโป่ง", zh = "转换蜂蜜与气球", tr = "Dönüştürme ve Balonlar", tl = "Pag-convert at Lobo" },
+	["Boosts & Sprouts"] = { vi = "Boost & Chồi non", ru = "Бусты и Ростки", es = "Potenciadores y Brotes", pt = "Boosts e Brotos", id = "Boost & Tunas", th = "บูสต์และต้นอ่อน", zh = "增益与豆芽", tr = "Güçlendirme ve Filizler", tl = "Mga Boost at Sprout" },
+	["Quest Settings"] = { vi = "Cài đặt Nhiệm vụ", ru = "Настройки квестов", es = "Ajustes de Misiones", pt = "Config. de Missões", id = "Pengaturan Misi", th = "ตั้งค่าเควสต์", zh = "任务设置", tr = "Görev Ayarları", tl = "Setting ng Misyon" },
+	["Mob & Boss Farming"] = { vi = "Đánh Quái & Boss", ru = "Фарм мобов и боссов", es = "Mobs y Jefes", pt = "Mobs e Chefes", id = "Farm Mob & Bos", th = "ตีมอนและบอส", zh = "怪物与首领", tr = "Canavar ve Boss Farm", tl = "Mob at Boss Farm" },
+	["Puffshroom Farming"] = { vi = "Farm Nấm Puffshroom", ru = "Фарм Пуффшрумов", es = "Farmeo de Puffshrooms", pt = "Farm de Puffshroom", id = "Farm Puffshroom", th = "ฟาร์มเห็ดพัฟชรูม", zh = "收集烟雾蘑菇", tr = "Puffshroom Farm", tl = "Puffshroom Farm" },
+	["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" },
+	["Hive Management"] = { vi = "Quản lý Tổ ong", ru = "Управление ульем", es = "Gestión de Colmena", pt = "Gestão da Colmeia", id = "Manajemen Sarang", th = "จัดการรังผึ้ง", zh = "蜂巢管理", tr = "Kovan Yönetimi", tl = "Pamamahala ng Hive" },
+	["Gear Upgrades"] = { vi = "Nâng cấp Trang bị", ru = "Улучшение снаряж.", es = "Mejoras de Equipo", pt = "Melhorias de Equip.", id = "Upgrade Perlengkapan", th = "อัปเกรดอุปกรณ์", zh = "装备升级", tr = "Ekipman Yükseltme", tl = "Pag-upgrade ng Gamit" },
+	["Interface"] = { vi = "Giao diện", ru = "Интерфейс", es = "Interfaz", pt = "Interface", id = "Antarmuka", th = "อินเทอร์เฟซ", zh = "界面设置", tr = "Arayüz", tl = "Interface" },
+	["Configuration"] = { vi = "Cấu hình", ru = "Конфигурация", es = "Configuración", pt = "Configuração", id = "Konfigurasi", th = "การกำหนดค่า", zh = "配置管理", tr = "Yapılandırma", tl = "Konpigurasyon" },
+	["Shareable Settings (Copy & Import)"] = { vi = "Chia sẻ Cài đặt (Sao chép & Nhập)", ru = "Обмен настройками", es = "Compartir Ajustes", pt = "Compartilhar Config.", id = "Bagikan Pengaturan", th = "แชร์การตั้งค่า", zh = "分享配置 (复制与导入)", tr = "Ayarları Paylaş", tl = "Ibahagi ang Settings" },
+	["About & Safety Notice"] = { vi = "Thông tin & Lưu ý an toàn", ru = "О скрипте и Безопасность", es = "Acerca de y Seguridad", pt = "Sobre e Segurança", id = "Tentang & Keamanan", th = "เกี่ยวกับและความปลอดภัย", zh = "关于与安全提示", tr = "Hakkında ve Güvenlik", tl = "Tungkol at Ligtas" },
+	["Latest Update"] = { vi = "Cập nhật mới nhất", ru = "Последнее обновление", es = "Última Actualización", pt = "Última Atualização", id = "Pembaruan Terbaru", th = "อัปเดตล่าสุด", zh = "最新更新", tr = "Son Güncelleme", tl = "Pinakabagong Update" },
+	["Update History"] = { vi = "Lịch sử cập nhật", ru = "История обновлений", es = "Historial de Cambios", pt = "Histórico de Updates", id = "Riwayat Pembaruan", th = "ประวัติการอัปเดต", zh = "更新历史", tr = "Güncelleme Geçmişi", tl = "Kasaysayan ng Update" },
+	-- Dashboard & Key Elements
+	["Bot Status"] = { vi = "Trạng thái Bot", ru = "Статус бота", es = "Estado del Bot", pt = "Status do Bot", id = "Status Bot", th = "สถานะบอท", zh = "脚本状态", tr = "Bot Durumu", tl = "Katayuan ng Bot" },
+	["Economy & Planters"] = { vi = "Kinh tế & Chậu cây", ru = "Экономика и Плантеры", es = "Economía y Macetas", pt = "Economia e Vasos", id = "Ekonomi & Planter", th = "รายได้และกระถาง", zh = "收益与种植盆", tr = "Ekonomi ve Saksılar", tl = "Ekonomiya at Planter" },
+	["Quests & Combat"] = { vi = "Nhiệm vụ & Chiến đấu", ru = "Квесты и Бой", es = "Misiones y Combate", pt = "Missões e Combate", id = "Misi & Tempur", th = "เควสต์และการต่อสู้", zh = "任务与战斗", tr = "Görevler ve Savaş", tl = "Misyon at Laban" },
+	["Session Summary"] = { vi = "Tóm tắt phiên", ru = "Итоги сессии", es = "Resumen de Sesión", pt = "Resumo da Sessão", id = "Ringkasan Sesi", th = "สรุปเซสชัน", zh = "本次会话统计", tr = "Oturum Özeti", tl = "Buod ng Sesyon" },
+	["Quick Start (Farm + Quests)"] = { vi = "Chạy Nhanh (Farm + Nhiệm vụ)", ru = "Быстрый старт (Фарм + Квесты)", es = "Inicio Rápido (Farm + Misiones)", pt = "Início Rápido (Farm + Missões)", id = "Mulai Cepat (Farm + Misi)", th = "เริ่มด่วน (ฟาร์ม + เควสต์)", zh = "一键启动 (采集 + 任务)", tr = "Hızlı Başlat (Farm + Görev)", tl = "Mabilisang Simula" },
+	["Applies safe starter Farm + Quest + Sprinkler settings and starts gathering."] = { vi = "Áp dụng nhanh cấu hình Farm + Nhiệm vụ + Sprinkler an toàn và bắt đầu chạy.", ru = "Применяет безопасные настройки фарма, квестов и разбрызгивателей.", es = "Aplica ajustes seguros iniciales de farm, misiones y aspersores.", pt = "Aplica configurações seguras de farm, missões e aspersores.", id = "Menerapkan pengaturan awal aman untuk Farm + Misi + Sprinkler.", th = "ใช้การตั้งค่าฟาร์ม เควสต์ และสปริงเกอร์ที่ปลอดภัยและเริ่มทำงานทันที", zh = "应用安全的采集 + 任务 + 洒水器预设并立即开始。", tr = "Güvenli Farm + Görev + Fıskiye ayarlarını uygular ve başlatır.", tl = "Inilalapat ang ligtas na Farm + Misyon + Sprinkler settings." },
+	["Stop All Automation"] = { vi = "Tạm dừng toàn bộ Auto", ru = "Остановить всю автоматизацию", es = "Detener Automatización", pt = "Parar Toda Automação", id = "Hentikan Semua Otomasi", th = "หยุดระบบอัตโนมัติทั้งหมด", zh = "暂停所有自动化", tr = "Tüm Otomasyonu Durdur", tl = "Itigil Lahat ng Auto" },
+	["Toggle ON to pause every running task safely (remembers your toggles so turning OFF restores them)."] = { vi = "Bật để tạm dừng an toàn mọi tác vụ (tự nhớ cấu hình để bật lại khi tắt).", ru = "Включите для безопасной паузы всех задач (запоминает ваши переключатели).", es = "Activa para pausar todas las tareas de forma segura (recuerda tus opciones).", pt = "Ative para pausar todas as tarefas com segurança (lembra suas opções).", id = "Aktifkan untuk menjeda semua tugas dengan aman.", th = "เปิดเพื่อหยุดทุกงานชั่วคราวอย่างปลอดภัย (จำค่าเดิมไว้)", zh = "开启以安全暂停所有任务（会记住当前开关，关闭即可恢复）。", tr = "Tüm görevleri güvenle duraklatmak için açın (ayarları hatırlar).", tl = "I-on upang pansamantalang ihinto ang lahat nang ligtas." },
+	["GUI Language"] = { vi = "Ngôn ngữ Giao diện", ru = "Язык интерфейса", es = "Idioma de la Interfaz", pt = "Idioma da Interface", id = "Bahasa Antarmuka", th = "ภาษาของเมนู", zh = "界面语言", tr = "Arayüz Dili", tl = "Wika ng GUI" },
+	["Switch display language across tabs, sections, and controls."] = { vi = "Đổi ngôn ngữ hiển thị cho toàn bộ tab, mục và nút điều khiển.", ru = "Переключение языка интерфейса для вкладок, разделов и настроек.", es = "Cambia el idioma en pestañas, secciones y controles.", pt = "Muda o idioma de exibição em abas, seções e controles.", id = "Ubah bahasa tampilan di semua tab dan kontrol.", th = "เปลี่ยนภาษาที่แสดงผลในทุกแท็บและเมนูควบคุม", zh = "切换所有标签页、分区与控件的显示语言。", tr = "Sekmeler ve kontroller için arayüz dilini değiştirir.", tl = "Palitan ang wika ng UI sa lahat ng tab at kontrol." },
+	["Language"] = { vi = "Ngôn ngữ", ru = "Язык", es = "Idioma", pt = "Idioma", id = "Bahasa", th = "ภาษา", zh = "语言", tr = "Dil", tl = "Wika" },
+	["Changes the display language of the interface."] = { vi = "Thay đổi ngôn ngữ hiển thị của giao diện.", ru = "Изменяет язык отображения интерфейса.", es = "Cambia el idioma de visualización de la interfaz.", pt = "Altera o idioma de exibição da interface.", id = "Mengubah bahasa tampilan antarmuka.", th = "เปลี่ยนภาษาที่แสดงบนหน้าต่างเมนู", zh = "更改界面的显示语言。", tr = "Arayüzün görüntüleme dilini değiştirir.", tl = "Pinapalitan ang wika ng interface." },
+	["Anti AFK"] = { vi = "Chống AFK", ru = "Анти-АФК", es = "Anti AFK", pt = "Anti AFK", id = "Anti AFK", th = "กันหลุด AFK", zh = "防挂机踢出", tr = "Anti AFK", tl = "Anti AFK" },
+	["Auto Rejoin When Kicked"] = { vi = "Tự vào lại khi bị Kick", ru = "Авто-перезаход при кике", es = "Reconectar al ser Expulsado", pt = "Reconectar se Expulso", id = "Gabung Ulang Otomatis", th = "เข้าเซิร์ฟใหม่อัตโนมัติเมื่อโดนเตะ", zh = "被踢出时自动重连", tr = "Atılınca Tekrar Bağlan", tl = "Auto Rejoin kapag Na-kick" },
+	["Drop Token Priority"] = { vi = "Ưu tiên nhặt Token rơi", ru = "Приоритет подбора дропа", es = "Prioridad de Drops", pt = "Prioridade de Drops", id = "Prioritas Token Jatuh", th = "ลำดับการเก็บของดรอป", zh = "掉落物拾取优先级", tr = "Düşen Token Önceliği", tl = "Prayoridad ng Drop Token" },
+	["Rare Items to Instant TP"] = { vi = "Vật phẩm hiếm để TP nhặt ngay", ru = "Редкие предметы для ТП", es = "Objetos Raros (TP Instant.)", pt = "Itens Raros (TP Instant.)", id = "Item Langka untuk TP Instan", th = "ของหายากสำหรับ TP เก็บทันที", zh = "瞬移拾取的稀有道具", tr = "Anında TP Nadir Eşyalar", tl = "Bihirang Item para i-TP" },
+	["Auto Collect Rare Items (Instant TP)"] = { vi = "Tự nhặt vật phẩm hiếm (Instant TP)", ru = "Автосбор редких (ТП)", es = "Recoger Raros (TP Instant.)", pt = "Coletar Raros (TP Instant.)", id = "Ambil Item Langka (TP Instan)", th = "เก็บของหายากอัตโนมัติ (TP)", zh = "自动瞬移拾取稀有道具", tr = "Nadir Eşyaları Otomatik Topla", tl = "Auto Kolekta ng Bihira (TP)" },
+	["Remote Activation Mode"] = { vi = "Chế độ kích hoạt Remote", ru = "Режим активации объектов", es = "Modo de Activación Remota", pt = "Modo de Ativação Remota", id = "Mode Aktivasi Remote", th = "โหมดเปิดใช้งาน Toy/Remote", zh = "远程触发模式", tr = "Uzaktan Tetikleme Modu", tl = "Remote Activation Mode" },
+	["Priority Preset"] = { vi = "Mẫu ưu tiên", ru = "Профиль приоритетов", es = "Perfil de Prioridad", pt = "Perfil de Prioridade", id = "Preset Prioritas", th = "พรีเซ็ตลำดับสำคัญ", zh = "优先级预设", tr = "Öncelik Ön Ayarı", tl = "Preset ng Prayoridad" },
+	["Field Priority Mode"] = { vi = "Thứ tự ưu tiên chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad de Campo", pt = "Prioridade de Campo", id = "Mode Prioritas Ladang", th = "ลำดับการเลือกทุ่งฟาร์ม", zh = "花田选择优先级", tr = "Tarla Öncelik Modu", tl = "Paraan ng Prayoridad ng Field" },
+	["Allow Gather Interrupt"] = { vi = "Cho phép ngắt Farm để làm việc khác", ru = "Разрешить прерывание фарма", es = "Permitir Interrumpir Farmeo", pt = "Permitir Interromper Farm", id = "Izinkan Jeda Farm", th = "อนุญาตให้แทรกงานอื่นขณะฟาร์ม", zh = "允许打断当前采集执行高优任务", tr = "Toplamayı Bölmeye İzin Ver", tl = "Payagan ang Pagputol sa Farm" },
+	["Gather Interrupt Whitelist"] = { vi = "Danh sách được phép ngắt Farm", ru = "Разрешённые прерывания", es = "Lista Blanca de Interrupción", pt = "Lista de Interrupção", id = "Daftar Putih Interupsi", th = "รายการงานที่แทรกฟาร์มได้", zh = "允许打断采集的任务白名单", tr = "Bölme Beyaz Listesi", tl = "Whitelist ng Pagputol" },
+	["Default Mask"] = { vi = "Mặt nạ mặc định", ru = "Маска по умолчанию", es = "Máscara Predeterminada", pt = "Máscara Padrão", id = "Masker Default", th = "หน้ากากเริ่มต้น", zh = "默认面具", tr = "Varsayılan Maske", tl = "Default na Maskara" },
+	["High-Speed Mode"] = { vi = "Chế độ Tốc độ cao (Tween)", ru = "Быстрый режим (Tween)", es = "Modo Alta Velocidad", pt = "Modo Alta Velocidade", id = "Mode Kecepatan Tinggi", th = "โหมดความเร็วสูง (Tween)", zh = "高速飞行模式 (Tween)", tr = "Yüksek Hız Modu", tl = "High-Speed Mode" },
+	["Legit Cannon & Glider Travel"] = { vi = "Bắn Đại bác & Lướt Dù hợp lệ", ru = "Быстрый перелёт (Пушка + Планер)", es = "Viaje con Cañón y Planeador", pt = "Viagem de Canhão e Planador", id = "Terbang Meriam & Glider", th = "ยิงปืนใหญ่ + ร่มร่อนข้ามแผนที่", zh = "大炮与滑翔伞合法快速赶路", tr = "Top ve Planör ile Hızlı Seyahat", tl = "Legit Cannon at Glider" },
+	["Uses Red/Blue/Yellow Cannons, Portals, and Glider for 3x-5x faster legit map travel (auto-falls back to walking)."] = { vi = "Dùng Red/Blue/Yellow Cannon, Portal và Dù để bay nhanh 3x-5x hoàn toàn hợp lệ (tự đi bộ tiếp khi hạ cánh).", ru = "Использует пушки, порталы и планер для быстрого легитного перемещения (3x-5x быстрее).", es = "Usa cañones, portales y planeador para viajar 3x-5x más rápido de forma legítima.", pt = "Usa canhões, portais e planador para viajar 3x-5x mais rápido de forma legítima.", id = "Memakai meriam, portal, dan glider agar perjalanan 3x-5x lebih cepat secara aman.", th = "ใช้ปืนใหญ่ พอร์ทัล และร่มร่อนเดินทางเร็วขึ้น 3-5 เท่าแบบปลอดภัย (เดินต่ออัตโนมัติเมื่อลงพื้น)", zh = "自动使用红/蓝/黄大炮、传送门与滑翔伞进行 3-5 倍合法加速赶路，落地后自动步行微调。", tr = "Toplar, portallar ve planör ile 3x-5x daha hızlı meşru seyahat sağlar.", tl = "Gumagamit ng Cannon, Portal, at Glider para sa 3x-5x mas mabilis na paglipat." },
+	["Select Field"] = { vi = "Chọn Bãi Farm", ru = "Выбор поля", es = "Seleccionar Campo", pt = "Selecionar Campo", id = "Pilih Ladang", th = "เลือกทุ่งฟาร์ม", zh = "选择花田", tr = "Tarla Seç", tl = "Piliin ang Field" },
+	["Select Field 2 (Rotation)"] = { vi = "Chọn Bãi 2 (Xoay vòng)", ru = "Поле 2 (Ротация)", es = "Campo 2 (Rotación)", pt = "Campo 2 (Rotação)", id = "Ladang 2 (Rotasi)", th = "ทุ่งที่ 2 (สลับฟาร์ม)", zh = "轮换花田 2", tr = "2. Tarla (Döngü)", tl = "Field 2 (Rotasyon)" },
+	["Select Field 3 (Rotation)"] = { vi = "Chọn Bãi 3 (Xoay vòng)", ru = "Поле 3 (Ротация)", es = "Campo 3 (Rotación)", pt = "Campo 3 (Rotação)", id = "Ladang 3 (Rotasi)", th = "ทุ่งที่ 3 (สลับฟาร์ม)", zh = "轮换花田 3", tr = "3. Tarla (Döngü)", tl = "Field 3 (Rotasyon)" },
+	["Field Rotation Interval (min)"] = { vi = "Thời gian đổi bãi (phút)", ru = "Интервал смены поля (мин)", es = "Intervalo de Rotación (min)", pt = "Intervalo de Rotação (min)", id = "Interval Rotasi (menit)", th = "เวลาสลับทุ่ง (นาที)", zh = "花田轮换间隔 (分钟)", tr = "Tarla Değişim Süresi (dk)", tl = "Oras ng Pagpalit (min)" },
+	["Field Pattern"] = { vi = "Mẫu di chuyển trong Bãi", ru = "Паттерн движения на поле", es = "Patrón de Campo", pt = "Padrão no Campo", id = "Pola Gerak Ladang", th = "รูปแบบการเดินในทุ่ง", zh = "花田走位模式", tr = "Tarla Hareket Deseni", tl = "Pattern sa Field" },
+	["Smart Token AI (Cluster & Link)"] = { vi = "AI Nhặt Token Thông Minh (Cụm & Link)", ru = "Умный ИИ токенов (Кластеры и Link)", es = "IA Inteligente de Tokens", pt = "IA Inteligente de Tokens", id = "AI Token Pintar (Klaster & Link)", th = "AI เก็บโทเค็นอัจฉริยะ (กลุ่ม & Link)", zh = "智能 Token AI (密集区与连锁)", tr = "Akıllı Token Yapay Zekası", tl = "Smart Token AI (Cluster at Link)" },
+	["Prioritizes Token Link clusters, expiring buff tokens, and smooth sweep paths."] = { vi = "Ưu tiên Token Link gần nhiều token, cứu token buff sắp biến mất và đi theo lộ trình mượt.", ru = "Выбирает Token Link в скоплениях, спасает исчезающие баффы и сглаживает маршрут.", es = "Prioriza grupos de Token Link, buffs por expirar y rutas suaves.", pt = "Prioriza grupos de Token Link, buffs expirando e rotas suaves.", id = "Memprioritaskan Token Link di kerumunan dan buff yang hampir hilang.", th = "ให้ความสำคัญ Token Link ใกล้กลุ่มโทเค็นและช่วยเก็บโทเค็นบัฟที่ใกล้หมดเวลา", zh = "优先拾取密集区的 Token Link、即将消失的增益令牌，并保持平滑路线。", tr = "Token Link kümelerini ve süresi dolan güçlendirmeleri önceliklendirir.", tl = "Inuuna ang Token Link clusters at naglalahong buff tokens." },
+	["Select Farm Method"] = { vi = "Chọn Phương thức Farm", ru = "Методы фарма", es = "Métodos de Farmeo", pt = "Métodos de Farm", id = "Pilih Metode Farm", th = "เลือกวิธีฟาร์ม", zh = "选择采集方式", tr = "Farm Yöntemleri", tl = "Paraan ng Pag-farm" },
+	["Bee Token Priority"] = { vi = "Ưu tiên Token Ong", ru = "Приоритет токенов пчёл", es = "Prioridad de Tokens de Abeja", pt = "Prioridade de Tokens", id = "Prioritas Token Lebah", th = "ลำดับความสำคัญโทเค็นผึ้ง", zh = "蜜蜂技能令牌优先级", tr = "Arı Token Önceliği", tl = "Prayoridad ng Bee Token" },
+	["Auto Dig"] = { vi = "Tự động đào (Auto Dig)", ru = "Авто-копание", es = "Cavar Automático", pt = "Escavação Automática", id = "Gali Otomatis", th = "ขุดอัตโนมัติ", zh = "自动挥铲收集", tr = "Otomatik Kazma", tl = "Auto Dig" },
+	["Auto Farm Selected Field"] = { vi = "Tự động Farm Bãi đã chọn", ru = "Авто-фарм выбранного поля", es = "Autofarmear Campo", pt = "Auto Farmar Campo", id = "Auto Farm Ladang", th = "ฟาร์มทุ่งที่เลือกอัตโนมัติ", zh = "自动采集选定花田", tr = "Seçili Tarlayı Otomatik Farmla", tl = "Auto Farm sa Field" },
+	["Auto Use Sprinkler"] = { vi = "Tự đặt Sprinkler", ru = "Авто-разбрызгиватель", es = "Usar Aspersor Auto.", pt = "Usar Aspersor Auto.", id = "Pasang Sprinkler Otomatis", th = "วางสปริงเกอร์อัตโนมัติ", zh = "自动放置洒水器", tr = "Otomatik Fıskiye", tl = "Auto Gamit ng Sprinkler" },
+	["Auto Convert"] = { vi = "Tự về Tổ xả mật", ru = "Авто-конвертация", es = "Convertir Automático", pt = "Converter Automático", id = "Konversi Otomatis", th = "กลับรังแปลงน้ำผึ้งอัตโนมัติ", zh = "自动回巢转换蜂蜜", tr = "Otomatik Dönüştür", tl = "Auto Convert" },
+	["Auto Quests"] = { vi = "Tự làm Nhiệm vụ", ru = "Авто-квесты", es = "Misiones Automáticas", pt = "Missões Automáticas", id = "Misi Otomatis", th = "ทำเควสต์อัตโนมัติ", zh = "自动做任务", tr = "Otomatik Görevler", tl = "Auto Quests" },
+	["Auto Claim Completed Quests"] = { vi = "Tự nhận & trả Nhiệm vụ", ru = "Авто-сдача квестов", es = "Reclamar Misiones Auto.", pt = "Resgatar Missões Auto.", id = "Klaim Misi Selesai", th = "ส่งเควสต์อัตโนมัติ", zh = "自动领取/提交已完成任务", tr = "Tamamlanan Görevleri Al", tl = "Auto Claim ng Misyon" },
+	-- Settings, Theme, Search, Dialog, SaveManager
+	["Theme"] = { vi = "Chủ đề", ru = "Тема", es = "Tema", pt = "Tema", id = "Tema", th = "ธีม", zh = "界面主题", tr = "Tema", tl = "Tema" },
+	["Changes the interface theme."] = { vi = "Đổi bảng màu giao diện.", ru = "Меняет цветовую тему интерфейса.", es = "Cambia el tema de la interfaz.", pt = "Muda o tema da interface.", id = "Mengubah tema antarmuka.", th = "เปลี่ยนธีมสีของหน้าต่าง", zh = "更改界面配色主题。", tr = "Arayüz temasını değiştirir.", tl = "Pinapalitan ang tema ng UI." },
+	["UI Scale"] = { vi = "Tỉ lệ kích thước UI", ru = "Масштаб интерфейса", es = "Escala de Interfaz", pt = "Escala da Interface", id = "Skala UI", th = "ขนาดหน้าต่าง (Scale)", zh = "界面缩放比例", tr = "Arayüz Ölçeği", tl = "Laki ng UI" },
+	["Auto-fits small/mobile screens or sets a custom window scale."] = { vi = "Tự co giãn cho màn hình nhỏ/điện thoại hoặc đặt tỉ lệ tùy chỉnh.", ru = "Автоподстройка под мобильный экран или ручной масштаб.", es = "Ajusta la ventana para móviles o escala personalizada.", pt = "Ajusta a tela para celular ou define escala personalizada.", id = "Menyesuaikan ukuran layar HP atau skala khusus.", th = "ปรับขนาดอัตโนมัติสำหรับมือถือหรือกำหนดเอง", zh = "自动适配手机小屏或手动设置窗口缩放。", tr = "Mobil ekranlara uyarlar veya özel ölçek ayarlar.", tl = "Kusang umaakma sa mobile screen o custom scale." },
+	["Window Transparency"] = { vi = "Độ trong suốt cửa sổ", ru = "Прозрачность окна", es = "Transparencia", pt = "Transparência", id = "Transparansi Jendela", th = "ความโปร่งใสหน้าต่าง", zh = "窗口透明度", tr = "Pencere Şeffaflığı", tl = "Transparency ng Window" },
+	["Adjusts the window transparency."] = { vi = "Điều chỉnh độ mờ/trong suốt của cửa sổ.", ru = "Настраивает прозрачность окна.", es = "Ajusta la transparencia de la ventana.", pt = "Ajusta a transparência da janela.", id = "Mengatur transparansi jendela.", th = "ปรับความโปร่งใสของหน้าต่าง", zh = "调整窗口背景透明度。", tr = "Pencere şeffaflığını ayarlar.", tl = "Inaayos ang transparency ng window." },
+	["Minimize Bind"] = { vi = "Phím thu gọn UI", ru = "Клавиша скрытия", es = "Tecla Minimizar", pt = "Tecla Minimizar", id = "Tombol Minimize", th = "ปุ่มย่อหน้าต่าง", zh = "最小化快捷键", tr = "Küçültme Tuşu", tl = "Keybind sa Pag-minimize" },
+	["Config name"] = { vi = "Tên cấu hình", ru = "Имя конфига", es = "Nombre del perfil", pt = "Nome da config.", id = "Nama konfigurasi", th = "ชื่อไฟล์ตั้งค่า", zh = "配置名称", tr = "Yapılandırma adı", tl = "Pangalan ng config" },
+	["Config list"] = { vi = "Danh sách cấu hình", ru = "Список конфигов", es = "Lista de perfiles", pt = "Lista de configs", id = "Daftar konfigurasi", th = "รายการตั้งค่า", zh = "配置列表", tr = "Yapılandırma listesi", tl = "Listahan ng config" },
+	["Create config"] = { vi = "Tạo cấu hình", ru = "Создать конфиг", es = "Crear perfil", pt = "Criar config.", id = "Buat konfigurasi", th = "สร้างไฟล์ตั้งค่า", zh = "创建配置", tr = "Yapılandırma oluştur", tl = "Gumawa ng config" },
+	["Load config"] = { vi = "Tải cấu hình", ru = "Загрузить конфиг", es = "Cargar perfil", pt = "Carregar config.", id = "Muat konfigurasi", th = "โหลดตั้งค่า", zh = "加载配置", tr = "Yapılandırmayı yükle", tl = "I-load ang config" },
+	["Overwrite config"] = { vi = "Ghi đè cấu hình", ru = "Перезаписать конфиг", es = "Sobrescribir perfil", pt = "Sobrescrever", id = "Timpa konfigurasi", th = "บันทึกทับ", zh = "覆盖配置", tr = "Üzerine yaz", tl = "I-overwrite ang config" },
+	["Refresh list"] = { vi = "Làm mới danh sách", ru = "Обновить список", es = "Actualizar lista", pt = "Atualizar lista", id = "Segarkan daftar", th = "รีเฟรชรายการ", zh = "刷新列表", tr = "Listeyi yenile", tl = "I-refresh ang list" },
+	["Set as autoload"] = { vi = "Đặt tự tải khi mở", ru = "Автозагрузка", es = "Auto-cargar", pt = "Auto-carregar", id = "Muat Otomatis", th = "ตั้งเป็นโหลดอัตโนมัติ", zh = "设为自动加载", tr = "Otomatik yükle yap", tl = "Itakda na autoload" },
+	["Settings Share Code"] = { vi = "Mã chia sẻ cấu hình", ru = "Код экспорта настроек", es = "Código de Ajustes", pt = "Código de Config.", id = "Kode Bagikan Pengaturan", th = "โค้ดแชร์การตั้งค่า", zh = "配置分享码", tr = "Ayar Paylaşım Kodu", tl = "Code ng Settings" },
+	["Copy Settings Code"] = { vi = "Sao chép mã cấu hình", ru = "Копировать код настроек", es = "Copiar Código", pt = "Copiar Código", id = "Salin Kode Pengaturan", th = "คัดลอกโค้ดตั้งค่า", zh = "复制分享码", tr = "Ayar Kodunu Kopyala", tl = "Kopyahin ang Code" },
+	["Import Settings Code"] = { vi = "Nhập mã cấu hình", ru = "Импортировать код", es = "Importar Código", pt = "Importar Código", id = "Impor Kode Pengaturan", th = "นำเข้าโค้ดตั้งค่า", zh = "导入分享码", tr = "Ayar Kodunu İçe Aktar", tl = "I-import ang Code" },
+	["Search..."] = { vi = "Tìm kiếm...", ru = "Поиск...", es = "Buscar...", pt = "Buscar...", id = "Cari...", th = "ค้นหา...", zh = "搜索...", tr = "Ara...", tl = "Maghanap..." },
+	["Close"] = { vi = "Đóng", ru = "Закрыть", es = "Cerrar", pt = "Fechar", id = "Tutup", th = "ปิด", zh = "关闭", tr = "Kapat", tl = "Isara" },
+	["Are you sure you want to unload the interface?"] = { vi = "Bạn có chắc muốn đóng giao diện không?", ru = "Вы уверены, что хотите закрыть интерфейс?", es = "¿Seguro que quieres cerrar la interfaz?", pt = "Tem certeza que deseja fechar a interface?", id = "Yakin ingin menutup antarmuka?", th = "คุณแน่ใจหรือไม่ว่าต้องการปิดหน้าต่างนี้?", zh = "确定要卸载界面吗？", tr = "Arayüzü kapatmak istediğinize emin misiniz?", tl = "Sigurado ka bang isasara ang interface?" },
+	["Yes"] = { vi = "Có", ru = "Да", es = "Sí", pt = "Sim", id = "Ya", th = "ใช่", zh = "是", tr = "Evet", tl = "Oo" },
+	["No"] = { vi = "Không", ru = "Нет", es = "No", pt = "Não", id = "Tidak", th = "ไม่", zh = "否", tr = "Hayır", tl = "Hindi" },
+	["The script has been loaded."] = { vi = "Đã tải xong script.", ru = "Скрипт загружен.", es = "Script cargado.", pt = "Script carregado.", id = "Skrip berhasil dimuat.", th = "โหลดสคริปต์เสร็จสิ้นแล้ว", zh = "脚本已加载完成。", tr = "Script yüklendi.", tl = "Na-load na ang script." },
+	["Quick Start Ready"] = { vi = "Sẵn sàng chạy nhanh", ru = "Быстрый старт готов", es = "Inicio Rápido Listo", pt = "Início Rápido Pronto", id = "Mulai Cepat Siap", th = "พร้อมเริ่มใช้งานด่วน", zh = "快捷启动已就绪", tr = "Hızlı Başlat Hazır", tl = "Handa na ang Quick Start" },
+	["Language Changed"] = { vi = "Đã đổi ngôn ngữ", ru = "Язык изменён", es = "Idioma Cambiado", pt = "Idioma Alterado", id = "Bahasa Diubah", th = "เปลี่ยนภาษาแล้ว", zh = "语言已切换", tr = "Dil Değiştirildi", tl = "Napalitan ang Wika" },
+}
+
+local I18N_PREFIXES = {
+	{ prefix = "Latest Update: ", map = { vi = "Cập nhật: ", ru = "Обновлено: ", es = "Última Act.: ", pt = "Atualização: ", id = "Pembaruan: ", th = "อัปเดตล่าสุด: ", zh = "最后更新: ", tr = "Son Güncelleme: ", tl = "Huling Update: " } },
+	{ prefix = "Total Updates Logged: ", map = { vi = "Tổng số bản cập nhật: ", ru = "Всего обновлений: ", es = "Total de actualizaciones: ", pt = "Total de atualizações: ", id = "Total pembaruan: ", th = "จำนวนอัปเดตทั้งหมด: ", zh = "已记录更新总数: ", tr = "Toplam güncelleme: ", tl = "Kabuuang update: " } },
+	{ prefix = "Current autoload config: ", map = { vi = "Cấu hình tự tải hiện tại: ", ru = "Автозагрузка конфига: ", es = "Perfil auto-cargado: ", pt = "Config. automática: ", id = "Konfig muat otomatis: ", th = "ค่าโหลดอัตโนมัติ: ", zh = "当前自动加载配置: ", tr = "Otomatik yüklenen: ", tl = "Kasalukuyang autoload: " } },
+	{ prefix = "Took: ", map = { vi = "Mất: ", ru = "Время: ", es = "Tardó: ", pt = "Tempo: ", id = "Waktu: ", th = "ใช้เวลา: ", zh = "耗时: ", tr = "Süre: ", tl = "Inabot: " } },
+	{ prefix = "Search Results (", map = { vi = "Kết quả tìm (", ru = "Результаты (", es = "Resultados (", pt = "Resultados (", id = "Hasil Cari (", th = "ผลลัพธ์ (", zh = "搜索结果 (", tr = "Sonuçlar (", tl = "Resulta (" } },
+}
+
+function Library:NormalizeLanguage(lang)
+	if type(lang) ~= "string" then
+		return "en", "English", "English"
+	end
+	local trimmed = lang:gsub("^%s+", ""):gsub("%s+$", "")
+	local low = string.lower(trimmed)
+	local hit = LANGUAGE_ALIASES[low]
+	if hit then
+		return hit[1], hit[2], hit[3]
+	end
+	return "en", "English", "English"
+end
+
+function Library:Translate(text)
+	if text == nil then
+		return ""
+	end
+	local s = tostring(text)
+	local code = Library.LanguageCode or "en"
+	if code == "en" or s == "" then
+		return s
+	end
+	local exactEntry = I18N_EXACT[s]
+	if exactEntry and exactEntry[code] then
+		return exactEntry[code]
+	end
+	for _, rule in ipairs(I18N_PREFIXES) do
+		local p = rule.prefix
+		if s:sub(1, #p) == p then
+			local trP = rule.map[code]
+			if trP then
+				return trP .. s:sub(#p + 1)
+			end
+		end
+	end
+	return s
+end
+
+function Library:RegisterTranslatable(target, applyFn)
+	if type(applyFn) ~= "function" then
+		return
+	end
+	table.insert(Library._translatables, {
+		target = target,
+		apply = applyFn,
+	})
+end
+
+function Library:OnLanguageChanged(cb)
+	if type(cb) == "function" then
+		table.insert(Library._onLanguageChanged, cb)
+	end
+end
+
+function Library:SetLanguage(lang)
+	local code, displayName, asciiName = Library:NormalizeLanguage(lang)
+	local changed = (Library.LanguageCode ~= code) or (Library.Language ~= displayName)
+	Library.LanguageCode = code
+	Library.Language = displayName
+	Library.LanguageAscii = asciiName
+	for i = #Library._translatables, 1, -1 do
+		local rec = Library._translatables[i]
+		local tgt = rec.target
+		local alive = true
+		if typeof(tgt) == "Instance" then
+			local okP, par = pcall(function() return tgt.Parent end)
+			if not okP or par == nil then
+				alive = false
+			end
+		end
+		if not alive then
+			table.remove(Library._translatables, i)
+		else
+			pcall(rec.apply)
+		end
+	end
+	if Library._refreshSearchLanguage then
+		pcall(Library._refreshSearchLanguage)
+	end
+	if changed and not Library._settingLanguage then
+		Library._settingLanguage = true
+		for _, cb in ipairs(Library._onLanguageChanged) do
+			pcall(cb, code, asciiName, displayName)
+		end
+		Library._settingLanguage = false
+	end
+	return code, displayName, asciiName
+end
+
+Library.ScaleMode = "Auto"
 	else
 		Library.ScaleMode = modeOrScale
 	end
@@ -2440,8 +2960,13 @@ Components.Element = (function()
 			Element.LabelHolder,
 		})
 
+		Element._rawTitle = Title or ""
+		Element._rawDesc = Desc or ""
+
 		function Element:SetTitle(Set)
-			Element.TitleLabel.Text = Set
+			Element._rawTitle = Set
+			local translated = (Library.Translate and Library:Translate(Set)) or Set
+			Element.TitleLabel.Text = translated
 			local hasTitle = (Set ~= nil and Set ~= "")
 			Element.Header.Visible = hasTitle
 
@@ -2505,10 +3030,12 @@ Components.Element = (function()
 			end
 			if Library.Window and Library.Window.AllElements and Library.Window.AllElements[Element.Frame] then
 				Library.Window.AllElements[Element.Frame].title = Set
+				Library.Window.AllElements[Element.Frame].translatedTitle = translated
 			elseif Library.Windows and #Library.Windows > 0 then
 				local currentWindow = Library.Windows[#Library.Windows]
 				if currentWindow and currentWindow.AllElements and currentWindow.AllElements[Element.Frame] then
 					currentWindow.AllElements[Element.Frame].title = Set
+					currentWindow.AllElements[Element.Frame].translatedTitle = translated
 				end
 			end
 		end
@@ -2521,18 +3048,22 @@ Components.Element = (function()
 			if Set == nil then
 				Set = ""
 			end
+			Element._rawDesc = Set
+			local translated = (Library.Translate and Library:Translate(Set)) or Set
 			if Set == "" then
 				Element.DescLabel.Visible = false
 			else
 				Element.DescLabel.Visible = true
 			end
-			Element.DescLabel.Text = Set
+			Element.DescLabel.Text = translated
 			if Library.Window and Library.Window.AllElements and Library.Window.AllElements[Element.Frame] then
 				Library.Window.AllElements[Element.Frame].description = Set
+				Library.Window.AllElements[Element.Frame].translatedDescription = translated
 			elseif Library.Windows and #Library.Windows > 0 then
 				local currentWindow = Library.Windows[#Library.Windows]
 				if currentWindow and currentWindow.AllElements and currentWindow.AllElements[Element.Frame] then
 					currentWindow.AllElements[Element.Frame].description = Set
+					currentWindow.AllElements[Element.Frame].translatedDescription = translated
 				end
 			end
 		end
@@ -2553,6 +3084,13 @@ Components.Element = (function()
 
 		Element:SetTitle(Title or "")
 		Element:SetDesc(Desc)
+
+		if Library.RegisterTranslatable then
+			Library:RegisterTranslatable(Element.Frame, function()
+				Element:SetTitle(Element._rawTitle or "")
+				Element:SetDesc(Element._rawDesc or "")
+			end)
+		end
 
 
 		if Library.Window and Library.Window.RegisterElement then
@@ -2675,9 +3213,10 @@ Components.Section = (function()
 		}) or nil
 
 		local titleLeft = Icon and 40 or 20
+		Section._rawTitle = Section.Title
 		local TitleLabel = New("TextLabel", {
 			RichText = true,
-			Text = Section.Title,
+			Text = (Library.Translate and Library:Translate(Section._rawTitle)) or Section.Title,
 			TextTransparency = 0,
 			FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal),
 			TextSize = 14,
@@ -2689,6 +3228,11 @@ Components.Section = (function()
 			BackgroundTransparency = 1,
 			ThemeTag = { TextColor3 = "Text" },
 		})
+		if Library.RegisterTranslatable then
+			Library:RegisterTranslatable(TitleLabel, function()
+				TitleLabel.Text = Library:Translate(Section._rawTitle or "")
+			end)
+		end
 
 		local StatusPill = New("TextLabel", {
 			Name = "StatusPill",
@@ -2908,11 +3452,12 @@ Components.Tab = (function()
 		Tab._activeToggleMap = {}
 		Tab._activeCount = 0
 
+		Tab._rawTitle = Title
 		local TabTitleLabel = New("TextLabel", {
 			Name = "TabLabel",
 			AnchorPoint = Vector2.new(0, 0.5),
 			Position = not fischbypass and Icon and UDim2.new(0, 30, 0.5, 0) or UDim2.new(0, 12, 0.5, 0),
-			Text = Title,
+			Text = (Library.Translate and Library:Translate(Title)) or Title,
 			RichText = true,
 			TextColor3 = Color3.fromRGB(255, 255, 255),
 			TextTransparency = 0,
@@ -2984,6 +3529,11 @@ Components.Tab = (function()
 		Tab.TitleLabel = TabTitleLabel
 		Tab.IconLabel = TabIconLabel
 		Tab.Badge = TabBadge
+		if Library.RegisterTranslatable then
+			Library:RegisterTranslatable(TabTitleLabel, function()
+				TabTitleLabel.Text = Library:Translate(Tab._rawTitle or "")
+			end)
+		end
 
 		function Tab:UpdateBadge(customText, customBg)
 			if customText ~= nil then
@@ -4418,26 +4968,35 @@ Components.TitleBar = (function()
 						TextColor3 = "Text",
 					},
 				}),
-				Config.SubTitle and New("TextLabel", {
-					RichText = true,
-					Text = Config.SubTitle,
-					TextTransparency = 0.05,
-					FontFace = Font.new(
-						"rbxasset://fonts/families/GothamSSm.json",
-						Enum.FontWeight.Regular,
-						Enum.FontStyle.Normal
-					),
-					TextSize = 11,
-					TextXAlignment = "Left",
-					TextYAlignment = "Center",
-					Size = UDim2.fromScale(0, 1),
-					AutomaticSize = Enum.AutomaticSize.X,
-					BackgroundTransparency = 1,
-					LayoutOrder = Config.Icon and 3 or 2,
-					ThemeTag = {
-						TextColor3 = "SubText",
-					},
-				}) or nil,
+				Config.SubTitle and (function()
+					local rawSub = Config.SubTitle
+					local subLbl = New("TextLabel", {
+						RichText = true,
+						Text = (Library.Translate and Library:Translate(rawSub)) or rawSub,
+						TextTransparency = 0.05,
+						FontFace = Font.new(
+							"rbxasset://fonts/families/GothamSSm.json",
+							Enum.FontWeight.Regular,
+							Enum.FontStyle.Normal
+						),
+						TextSize = 11,
+						TextXAlignment = "Left",
+						TextYAlignment = "Center",
+						Size = UDim2.fromScale(0, 1),
+						AutomaticSize = Enum.AutomaticSize.X,
+						BackgroundTransparency = 1,
+						LayoutOrder = Config.Icon and 3 or 2,
+						ThemeTag = {
+							TextColor3 = "SubText",
+						},
+					})
+					if Library.RegisterTranslatable then
+						Library:RegisterTranslatable(subLbl, function()
+							subLbl.Text = Library:Translate(rawSub)
+						end)
+					end
+					return subLbl
+				end)() or nil,
 
 			}),
 			New("Frame", {
@@ -4451,17 +5010,17 @@ Components.TitleBar = (function()
 		})
 		TitleBar.CloseButton = BarButton(Components.Assets.Close, UDim2.new(1, -4, 0, 4), TitleBar.Frame, function()
 			Library.Window:Dialog({
-				Title = "Close",
-				Content = "Are you sure you want to unload the interface?",
+				Title = (Library.Translate and Library:Translate("Close")) or "Close",
+				Content = (Library.Translate and Library:Translate("Are you sure you want to unload the interface?")) or "Are you sure you want to unload the interface?",
 				Buttons = {
 					{
-						Title = "Yes",
+						Title = (Library.Translate and Library:Translate("Yes")) or "Yes",
 						Callback = function()
 							Library:Destroy()
 						end,
 					},
 					{
-						Title = "No",
+						Title = (Library.Translate and Library:Translate("No")) or "No",
 					},
 				},
 			})
@@ -4703,16 +5262,22 @@ Components.Window = (function()
 			for _, entry in ipairs(Window._searchIndex) do
 				if entry.type ~= "Section" and entry.frame and entry.frame.Parent then
 					local meta = AllElements[entry.frame]
-					local title = (meta and meta.title) or entry.title or ""
-					local desc = (meta and meta.description) or entry.description or ""
+					local rawTitle = (meta and meta.title) or entry.title or ""
+					local trTitle = (meta and meta.translatedTitle) or (Library.Translate and Library:Translate(rawTitle)) or rawTitle
+					local rawDesc = (meta and meta.description) or entry.description or ""
+					local trDesc = (meta and meta.translatedDescription) or (Library.Translate and Library:Translate(rawDesc)) or rawDesc
 					local secTitle = entry.sectionTitle or ""
+					local trSecTitle = (Library.Translate and Library:Translate(secTitle)) or secTitle
 					local tabTitle = entry.tabName or ""
-					local combined = title .. " " .. desc .. " " .. secTitle .. " " .. tabTitle
+					local trTabTitle = (Library.Translate and Library:Translate(tabTitle)) or tabTitle
+					local combined = rawTitle .. " " .. trTitle .. " " .. rawDesc .. " " .. trDesc .. " " .. secTitle .. " " .. trSecTitle .. " " .. tabTitle .. " " .. trTabTitle
 					if checkSearchMatch(combined, q) then
 						table.insert(matchedEntries, {
 							entry = entry,
-							title = title,
-							desc = desc,
+							title = trTitle,
+							desc = trDesc,
+							sectionTitle = trSecTitle,
+							tabName = trTabTitle,
 						})
 						if entry.tabIndex then
 							tabMatchCounts[entry.tabIndex] = (tabMatchCounts[entry.tabIndex] or 0) + 1
@@ -4733,14 +5298,15 @@ Components.Window = (function()
 			end
 
 			if headerLabel then
-				headerLabel.Text = "Search Results (" .. tostring(#matchedEntries) .. ")"
+				local srPrefix = (Library.Translate and Library:Translate("Search Results (")) or "Search Results ("
+				headerLabel.Text = srPrefix .. tostring(#matchedEntries) .. ")"
 			end
 
 			local maxShow = math.min(#matchedEntries, 60)
 			for i = 1, maxShow do
 				local item = matchedEntries[i]
 				local e = item.entry
-				local badgeLabel = (e.sectionTitle ~= "" and (tostring(e.tabName) .. " > " .. tostring(e.sectionTitle))) or tostring(e.tabName or "Tab")
+				local badgeLabel = (item.sectionTitle ~= "" and (tostring(item.tabName) .. " > " .. tostring(item.sectionTitle))) or tostring(item.tabName or "Tab")
 				local row = New("TextButton", {
 					Size = UDim2.new(1, -6, 0, item.desc ~= "" and 48 or 34),
 					BackgroundTransparency = 0.14,
@@ -4918,7 +5484,7 @@ Components.Window = (function()
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, -36, 1, 0),
 			Position = UDim2.new(0, 8, 0, 0),
-			PlaceholderText = "Search...",
+			PlaceholderText = (Library.Translate and Library:Translate("Search...")) or "Search...",
 			PlaceholderColor3 = Color3.fromRGB(120, 120, 120),
 			ClearTextOnFocus = false,
 			Text = "",
@@ -4959,6 +5525,11 @@ Components.Window = (function()
 			SearchInput.Text = ""
 		end)
 		Window._searchInput = SearchInput
+		if Library.RegisterTranslatable then
+			Library:RegisterTranslatable(SearchInput, function()
+				SearchInput.PlaceholderText = Library:Translate("Search...")
+			end)
+		end
 		Window._searchClearBtn = SearchClearBtn
 
 		local SearchTextbox = {
@@ -9767,6 +10338,7 @@ local InterfaceManager = {} do
 	InterfaceManager.Settings = {
 		Theme = "Beecon",
 		UIScale = "Auto",
+		Language = "English",
 		Acrylic = false,
 		Transparency = true,
 		MenuKeybind = "M"
@@ -9979,6 +10551,33 @@ local InterfaceManager = {} do
 		})
 		if Settings.UIScale ~= nil and table.find(UIScaleChoices, Settings.UIScale) then
 			InterfaceUIScale:SetValue(Settings.UIScale)
+		end
+
+		local LanguageChoices = Library.Languages or { "English" }
+		local InterfaceLanguage = section:AddDropdown("InterfaceLanguage", {
+			Title = "Language",
+			Description = "Changes the display language of the interface.",
+			Values = LanguageChoices,
+			Default = Settings.Language or "English",
+			Callback = function(Value)
+				local _, dispName = Library:SetLanguage(Value)
+				Settings.Language = dispName
+				InterfaceManager:SaveSettings()
+			end
+		})
+		if Library.OnLanguageChanged then
+			Library:OnLanguageChanged(function(code, _, dispName)
+				Settings.Language = dispName
+				if InterfaceLanguage and InterfaceLanguage.Value ~= dispName and table.find(LanguageChoices, dispName) then
+					pcall(function() InterfaceLanguage:SetValue(dispName) end)
+				end
+			end)
+		end
+		if Settings.Language ~= nil then
+			local _, initDisp = Library:NormalizeLanguage(Settings.Language)
+			if table.find(LanguageChoices, initDisp) then
+				InterfaceLanguage:SetValue(initDisp)
+			end
 		end
 
 
@@ -10931,11 +11530,23 @@ end
 
 
 function Library:Notify(Config)
-
-
+	if type(Config) == "table" and Library.Translate then
+		local copyCfg = {}
+		for k, v in pairs(Config) do
+			copyCfg[k] = v
+		end
+		if copyCfg.Title ~= nil then
+			copyCfg.Title = Library:Translate(copyCfg.Title)
+		end
+		if copyCfg.Content ~= nil then
+			copyCfg.Content = Library:Translate(copyCfg.Content)
+		end
+		if copyCfg.SubContent ~= nil then
+			copyCfg.SubContent = Library:Translate(copyCfg.SubContent)
+		end
+		return NotificationModule:New(copyCfg)
+	end
 	return NotificationModule:New(Config)
-
-
 end
 
 
