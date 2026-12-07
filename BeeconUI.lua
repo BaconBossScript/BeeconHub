@@ -1926,36 +1926,44 @@ Library.Languages = {
 }
 
 local LANGUAGE_ALIASES = {
+	["English"] = { "en", "English", "English" },
 	english = { "en", "English", "English" },
 	en = { "en", "English", "English" },
+	["Tiếng Việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	vietnamese = { "vi", "Tiếng Việt", "Vietnamese" },
 	["tiếng việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	["tieng viet"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	vi = { "vi", "Tiếng Việt", "Vietnamese" },
+	["Русский"] = { "ru", "Русский", "Russian" },
 	russian = { "ru", "Русский", "Russian" },
 	["русский"] = { "ru", "Русский", "Russian" },
 	ru = { "ru", "Русский", "Russian" },
+	["Español"] = { "es", "Español", "Spanish" },
 	spanish = { "es", "Español", "Spanish" },
 	["español"] = { "es", "Español", "Spanish" },
 	espanol = { "es", "Español", "Spanish" },
 	es = { "es", "Español", "Spanish" },
+	["Português"] = { "pt", "Português", "Portuguese" },
 	portuguese = { "pt", "Português", "Portuguese" },
 	["português"] = { "pt", "Português", "Portuguese" },
 	portugues = { "pt", "Português", "Portuguese" },
 	pt = { "pt", "Português", "Portuguese" },
+	["Bahasa Indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
 	indonesian = { "id", "Bahasa Indonesia", "Indonesian" },
 	["bahasa indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
 	id = { "id", "Bahasa Indonesia", "Indonesian" },
-	thai = { "th", "ไทย", "Thai" },
 	["ไทย"] = { "th", "ไทย", "Thai" },
+	thai = { "th", "ไทย", "Thai" },
 	th = { "th", "ไทย", "Thai" },
-	chinese = { "zh", "中文", "Chinese" },
 	["中文"] = { "zh", "中文", "Chinese" },
+	chinese = { "zh", "中文", "Chinese" },
 	zh = { "zh", "中文", "Chinese" },
+	["Türkçe"] = { "tr", "Türkçe", "Turkish" },
 	turkish = { "tr", "Türkçe", "Turkish" },
 	["türkçe"] = { "tr", "Türkçe", "Turkish" },
 	turkce = { "tr", "Türkçe", "Turkish" },
 	tr = { "tr", "Türkçe", "Turkish" },
+	["Filipino"] = { "tl", "Filipino", "Filipino" },
 	filipino = { "tl", "Filipino", "Filipino" },
 	tagalog = { "tl", "Filipino", "Filipino" },
 	tl = { "tl", "Filipino", "Filipino" },
@@ -2086,8 +2094,7 @@ function Library:NormalizeLanguage(lang)
 		return "en", "English", "English"
 	end
 	local trimmed = lang:gsub("^%s+", ""):gsub("%s+$", "")
-	local low = string.lower(trimmed)
-	local hit = LANGUAGE_ALIASES[low]
+	local hit = LANGUAGE_ALIASES[trimmed] or LANGUAGE_ALIASES[string.lower(trimmed)]
 	if hit then
 		return hit[1], hit[2], hit[3]
 	end
@@ -2198,36 +2205,44 @@ Library.Languages = {
 }
 
 local LANGUAGE_ALIASES = {
+	["English"] = { "en", "English", "English" },
 	english = { "en", "English", "English" },
 	en = { "en", "English", "English" },
+	["Tiếng Việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	vietnamese = { "vi", "Tiếng Việt", "Vietnamese" },
 	["tiếng việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	["tieng viet"] = { "vi", "Tiếng Việt", "Vietnamese" },
 	vi = { "vi", "Tiếng Việt", "Vietnamese" },
+	["Русский"] = { "ru", "Русский", "Russian" },
 	russian = { "ru", "Русский", "Russian" },
 	["русский"] = { "ru", "Русский", "Russian" },
 	ru = { "ru", "Русский", "Russian" },
+	["Español"] = { "es", "Español", "Spanish" },
 	spanish = { "es", "Español", "Spanish" },
 	["español"] = { "es", "Español", "Spanish" },
 	espanol = { "es", "Español", "Spanish" },
 	es = { "es", "Español", "Spanish" },
+	["Português"] = { "pt", "Português", "Portuguese" },
 	portuguese = { "pt", "Português", "Portuguese" },
 	["português"] = { "pt", "Português", "Portuguese" },
 	portugues = { "pt", "Português", "Portuguese" },
 	pt = { "pt", "Português", "Portuguese" },
+	["Bahasa Indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
 	indonesian = { "id", "Bahasa Indonesia", "Indonesian" },
 	["bahasa indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
 	id = { "id", "Bahasa Indonesia", "Indonesian" },
-	thai = { "th", "ไทย", "Thai" },
 	["ไทย"] = { "th", "ไทย", "Thai" },
+	thai = { "th", "ไทย", "Thai" },
 	th = { "th", "ไทย", "Thai" },
-	chinese = { "zh", "中文", "Chinese" },
 	["中文"] = { "zh", "中文", "Chinese" },
+	chinese = { "zh", "中文", "Chinese" },
 	zh = { "zh", "中文", "Chinese" },
+	["Türkçe"] = { "tr", "Türkçe", "Turkish" },
 	turkish = { "tr", "Türkçe", "Turkish" },
 	["türkçe"] = { "tr", "Türkçe", "Turkish" },
 	turkce = { "tr", "Türkçe", "Turkish" },
 	tr = { "tr", "Türkçe", "Turkish" },
+	["Filipino"] = { "tl", "Filipino", "Filipino" },
 	filipino = { "tl", "Filipino", "Filipino" },
 	tagalog = { "tl", "Filipino", "Filipino" },
 	tl = { "tl", "Filipino", "Filipino" },
@@ -2358,8 +2373,7 @@ function Library:NormalizeLanguage(lang)
 		return "en", "English", "English"
 	end
 	local trimmed = lang:gsub("^%s+", ""):gsub("%s+$", "")
-	local low = string.lower(trimmed)
-	local hit = LANGUAGE_ALIASES[low]
+	local hit = LANGUAGE_ALIASES[trimmed] or LANGUAGE_ALIASES[string.lower(trimmed)]
 	if hit then
 		return hit[1], hit[2], hit[3]
 	end
@@ -10560,6 +10574,12 @@ local InterfaceManager = {} do
 			Values = LanguageChoices,
 			Default = Settings.Language or "English",
 			Callback = function(Value)
+				if Library._settingLanguage then
+					local _, dispName = Library:NormalizeLanguage(Value)
+					Settings.Language = dispName
+					InterfaceManager:SaveSettings()
+					return
+				end
 				local _, dispName = Library:SetLanguage(Value)
 				Settings.Language = dispName
 				InterfaceManager:SaveSettings()
