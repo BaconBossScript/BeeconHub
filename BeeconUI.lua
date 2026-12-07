@@ -2091,6 +2091,62 @@ local I18N_EXACT = {
 	["Stop Boost"] = { vi = "Dừng phiên Boost", ru = "Остановить буст", es = "Detener Boost", pt = "Parar Boost", id = "Hentikan Boost", th = "หยุดบูสต์", zh = "停止协同增益", tr = "Boost Durdur", tl = "Itigil ang Boost" },
 	["Use Native Server Auto-Jelly (50x Faster)"] = { vi = "Dùng Auto-Jelly gốc của Server (Nhanh x50)", ru = "Нативный серверный Auto-Jelly (в 50x быстрее)", es = "Usar Auto-Jelly Nativo (50x Más Rápido)", pt = "Usar Auto-Jelly Nativo (50x Mais Rápido)", id = "Gunakan Auto-Jelly Asli Server (50x Cepat)", th = "ใช้ Auto-Jelly ของเซิร์ฟเวอร์ (เร็ว 50x)", zh = "启用官方服务端快速洗蜂 (快 50 倍)", tr = "Sunucu Yerel Auto-Jelly Kullan (50x Hızlı)", tl = "Gamitin ang Native Auto-Jelly (50x Mas Mabilis)" },
 	["Level Lowest Priority Bee Now"] = { vi = "Nâng cấp Ong ưu tiên ngay", ru = "Прокачать приоритетную пчелу", es = "Subir Nivel de Abeja Prioritaria", pt = "Upar Abelha Prioritária Agora", id = "Naikkan Level Lebah Prioritas", th = "อัปเลเวลผึ้งที่สำคัญที่สุดทันที", zh = "立即喂食升级高优低级蜂", tr = "Öncelikli Arıyı Şimdi Yükselt", tl = "I-level Up ang Prayoridad na Bee" },
+	-- Merged Newer Section & Control Keys
+	["Global Loot & Rare Drops"] = { vi = "Nhặt đồ & Vật phẩm hiếm", ru = "Дроп и Редкие предметы", es = "Botín Global y Raros", pt = "Loot Global e Raros", id = "Loot Global & Langka", th = "ของดรอปและของหายาก", zh = "全局掉落与稀有道具", tr = "Global Ganimet ve Nadir", tl = "Global Loot at Bihira" },
+	["Global Strategy & Priority"] = { vi = "Chiến lược & Ưu tiên chung", ru = "Общая стратегия", es = "Estrategia Global", pt = "Estratégia Global", id = "Strategi & Prioritas", th = "กลยุทธ์และลำดับสำคัญ", zh = "全局策略与优先级", tr = "Genel Strateji ve Öncelik", tl = "Global na Estratehiya" },
+	["Field & Method Setup"] = { vi = "Cài đặt Bãi & Cách Farm", ru = "Поле и Метод фарма", es = "Campo y Método", pt = "Campo e Método", id = "Pengaturan Ladang", th = "ตั้งค่าทุ่งและวิธีฟาร์ม", zh = "花田与采集方式", tr = "Tarla ve Farm Yöntemi", tl = "Field at Paraan" },
+	["Conversion & Balloons"] = { vi = "Xả túi & Bong bóng", ru = "Конвертация и Шары", es = "Conversión y Globos", pt = "Conversão e Balões", id = "Konversi & Balon", th = "แปลงน้ำผึ้งและลูกโป่ง", zh = "转换蜂蜜与气球", tr = "Dönüştürme ve Balonlar", tl = "Pag-convert at Lobo" },
+	["Boosts & Sprouts"] = { vi = "Boost & Chồi non", ru = "Бусты и Ростки", es = "Potenciadores y Brotes", pt = "Boosts e Brotos", id = "Boost & Tunas", th = "บูสต์และต้นอ่อน", zh = "增益与豆芽", tr = "Güçlendirme ve Filizler", tl = "Mga Boost at Sprout" },
+	["Quest Settings"] = { vi = "Cài đặt Nhiệm vụ", ru = "Настройки квестов", es = "Ajustes de Misiones", pt = "Config. de Missões", id = "Pengaturan Misi", th = "ตั้งค่าเควสต์", zh = "任务设置", tr = "Görev Ayarları", tl = "Setting ng Misyon" },
+	["Mob & Boss Farming"] = { vi = "Đánh Quái & Boss", ru = "Фарм мобов и боссов", es = "Mobs y Jefes", pt = "Mobs e Chefes", id = "Farm Mob & Bos", th = "ตีมอนและบอส", zh = "怪物与首领", tr = "Canavar ve Boss Farm", tl = "Mob at Boss Farm" },
+	["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" },
+	["Hive Management"] = { vi = "Quản lý Tổ ong", ru = "Управление ульем", es = "Gestión de Colmena", pt = "Gestão da Colmeia", id = "Manajemen Sarang", th = "จัดการรังผึ้ง", zh = "蜂巢管理", tr = "Kovan Yönetimi", tl = "Pamamahala ng Hive" },
+	["Gear Upgrades"] = { vi = "Nâng cấp Trang bị", ru = "Улучшение снаряж.", es = "Mejoras de Equipo", pt = "Melhorias de Equip.", id = "Upgrade Perlengkapan", th = "อัปเกรดอุปกรณ์", zh = "装备升级", tr = "Ekipman Yükseltme", tl = "Pag-upgrade ng Gamit" },
+	["Quick Start (Farm + Quests)"] = { vi = "Chạy Nhanh (Farm + Nhiệm vụ)", ru = "Быстрый старт (Фарм + Квесты)", es = "Inicio Rápido (Farm + Misiones)", pt = "Início Rápido (Farm + Missões)", id = "Mulai Cepat (Farm + Misi)", th = "เริ่มด่วน (ฟาร์ม + เควสต์)", zh = "一键启动 (采集 + 任务)", tr = "Hızlı Başlat (Farm + Görev)", tl = "Mabilisang Simula" },
+	["Applies safe starter Farm + Quest + Sprinkler settings and starts gathering."] = { vi = "Áp dụng nhanh cấu hình Farm + Nhiệm vụ + Sprinkler an toàn và bắt đầu chạy.", ru = "Применяет безопасные настройки фарма, квестов и разбрызгивателей.", es = "Aplica ajustes seguros iniciales de farm, misiones y aspersores.", pt = "Aplica configurações seguras de farm, missões e aspersores.", id = "Menerapkan pengaturan awal aman untuk Farm + Misi + Sprinkler.", th = "ใช้การตั้งค่าฟาร์ม เควสต์ และสปริงเกอร์ที่ปลอดภัยและเริ่มทำงานทันที", zh = "应用安全的采集 + 任务 + 洒水器预设并立即开始。", tr = "Güvenli Farm + Görev + Fıskiye ayarlarını uygular ve başlatır.", tl = "Inilalapat ang ligtas na Farm + Misyon + Sprinkler settings." },
+	["Stop All Automation"] = { vi = "Tạm dừng toàn bộ Auto", ru = "Остановить всю автоматизацию", es = "Detener Automatización", pt = "Parar Toda Automação", id = "Hentikan Semua Otomasi", th = "หยุดระบบอัตโนมัติทั้งหมด", zh = "暂停所有自动化", tr = "Tüm Otomasyonu Durdur", tl = "Itigil Lahat ng Auto" },
+	["Toggle ON to pause every running task safely (remembers your toggles so turning OFF restores them)."] = { vi = "Bật để tạm dừng an toàn mọi tác vụ (tự nhớ cấu hình để bật lại khi tắt).", ru = "Включите для безопасной паузы всех задач (запоминает ваши переключатели).", es = "Activa para pausar todas las tareas de forma segura (recuerda tus opciones).", pt = "Ative para pausar todas as tarefas com segurança (lembra suas opções).", id = "Aktifkan untuk menjeda semua tugas dengan aman.", th = "เปิดเพื่อหยุดทุกงานชั่วคราวอย่างปลอดภัย (จำค่าเดิมไว้)", zh = "开启以安全暂停所有任务（会记住当前开关，关闭即可恢复）。", tr = "Tüm görevleri güvenle duraklatmak için açın (ayarları hatırlar).", tl = "I-on upang pansamantalang ihinto ang lahat nang ligtas." },
+	["GUI Language"] = { vi = "Ngôn ngữ Giao diện", ru = "Язык интерфейса", es = "Idioma de la Interfaz", pt = "Idioma da Interface", id = "Bahasa Antarmuka", th = "ภาษาของเมนู", zh = "界面语言", tr = "Arayüz Dili", tl = "Wika ng GUI" },
+	["Switch display language across tabs, sections, and controls."] = { vi = "Đổi ngôn ngữ hiển thị cho toàn bộ tab, mục và nút điều khiển.", ru = "Переключение языка интерфейса для вкладок, разделов и настроек.", es = "Cambia el idioma en pestañas, secciones y controles.", pt = "Muda o idioma de exibição em abas, seções e controles.", id = "Ubah bahasa tampilan di semua tab dan kontrol.", th = "เปลี่ยนภาษาที่แสดงผลในทุกแท็บและเมนูควบคุม", zh = "切换所有标签页、分区与控件的显示语言。", tr = "Sekmeler ve kontroller için arayüz dilini değiştirir.", tl = "Palitan ang wika ng UI sa lahat ng tab at kontrol." },
+	["Language"] = { vi = "Ngôn ngữ", ru = "Язык", es = "Idioma", pt = "Idioma", id = "Bahasa", th = "ภาษา", zh = "语言", tr = "Dil", tl = "Wika" },
+	["Changes the display language of the interface."] = { vi = "Thay đổi ngôn ngữ hiển thị của giao diện.", ru = "Изменяет язык отображения интерфейса.", es = "Cambia el idioma de visualización de la interfaz.", pt = "Altera o idioma de exibição da interface.", id = "Mengubah bahasa tampilan antarmuka.", th = "เปลี่ยนภาษาที่แสดงบนหน้าต่างเมนู", zh = "更改界面的显示语言。", tr = "Arayüzün görüntüleme dilini değiştirir.", tl = "Pinapalitan ang wika ng interface." },
+	["Auto Rejoin When Kicked"] = { vi = "Tự vào lại khi bị Kick", ru = "Авто-перезаход при кике", es = "Reconectar al ser Expulsado", pt = "Reconectar se Expulso", id = "Gabung Ulang Otomatis", th = "เข้าเซิร์ฟใหม่อัตโนมัติเมื่อโดนเตะ", zh = "被踢出时自动重连", tr = "Atılınca Tekrar Bağlan", tl = "Auto Rejoin kapag Na-kick" },
+	["Rare Items to Instant TP"] = { vi = "Vật phẩm hiếm để TP nhặt ngay", ru = "Редкие предметы для ТП", es = "Objetos Raros (TP Instant.)", pt = "Itens Raros (TP Instant.)", id = "Item Langka untuk TP Instan", th = "ของหายากสำหรับ TP เก็บทันที", zh = "瞬移拾取的稀有道具", tr = "Anında TP Nadir Eşyalar", tl = "Bihirang Item para i-TP" },
+	["Auto Collect Rare Items (Instant TP)"] = { vi = "Tự nhặt vật phẩm hiếm (Instant TP)", ru = "Автосбор редких (ТП)", es = "Recoger Raros (TP Instant.)", pt = "Coletar Raros (TP Instant.)", id = "Ambil Item Langka (TP Instan)", th = "เก็บของหายากอัตโนมัติ (TP)", zh = "自动瞬移拾取稀有道具", tr = "Nadir Eşyaları Otomatik Topla", tl = "Auto Kolekta ng Bihira (TP)" },
+	["Priority Preset"] = { vi = "Mẫu ưu tiên", ru = "Профиль приоритетов", es = "Perfil de Prioridad", pt = "Perfil de Prioridade", id = "Preset Prioritas", th = "พรีเซ็ตลำดับสำคัญ", zh = "优先级预设", tr = "Öncelik Ön Ayarı", tl = "Preset ng Prayoridad" },
+	["Field Priority Mode"] = { vi = "Thứ tự ưu tiên chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad de Campo", pt = "Prioridade de Campo", id = "Mode Prioritas Ladang", th = "ลำดับการเลือกทุ่งฟาร์ม", zh = "花田选择优先级", tr = "Tarla Öncelik Modu", tl = "Paraan ng Prayoridad ng Field" },
+	["Allow Gather Interrupt"] = { vi = "Cho phép ngắt Farm để làm việc khác", ru = "Разрешить прерывание фарма", es = "Permitir Interrumpir Farmeo", pt = "Permitir Interromper Farm", id = "Izinkan Jeda Farm", th = "อนุญาตให้แทรกงานอื่นขณะฟาร์ม", zh = "允许打断当前采集执行高优任务", tr = "Toplamayı Bölmeye İzin Ver", tl = "Payagan ang Pagputol sa Farm" },
+	["Gather Interrupt Whitelist"] = { vi = "Danh sách được phép ngắt Farm", ru = "Разрешённые прерывания", es = "Lista Blanca de Interrupción", pt = "Lista de Interrupção", id = "Daftar Putih Interupsi", th = "รายการงานที่แทรกฟาร์มได้", zh = "允许打断采集的任务白名单", tr = "Bölme Beyaz Listesi", tl = "Whitelist ng Pagputol" },
+	["Default Mask"] = { vi = "Mặt nạ mặc định", ru = "Маска по умолчанию", es = "Máscara Predeterminada", pt = "Máscara Padrão", id = "Masker Default", th = "หน้ากากเริ่มต้น", zh = "默认面具", tr = "Varsayılan Maske", tl = "Default na Maskara" },
+	["Uses Red/Blue/Yellow Cannons, Portals, and Glider for 3x-5x faster legit map travel (auto-falls back to walking)."] = { vi = "Dùng Red/Blue/Yellow Cannon, Portal và Dù để bay nhanh 3x-5x hoàn toàn hợp lệ (tự đi bộ tiếp khi hạ cánh).", ru = "Использует пушки, порталы и планер для быстрого легитного перемещения (3x-5x быстрее).", es = "Usa cañones, portales y planeador para viajar 3x-5x más rápido de forma legítima.", pt = "Usa canhões, portais e planador para viajar 3x-5x mais rápido de forma legítima.", id = "Memakai meriam, portal, dan glider agar perjalanan 3x-5x lebih cepat secara aman.", th = "ใช้ปืนใหญ่ พอร์ทัล และร่มร่อนเดินทางเร็วขึ้น 3-5 เท่าแบบปลอดภัย (เดินต่ออัตโนมัติเมื่อลงพื้น)", zh = "自动使用红/蓝/黄大炮、传送门与滑翔伞进行 3-5 倍合法加速赶路，落地后自动步行微调。", tr = "Toplar, portallar ve planör ile 3x-5x daha hızlı meşru seyahat sağlar.", tl = "Gumagamit ng Cannon, Portal, at Glider para sa 3x-5x mas mabilis na paglipat." },
+	["Select Field 2 (Rotation)"] = { vi = "Chọn Bãi 2 (Xoay vòng)", ru = "Поле 2 (Ротация)", es = "Campo 2 (Rotación)", pt = "Campo 2 (Rotação)", id = "Ladang 2 (Rotasi)", th = "ทุ่งที่ 2 (สลับฟาร์ม)", zh = "轮换花田 2", tr = "2. Tarla (Döngü)", tl = "Field 2 (Rotasyon)" },
+	["Select Field 3 (Rotation)"] = { vi = "Chọn Bãi 3 (Xoay vòng)", ru = "Поле 3 (Ротация)", es = "Campo 3 (Rotación)", pt = "Campo 3 (Rotação)", id = "Ladang 3 (Rotasi)", th = "ทุ่งที่ 3 (สลับฟาร์ม)", zh = "轮换花田 3", tr = "3. Tarla (Döngü)", tl = "Field 3 (Rotasyon)" },
+	["Field Rotation Interval (min)"] = { vi = "Thời gian đổi bãi (phút)", ru = "Интервал смены поля (мин)", es = "Intervalo de Rotación (min)", pt = "Intervalo de Rotação (min)", id = "Interval Rotasi (menit)", th = "เวลาสลับทุ่ง (นาที)", zh = "花田轮换间隔 (分钟)", tr = "Tarla Değişim Süresi (dk)", tl = "Oras ng Pagpalit (min)" },
+	["Prioritizes Token Link clusters, expiring buff tokens, and smooth sweep paths."] = { vi = "Ưu tiên Token Link gần nhiều token, cứu token buff sắp biến mất và đi theo lộ trình mượt.", ru = "Выбирает Token Link в скоплениях, спасает исчезающие баффы и сглаживает маршрут.", es = "Prioriza grupos de Token Link, buffs por expirar y rutas suaves.", pt = "Prioriza grupos de Token Link, buffs expirando e rotas suaves.", id = "Memprioritaskan Token Link di kerumunan dan buff yang hampir hilang.", th = "ให้ความสำคัญ Token Link ใกล้กลุ่มโทเค็นและช่วยเก็บโทเค็นบัฟที่ใกล้หมดเวลา", zh = "优先拾取密集区的 Token Link、即将消失的增益令牌，并保持平滑路线。", tr = "Token Link kümelerini ve süresi dolan güçlendirmeleri önceliklendirir.", tl = "Inuuna ang Token Link clusters at naglalahong buff tokens." },
+	["Auto Use Sprinkler"] = { vi = "Tự đặt Sprinkler", ru = "Авто-разбрызгиватель", es = "Usar Aspersor Auto.", pt = "Usar Aspersor Auto.", id = "Pasang Sprinkler Otomatis", th = "วางสปริงเกอร์อัตโนมัติ", zh = "自动放置洒水器", tr = "Otomatik Fıskiye", tl = "Auto Gamit ng Sprinkler" },
+	["Auto Convert"] = { vi = "Tự về Tổ xả mật", ru = "Авто-конвертация", es = "Convertir Automático", pt = "Converter Automático", id = "Konversi Otomatis", th = "กลับรังแปลงน้ำผึ้งอัตโนมัติ", zh = "自动回巢转换蜂蜜", tr = "Otomatik Dönüştür", tl = "Auto Convert" },
+	["Auto Quests"] = { vi = "Tự làm Nhiệm vụ", ru = "Авто-квесты", es = "Misiones Automáticas", pt = "Missões Automáticas", id = "Misi Otomatis", th = "ทำเควสต์อัตโนมัติ", zh = "自动做任务", tr = "Otomatik Görevler", tl = "Auto Quests" },
+	["Auto Claim Completed Quests"] = { vi = "Tự nhận & trả Nhiệm vụ", ru = "Авто-сдача квестов", es = "Reclamar Misiones Auto.", pt = "Resgatar Missões Auto.", id = "Klaim Misi Selesai", th = "ส่งเควสต์อัตโนมัติ", zh = "自动领取/提交已完成任务", tr = "Tamamlanan Görevleri Al", tl = "Auto Claim ng Misyon" },
+	["Changes the interface theme."] = { vi = "Đổi bảng màu giao diện.", ru = "Меняет цветовую тему интерфейса.", es = "Cambia el tema de la interfaz.", pt = "Muda o tema da interface.", id = "Mengubah tema antarmuka.", th = "เปลี่ยนธีมสีของหน้าต่าง", zh = "更改界面配色主题。", tr = "Arayüz temasını değiştirir.", tl = "Pinapalitan ang tema ng UI." },
+	["UI Scale"] = { vi = "Tỉ lệ kích thước UI", ru = "Масштаб интерфейса", es = "Escala de Interfaz", pt = "Escala da Interface", id = "Skala UI", th = "ขนาดหน้าต่าง (Scale)", zh = "界面缩放比例", tr = "Arayüz Ölçeği", tl = "Laki ng UI" },
+	["Auto-fits small/mobile screens or sets a custom window scale."] = { vi = "Tự co giãn cho màn hình nhỏ/điện thoại hoặc đặt tỉ lệ tùy chỉnh.", ru = "Автоподстройка под мобильный экран или ручной масштаб.", es = "Ajusta la ventana para móviles o escala personalizada.", pt = "Ajusta a tela para celular ou define escala personalizada.", id = "Menyesuaikan ukuran layar HP atau skala khusus.", th = "ปรับขนาดอัตโนมัติสำหรับมือถือหรือกำหนดเอง", zh = "自动适配手机小屏或手动设置窗口缩放。", tr = "Mobil ekranlara uyarlar veya özel ölçek ayarlar.", tl = "Kusang umaakma sa mobile screen o custom scale." },
+	["Window Transparency"] = { vi = "Độ trong suốt cửa sổ", ru = "Прозрачность окна", es = "Transparencia", pt = "Transparência", id = "Transparansi Jendela", th = "ความโปร่งใสหน้าต่าง", zh = "窗口透明度", tr = "Pencere Şeffaflığı", tl = "Transparency ng Window" },
+	["Adjusts the window transparency."] = { vi = "Điều chỉnh độ mờ/trong suốt của cửa sổ.", ru = "Настраивает прозрачность окна.", es = "Ajusta la transparencia de la ventana.", pt = "Ajusta a transparência da janela.", id = "Mengatur transparansi jendela.", th = "ปรับความโปร่งใสของหน้าต่าง", zh = "调整窗口背景透明度。", tr = "Pencere şeffaflığını ayarlar.", tl = "Inaayos ang transparency ng window." },
+	-- Pack C: Profiler, AI Advisor v2, Field Benchmark & Adaptive Stealth
+	["Profiler & Diagnostics"] = { vi = "Phân tích & Chẩn đoán Phiên", ru = "Профайлер и Диагностика", es = "Perfilador y Diagnóstico", pt = "Perfilador e Diagnóstico", id = "Profiler & Diagnostik", th = "วิเคราะห์เซสชันและปัญหา", zh = "性能分析与瓶颈诊断", tr = "Profilleyici ve Tanılama", tl = "Profiler at Diagnostics" },
+	["Show Profiler & Bottlenecks"] = { vi = "Hiện Profiler & Điểm nghẽn", ru = "Показать профайлер в вебхуке", es = "Mostrar Perfilador en Webhook", pt = "Mostrar Perfilador no Webhook", id = "Tampilkan Profiler & Bottleneck", th = "แสดงผลวิเคราะห์ใน Webhook", zh = "显示效率分析与瓶颈报告", tr = "Profilleyici ve Darboğazları Göster", tl = "Ipakita ang Profiler at Bottlenecks" },
+	["Reset Session Profiler"] = { vi = "Đặt lại Profiler Phiên", ru = "Сбросить профайлер сессии", es = "Reiniciar Perfilador", pt = "Resetar Perfilador da Sessão", id = "Reset Profiler Sesi", th = "รีเซ็ตตัววิเคราะห์เซสชัน", zh = "重置当前会话分析", tr = "Oturum Profilleyicisini Sıfırla", tl = "I-reset ang Session Profiler" },
+	["Adaptive Stealth (CSKC Auto De-escalate)"] = { vi = "Ẩn danh Thích ứng (Tự giảm tốc CSKC)", ru = "Адаптивный стелс (авто-снижение скорости)", es = "Sigilo Adaptativo (Auto Reducir CSKC)", pt = "Furtividade Adaptativa (Auto Reduzir CSKC)", id = "Stealth Adaptif (Turunkan Kecepatan CSKC)", th = "พรางตัวอัตโนมัติ (ลดความเร็วเมื่อ CSKC ขึ้น)", zh = "自适应隐身保护 (CSKC 自动降速)", tr = "Uyarlanabilir Gizlilik (CSKC Düşür)", tl = "Adaptive Stealth (CSKC Auto De-escalate)" },
+	["Spectator & Admin Guard"] = { vi = "Cảnh báo Người xem & Admin", ru = "Защита от наблюдателей и админов", es = "Guardia de Espectadores y Admins", pt = "Guarda de Espectadores e Admins", id = "Penjaga Penonton & Admin", th = "ระบบตรวจจับผู้สังเกตการณ์/แอดมิน", zh = "旁观者与管理员检测警卫", tr = "İzleyici ve Yönetici Koruması", tl = "Spectator at Admin Guard" },
+	["Spectator Guard Action"] = { vi = "Hành động khi phát hiện", ru = "Действие при обнаружении", es = "Acción de Guardia", pt = "Ação da Guarda", id = "Aksi Penjaga Penonton", th = "การดำเนินการเมื่อพบ", zh = "检测到旁观者时执行", tr = "İzleyici Koruma Eylemi", tl = "Aksyon ng Spectator Guard" },
+	["Spectator Alert Radius (studs)"] = { vi = "Bán kính cảnh báo (studs)", ru = "Радиус обнаружения (стады)", es = "Radio de Alerta (studs)", pt = "Raio de Alerta (studs)", id = "Radius Peringatan (studs)", th = "ระยะตรวจจับ (studs)", zh = "旁观者警戒半径 (studs)", tr = "İzleyici Uyarı Yarıçapı (studs)", tl = "Layo ng Alerto sa Spectator (studs)" },
+	["Spectator Dwell Time (sec)"] = { vi = "Thời gian đứng gần (giây)", ru = "Время ожидания рядом (сек)", es = "Tiempo de Espera (seg)", pt = "Tempo de Permanência (seg)", id = "Waktu Diam di Dekat (detik)", th = "เวลาที่อยู่ใกล้เกินกำหนด (วินาที)", zh = "旁观停留触发时间 (秒)", tr = "Yakında Bekleme Süresi (sn)", tl = "Tagal ng Pagtambay (sec)" },
+	["Live A/B Field Benchmark"] = { vi = "Thử nghiệm Đo tốc độ Bãi (A/B)", ru = "Живой A/B тест полей", es = "Benchmark en Vivo de Campos", pt = "Benchmark de Campos ao Vivo", id = "Benchmark Lapangan A/B Langsung", th = "ทดสอบเทียบอัตราฟาร์มแต่ละฟิลด์ (A/B)", zh = "实时 A/B 刷田收益基准测试", tr = "Canlı A/B Alan Karşılaştırması", tl = "Live na A/B Field Benchmark" },
+	["Fields To Benchmark"] = { vi = "Chọn các bãi cần đo", ru = "Поля для теста", es = "Campos a Evaluar", pt = "Campos para Testar", id = "Lapangan untuk Diuji", th = "ฟิลด์ที่ต้องการทดสอบ", zh = "选择对比测试的田地", tr = "Test Edilecek Alanlar", tl = "Mga Field na Susuriin" },
+	["Seconds Per Field"] = { vi = "Số giây test mỗi bãi", ru = "Секунд на каждое поле", es = "Segundos por Campo", pt = "Segundos por Campo", id = "Detik per Lapangan", th = "เวลาทดสอบต่อฟิลด์ (วินาที)", zh = "每块田地测试时长 (秒)", tr = "Alan Başına Süre (sn)", tl = "Segundo Bawat Field" },
+	["Benchmark Status"] = { vi = "Trạng thái Benchmark", ru = "Статус теста полей", es = "Estado del Benchmark", pt = "Status do Benchmark", id = "Status Benchmark", th = "สถานะการทดสอบ", zh = "基准测试状态", tr = "Benchmark Durumu", tl = "Katayuan ng Benchmark" },
+	["Start Field Benchmark"] = { vi = "Bắt đầu đo bãi (Benchmark)", ru = "Запустить тест полей", es = "Iniciar Benchmark", pt = "Iniciar Benchmark", id = "Mulai Benchmark Lapangan", th = "เริ่มทดสอบฟิลด์", zh = "开始对比测田", tr = "Alan Testini Başlat", tl = "Simulan ang Field Benchmark" },
+	["Stop Benchmark & Apply Winner"] = { vi = "Dừng & Chọn bãi tốt nhất", ru = "Остановить и выбрать лучшее", es = "Detener y Aplicar Mejor", pt = "Parar e Aplicar Vencedor", id = "Hentikan & Pakai Pemenang", th = "หยุดและใช้ฟิลด์ที่ดีที่สุด", zh = "停止并应用最高收益田", tr = "Durdur ve Kazananı Uygula", tl = "Itigil at Gamitin ang Panalo" },
 }
 
 local I18N_PREFIXES = {
@@ -2202,285 +2258,6 @@ end
 function Library:SetUIScale(modeOrScale)
 	if modeOrScale == nil then
 		Library.ScaleMode = "Auto"
-
-Library.Languages = {
-	"English",
-	"Tiếng Việt",
-	"Русский",
-	"Español",
-	"Português",
-	"Bahasa Indonesia",
-	"ไทย",
-	"中文",
-	"Türkçe",
-	"Filipino",
-}
-
-local LANGUAGE_ALIASES = {
-	["English"] = { "en", "English", "English" },
-	english = { "en", "English", "English" },
-	en = { "en", "English", "English" },
-	["Tiếng Việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
-	vietnamese = { "vi", "Tiếng Việt", "Vietnamese" },
-	["tiếng việt"] = { "vi", "Tiếng Việt", "Vietnamese" },
-	["tieng viet"] = { "vi", "Tiếng Việt", "Vietnamese" },
-	vi = { "vi", "Tiếng Việt", "Vietnamese" },
-	["Русский"] = { "ru", "Русский", "Russian" },
-	russian = { "ru", "Русский", "Russian" },
-	["русский"] = { "ru", "Русский", "Russian" },
-	ru = { "ru", "Русский", "Russian" },
-	["Español"] = { "es", "Español", "Spanish" },
-	spanish = { "es", "Español", "Spanish" },
-	["español"] = { "es", "Español", "Spanish" },
-	espanol = { "es", "Español", "Spanish" },
-	es = { "es", "Español", "Spanish" },
-	["Português"] = { "pt", "Português", "Portuguese" },
-	portuguese = { "pt", "Português", "Portuguese" },
-	["português"] = { "pt", "Português", "Portuguese" },
-	portugues = { "pt", "Português", "Portuguese" },
-	pt = { "pt", "Português", "Portuguese" },
-	["Bahasa Indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
-	indonesian = { "id", "Bahasa Indonesia", "Indonesian" },
-	["bahasa indonesia"] = { "id", "Bahasa Indonesia", "Indonesian" },
-	id = { "id", "Bahasa Indonesia", "Indonesian" },
-	["ไทย"] = { "th", "ไทย", "Thai" },
-	thai = { "th", "ไทย", "Thai" },
-	th = { "th", "ไทย", "Thai" },
-	["中文"] = { "zh", "中文", "Chinese" },
-	chinese = { "zh", "中文", "Chinese" },
-	zh = { "zh", "中文", "Chinese" },
-	["Türkçe"] = { "tr", "Türkçe", "Turkish" },
-	turkish = { "tr", "Türkçe", "Turkish" },
-	["türkçe"] = { "tr", "Türkçe", "Turkish" },
-	turkce = { "tr", "Türkçe", "Turkish" },
-	tr = { "tr", "Türkçe", "Turkish" },
-	["Filipino"] = { "tl", "Filipino", "Filipino" },
-	filipino = { "tl", "Filipino", "Filipino" },
-	tagalog = { "tl", "Filipino", "Filipino" },
-	tl = { "tl", "Filipino", "Filipino" },
-}
-
-Library.Language = "English"
-Library.LanguageCode = "en"
-Library.LanguageAscii = "English"
-Library._translatables = {}
-Library._onLanguageChanged = {}
-Library._settingLanguage = false
-
-local I18N_EXACT = {
-	-- Tabs
-	["Home"] = { vi = "Trang chủ", ru = "Главная", es = "Inicio", pt = "Início", id = "Beranda", th = "หน้าหลัก", zh = "主页", tr = "Ana Sayfa", tl = "Tahanan" },
-	["Farming"] = { vi = "Cày mật", ru = "Фарм", es = "Farmeo", pt = "Farm", id = "Farming", th = "ฟาร์ม", zh = "采集", tr = "Farm", tl = "Pag-farm" },
-	["Quests"] = { vi = "Nhiệm vụ", ru = "Квесты", es = "Misiones", pt = "Missões", id = "Misi", th = "เควสต์", zh = "任务", tr = "Görevler", tl = "Mga Misyon" },
-	["Combat"] = { vi = "Chiến đấu", ru = "Бой", es = "Combate", pt = "Combate", id = "Tempur", th = "ต่อสู้", zh = "战斗", tr = "Savaş", tl = "Labanan" },
-	["Planters"] = { vi = "Chậu cây", ru = "Плантеры", es = "Macetas", pt = "Vasos", id = "Planter", th = "กระถาง", zh = "种植盆", tr = "Saksılar", tl = "Mga Planter" },
-	["Hive & Gear"] = { vi = "Tổ & Trang bị", ru = "Улей и Снаряж.", es = "Colmena y Equipo", pt = "Colmeia e Equip.", id = "Sarang & Gear", th = "รังและอุปกรณ์", zh = "蜂巢与装备", tr = "Kovan ve Ekipman", tl = "Hive at Gamit" },
-	["Activities"] = { vi = "Hoạt động", ru = "Активности", es = "Actividades", pt = "Atividades", id = "Aktivitas", th = "กิจกรรม", zh = "活动", tr = "Etkinlikler", tl = "Mga Aktibidad" },
-	["Utility & Safety"] = { vi = "Tiện ích & An toàn", ru = "Утилиты и Защита", es = "Utilidad y Seg.", pt = "Utilidade e Seg.", id = "Utilitas & Aman", th = "เครื่องมือ/ปลอดภัย", zh = "工具与安全", tr = "Araçlar ve Güvenlik", tl = "Gamit at Ligtas" },
-	["Priority"] = { vi = "Ưu tiên", ru = "Приоритет", es = "Prioridad", pt = "Prioridade", id = "Prioritas", th = "ลำดับสำคัญ", zh = "优先级", tr = "Öncelik", tl = "Prayoridad" },
-	["AI Advisor"] = { vi = "Cố vấn AI", ru = "ИИ-Советник", es = "Asesor IA", pt = "Consultor IA", id = "Penasihat AI", th = "ผู้ช่วย AI", zh = "AI 顾问", tr = "AI Danışman", tl = "AI Tagapayo" },
-	["Settings"] = { vi = "Cài đặt", ru = "Настройки", es = "Ajustes", pt = "Configurações", id = "Pengaturan", th = "ตั้งค่า", zh = "设置", tr = "Ayarlar", tl = "Mga Setting" },
-	["Update Logs"] = { vi = "Nhật ký cập nhật", ru = "Обновления", es = "Registro de Cambios", pt = "Atualizações", id = "Log Pembaruan", th = "ประวัติอัปเดต", zh = "更新日志", tr = "Güncelleme Notları", tl = "Mga Update" },
-	-- Section Titles
-	["Live Dashboard"] = { vi = "Bảng điều khiển trực tiếp", ru = "Живая панель", es = "Panel en Vivo", pt = "Painel ao Vivo", id = "Dasbor Langsung", th = "แดชบอร์ดสด", zh = "实时仪表盘", tr = "Canlı Panel", tl = "Live na Dashboard" },
-	["Quick Actions"] = { vi = "Thao tác nhanh", ru = "Быстрые действия", es = "Acciones Rápidas", pt = "Ações Rápidas", id = "Aksi Cepat", th = "คำสั่งด่วน", zh = "快捷操作", tr = "Hızlı İşlemler", tl = "Mabilis na Aksyon" },
-	["Global Loot & Rare Drops"] = { vi = "Nhặt đồ & Vật phẩm hiếm", ru = "Дроп и Редкие предметы", es = "Botín Global y Raros", pt = "Loot Global e Raros", id = "Loot Global & Langka", th = "ของดรอปและของหายาก", zh = "全局掉落与稀有道具", tr = "Global Ganimet ve Nadir", tl = "Global Loot at Bihira" },
-	["Global Strategy & Priority"] = { vi = "Chiến lược & Ưu tiên chung", ru = "Общая стратегия", es = "Estrategia Global", pt = "Estratégia Global", id = "Strategi & Prioritas", th = "กลยุทธ์และลำดับสำคัญ", zh = "全局策略与优先级", tr = "Genel Strateji ve Öncelik", tl = "Global na Estratehiya" },
-	["Navigation & Speed Safety"] = { vi = "Di chuyển & An toàn tốc độ", ru = "Навигация и Скорость", es = "Navegación y Velocidad", pt = "Navegação e Velocidade", id = "Navigasi & Kecepatan", th = "การเดินทางและความเร็ว", zh = "移动与速度安全", tr = "Navigasyon ve Hız", tl = "Nabigasyon at Bilis" },
-	["Field & Method Setup"] = { vi = "Cài đặt Bãi & Cách Farm", ru = "Поле и Метод фарма", es = "Campo y Método", pt = "Campo e Método", id = "Pengaturan Ladang", th = "ตั้งค่าทุ่งและวิธีฟาร์ม", zh = "花田与采集方式", tr = "Tarla ve Farm Yöntemi", tl = "Field at Paraan" },
-	["Conversion & Balloons"] = { vi = "Xả túi & Bong bóng", ru = "Конвертация и Шары", es = "Conversión y Globos", pt = "Conversão e Balões", id = "Konversi & Balon", th = "แปลงน้ำผึ้งและลูกโป่ง", zh = "转换蜂蜜与气球", tr = "Dönüştürme ve Balonlar", tl = "Pag-convert at Lobo" },
-	["Boosts & Sprouts"] = { vi = "Boost & Chồi non", ru = "Бусты и Ростки", es = "Potenciadores y Brotes", pt = "Boosts e Brotos", id = "Boost & Tunas", th = "บูสต์และต้นอ่อน", zh = "增益与豆芽", tr = "Güçlendirme ve Filizler", tl = "Mga Boost at Sprout" },
-	["Quest Settings"] = { vi = "Cài đặt Nhiệm vụ", ru = "Настройки квестов", es = "Ajustes de Misiones", pt = "Config. de Missões", id = "Pengaturan Misi", th = "ตั้งค่าเควสต์", zh = "任务设置", tr = "Görev Ayarları", tl = "Setting ng Misyon" },
-	["Mob & Boss Farming"] = { vi = "Đánh Quái & Boss", ru = "Фарм мобов и боссов", es = "Mobs y Jefes", pt = "Mobs e Chefes", id = "Farm Mob & Bos", th = "ตีมอนและบอส", zh = "怪物与首领", tr = "Canavar ve Boss Farm", tl = "Mob at Boss Farm" },
-	["Puffshroom Farming"] = { vi = "Farm Nấm Puffshroom", ru = "Фарм Пуффшрумов", es = "Farmeo de Puffshrooms", pt = "Farm de Puffshroom", id = "Farm Puffshroom", th = "ฟาร์มเห็ดพัฟชรูม", zh = "收集烟雾蘑菇", tr = "Puffshroom Farm", tl = "Puffshroom Farm" },
-	["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" },
-	["Hive Management"] = { vi = "Quản lý Tổ ong", ru = "Управление ульем", es = "Gestión de Colmena", pt = "Gestão da Colmeia", id = "Manajemen Sarang", th = "จัดการรังผึ้ง", zh = "蜂巢管理", tr = "Kovan Yönetimi", tl = "Pamamahala ng Hive" },
-	["Gear Upgrades"] = { vi = "Nâng cấp Trang bị", ru = "Улучшение снаряж.", es = "Mejoras de Equipo", pt = "Melhorias de Equip.", id = "Upgrade Perlengkapan", th = "อัปเกรดอุปกรณ์", zh = "装备升级", tr = "Ekipman Yükseltme", tl = "Pag-upgrade ng Gamit" },
-	["Interface"] = { vi = "Giao diện", ru = "Интерфейс", es = "Interfaz", pt = "Interface", id = "Antarmuka", th = "อินเทอร์เฟซ", zh = "界面设置", tr = "Arayüz", tl = "Interface" },
-	["Configuration"] = { vi = "Cấu hình", ru = "Конфигурация", es = "Configuración", pt = "Configuração", id = "Konfigurasi", th = "การกำหนดค่า", zh = "配置管理", tr = "Yapılandırma", tl = "Konpigurasyon" },
-	["Shareable Settings (Copy & Import)"] = { vi = "Chia sẻ Cài đặt (Sao chép & Nhập)", ru = "Обмен настройками", es = "Compartir Ajustes", pt = "Compartilhar Config.", id = "Bagikan Pengaturan", th = "แชร์การตั้งค่า", zh = "分享配置 (复制与导入)", tr = "Ayarları Paylaş", tl = "Ibahagi ang Settings" },
-	["About & Safety Notice"] = { vi = "Thông tin & Lưu ý an toàn", ru = "О скрипте и Безопасность", es = "Acerca de y Seguridad", pt = "Sobre e Segurança", id = "Tentang & Keamanan", th = "เกี่ยวกับและความปลอดภัย", zh = "关于与安全提示", tr = "Hakkında ve Güvenlik", tl = "Tungkol at Ligtas" },
-	["Latest Update"] = { vi = "Cập nhật mới nhất", ru = "Последнее обновление", es = "Última Actualización", pt = "Última Atualização", id = "Pembaruan Terbaru", th = "อัปเดตล่าสุด", zh = "最新更新", tr = "Son Güncelleme", tl = "Pinakabagong Update" },
-	["Update History"] = { vi = "Lịch sử cập nhật", ru = "История обновлений", es = "Historial de Cambios", pt = "Histórico de Updates", id = "Riwayat Pembaruan", th = "ประวัติการอัปเดต", zh = "更新历史", tr = "Güncelleme Geçmişi", tl = "Kasaysayan ng Update" },
-	-- Dashboard & Key Elements
-	["Bot Status"] = { vi = "Trạng thái Bot", ru = "Статус бота", es = "Estado del Bot", pt = "Status do Bot", id = "Status Bot", th = "สถานะบอท", zh = "脚本状态", tr = "Bot Durumu", tl = "Katayuan ng Bot" },
-	["Economy & Planters"] = { vi = "Kinh tế & Chậu cây", ru = "Экономика и Плантеры", es = "Economía y Macetas", pt = "Economia e Vasos", id = "Ekonomi & Planter", th = "รายได้และกระถาง", zh = "收益与种植盆", tr = "Ekonomi ve Saksılar", tl = "Ekonomiya at Planter" },
-	["Quests & Combat"] = { vi = "Nhiệm vụ & Chiến đấu", ru = "Квесты и Бой", es = "Misiones y Combate", pt = "Missões e Combate", id = "Misi & Tempur", th = "เควสต์และการต่อสู้", zh = "任务与战斗", tr = "Görevler ve Savaş", tl = "Misyon at Laban" },
-	["Session Summary"] = { vi = "Tóm tắt phiên", ru = "Итоги сессии", es = "Resumen de Sesión", pt = "Resumo da Sessão", id = "Ringkasan Sesi", th = "สรุปเซสชัน", zh = "本次会话统计", tr = "Oturum Özeti", tl = "Buod ng Sesyon" },
-	["Quick Start (Farm + Quests)"] = { vi = "Chạy Nhanh (Farm + Nhiệm vụ)", ru = "Быстрый старт (Фарм + Квесты)", es = "Inicio Rápido (Farm + Misiones)", pt = "Início Rápido (Farm + Missões)", id = "Mulai Cepat (Farm + Misi)", th = "เริ่มด่วน (ฟาร์ม + เควสต์)", zh = "一键启动 (采集 + 任务)", tr = "Hızlı Başlat (Farm + Görev)", tl = "Mabilisang Simula" },
-	["Applies safe starter Farm + Quest + Sprinkler settings and starts gathering."] = { vi = "Áp dụng nhanh cấu hình Farm + Nhiệm vụ + Sprinkler an toàn và bắt đầu chạy.", ru = "Применяет безопасные настройки фарма, квестов и разбрызгивателей.", es = "Aplica ajustes seguros iniciales de farm, misiones y aspersores.", pt = "Aplica configurações seguras de farm, missões e aspersores.", id = "Menerapkan pengaturan awal aman untuk Farm + Misi + Sprinkler.", th = "ใช้การตั้งค่าฟาร์ม เควสต์ และสปริงเกอร์ที่ปลอดภัยและเริ่มทำงานทันที", zh = "应用安全的采集 + 任务 + 洒水器预设并立即开始。", tr = "Güvenli Farm + Görev + Fıskiye ayarlarını uygular ve başlatır.", tl = "Inilalapat ang ligtas na Farm + Misyon + Sprinkler settings." },
-	["Stop All Automation"] = { vi = "Tạm dừng toàn bộ Auto", ru = "Остановить всю автоматизацию", es = "Detener Automatización", pt = "Parar Toda Automação", id = "Hentikan Semua Otomasi", th = "หยุดระบบอัตโนมัติทั้งหมด", zh = "暂停所有自动化", tr = "Tüm Otomasyonu Durdur", tl = "Itigil Lahat ng Auto" },
-	["Toggle ON to pause every running task safely (remembers your toggles so turning OFF restores them)."] = { vi = "Bật để tạm dừng an toàn mọi tác vụ (tự nhớ cấu hình để bật lại khi tắt).", ru = "Включите для безопасной паузы всех задач (запоминает ваши переключатели).", es = "Activa para pausar todas las tareas de forma segura (recuerda tus opciones).", pt = "Ative para pausar todas as tarefas com segurança (lembra suas opções).", id = "Aktifkan untuk menjeda semua tugas dengan aman.", th = "เปิดเพื่อหยุดทุกงานชั่วคราวอย่างปลอดภัย (จำค่าเดิมไว้)", zh = "开启以安全暂停所有任务（会记住当前开关，关闭即可恢复）。", tr = "Tüm görevleri güvenle duraklatmak için açın (ayarları hatırlar).", tl = "I-on upang pansamantalang ihinto ang lahat nang ligtas." },
-	["GUI Language"] = { vi = "Ngôn ngữ Giao diện", ru = "Язык интерфейса", es = "Idioma de la Interfaz", pt = "Idioma da Interface", id = "Bahasa Antarmuka", th = "ภาษาของเมนู", zh = "界面语言", tr = "Arayüz Dili", tl = "Wika ng GUI" },
-	["Switch display language across tabs, sections, and controls."] = { vi = "Đổi ngôn ngữ hiển thị cho toàn bộ tab, mục và nút điều khiển.", ru = "Переключение языка интерфейса для вкладок, разделов и настроек.", es = "Cambia el idioma en pestañas, secciones y controles.", pt = "Muda o idioma de exibição em abas, seções e controles.", id = "Ubah bahasa tampilan di semua tab dan kontrol.", th = "เปลี่ยนภาษาที่แสดงผลในทุกแท็บและเมนูควบคุม", zh = "切换所有标签页、分区与控件的显示语言。", tr = "Sekmeler ve kontroller için arayüz dilini değiştirir.", tl = "Palitan ang wika ng UI sa lahat ng tab at kontrol." },
-	["Language"] = { vi = "Ngôn ngữ", ru = "Язык", es = "Idioma", pt = "Idioma", id = "Bahasa", th = "ภาษา", zh = "语言", tr = "Dil", tl = "Wika" },
-	["Changes the display language of the interface."] = { vi = "Thay đổi ngôn ngữ hiển thị của giao diện.", ru = "Изменяет язык отображения интерфейса.", es = "Cambia el idioma de visualización de la interfaz.", pt = "Altera o idioma de exibição da interface.", id = "Mengubah bahasa tampilan antarmuka.", th = "เปลี่ยนภาษาที่แสดงบนหน้าต่างเมนู", zh = "更改界面的显示语言。", tr = "Arayüzün görüntüleme dilini değiştirir.", tl = "Pinapalitan ang wika ng interface." },
-	["Anti AFK"] = { vi = "Chống AFK", ru = "Анти-АФК", es = "Anti AFK", pt = "Anti AFK", id = "Anti AFK", th = "กันหลุด AFK", zh = "防挂机踢出", tr = "Anti AFK", tl = "Anti AFK" },
-	["Auto Rejoin When Kicked"] = { vi = "Tự vào lại khi bị Kick", ru = "Авто-перезаход при кике", es = "Reconectar al ser Expulsado", pt = "Reconectar se Expulso", id = "Gabung Ulang Otomatis", th = "เข้าเซิร์ฟใหม่อัตโนมัติเมื่อโดนเตะ", zh = "被踢出时自动重连", tr = "Atılınca Tekrar Bağlan", tl = "Auto Rejoin kapag Na-kick" },
-	["Drop Token Priority"] = { vi = "Ưu tiên nhặt Token rơi", ru = "Приоритет подбора дропа", es = "Prioridad de Drops", pt = "Prioridade de Drops", id = "Prioritas Token Jatuh", th = "ลำดับการเก็บของดรอป", zh = "掉落物拾取优先级", tr = "Düşen Token Önceliği", tl = "Prayoridad ng Drop Token" },
-	["Rare Items to Instant TP"] = { vi = "Vật phẩm hiếm để TP nhặt ngay", ru = "Редкие предметы для ТП", es = "Objetos Raros (TP Instant.)", pt = "Itens Raros (TP Instant.)", id = "Item Langka untuk TP Instan", th = "ของหายากสำหรับ TP เก็บทันที", zh = "瞬移拾取的稀有道具", tr = "Anında TP Nadir Eşyalar", tl = "Bihirang Item para i-TP" },
-	["Auto Collect Rare Items (Instant TP)"] = { vi = "Tự nhặt vật phẩm hiếm (Instant TP)", ru = "Автосбор редких (ТП)", es = "Recoger Raros (TP Instant.)", pt = "Coletar Raros (TP Instant.)", id = "Ambil Item Langka (TP Instan)", th = "เก็บของหายากอัตโนมัติ (TP)", zh = "自动瞬移拾取稀有道具", tr = "Nadir Eşyaları Otomatik Topla", tl = "Auto Kolekta ng Bihira (TP)" },
-	["Remote Activation Mode"] = { vi = "Chế độ kích hoạt Remote", ru = "Режим активации объектов", es = "Modo de Activación Remota", pt = "Modo de Ativação Remota", id = "Mode Aktivasi Remote", th = "โหมดเปิดใช้งาน Toy/Remote", zh = "远程触发模式", tr = "Uzaktan Tetikleme Modu", tl = "Remote Activation Mode" },
-	["Priority Preset"] = { vi = "Mẫu ưu tiên", ru = "Профиль приоритетов", es = "Perfil de Prioridad", pt = "Perfil de Prioridade", id = "Preset Prioritas", th = "พรีเซ็ตลำดับสำคัญ", zh = "优先级预设", tr = "Öncelik Ön Ayarı", tl = "Preset ng Prayoridad" },
-	["Field Priority Mode"] = { vi = "Thứ tự ưu tiên chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad de Campo", pt = "Prioridade de Campo", id = "Mode Prioritas Ladang", th = "ลำดับการเลือกทุ่งฟาร์ม", zh = "花田选择优先级", tr = "Tarla Öncelik Modu", tl = "Paraan ng Prayoridad ng Field" },
-	["Allow Gather Interrupt"] = { vi = "Cho phép ngắt Farm để làm việc khác", ru = "Разрешить прерывание фарма", es = "Permitir Interrumpir Farmeo", pt = "Permitir Interromper Farm", id = "Izinkan Jeda Farm", th = "อนุญาตให้แทรกงานอื่นขณะฟาร์ม", zh = "允许打断当前采集执行高优任务", tr = "Toplamayı Bölmeye İzin Ver", tl = "Payagan ang Pagputol sa Farm" },
-	["Gather Interrupt Whitelist"] = { vi = "Danh sách được phép ngắt Farm", ru = "Разрешённые прерывания", es = "Lista Blanca de Interrupción", pt = "Lista de Interrupção", id = "Daftar Putih Interupsi", th = "รายการงานที่แทรกฟาร์มได้", zh = "允许打断采集的任务白名单", tr = "Bölme Beyaz Listesi", tl = "Whitelist ng Pagputol" },
-	["Default Mask"] = { vi = "Mặt nạ mặc định", ru = "Маска по умолчанию", es = "Máscara Predeterminada", pt = "Máscara Padrão", id = "Masker Default", th = "หน้ากากเริ่มต้น", zh = "默认面具", tr = "Varsayılan Maske", tl = "Default na Maskara" },
-	["High-Speed Mode"] = { vi = "Chế độ Tốc độ cao (Tween)", ru = "Быстрый режим (Tween)", es = "Modo Alta Velocidad", pt = "Modo Alta Velocidade", id = "Mode Kecepatan Tinggi", th = "โหมดความเร็วสูง (Tween)", zh = "高速飞行模式 (Tween)", tr = "Yüksek Hız Modu", tl = "High-Speed Mode" },
-	["Legit Cannon & Glider Travel"] = { vi = "Bắn Đại bác & Lướt Dù hợp lệ", ru = "Быстрый перелёт (Пушка + Планер)", es = "Viaje con Cañón y Planeador", pt = "Viagem de Canhão e Planador", id = "Terbang Meriam & Glider", th = "ยิงปืนใหญ่ + ร่มร่อนข้ามแผนที่", zh = "大炮与滑翔伞合法快速赶路", tr = "Top ve Planör ile Hızlı Seyahat", tl = "Legit Cannon at Glider" },
-	["Uses Red/Blue/Yellow Cannons, Portals, and Glider for 3x-5x faster legit map travel (auto-falls back to walking)."] = { vi = "Dùng Red/Blue/Yellow Cannon, Portal và Dù để bay nhanh 3x-5x hoàn toàn hợp lệ (tự đi bộ tiếp khi hạ cánh).", ru = "Использует пушки, порталы и планер для быстрого легитного перемещения (3x-5x быстрее).", es = "Usa cañones, portales y planeador para viajar 3x-5x más rápido de forma legítima.", pt = "Usa canhões, portais e planador para viajar 3x-5x mais rápido de forma legítima.", id = "Memakai meriam, portal, dan glider agar perjalanan 3x-5x lebih cepat secara aman.", th = "ใช้ปืนใหญ่ พอร์ทัล และร่มร่อนเดินทางเร็วขึ้น 3-5 เท่าแบบปลอดภัย (เดินต่ออัตโนมัติเมื่อลงพื้น)", zh = "自动使用红/蓝/黄大炮、传送门与滑翔伞进行 3-5 倍合法加速赶路，落地后自动步行微调。", tr = "Toplar, portallar ve planör ile 3x-5x daha hızlı meşru seyahat sağlar.", tl = "Gumagamit ng Cannon, Portal, at Glider para sa 3x-5x mas mabilis na paglipat." },
-	["Select Field"] = { vi = "Chọn Bãi Farm", ru = "Выбор поля", es = "Seleccionar Campo", pt = "Selecionar Campo", id = "Pilih Ladang", th = "เลือกทุ่งฟาร์ม", zh = "选择花田", tr = "Tarla Seç", tl = "Piliin ang Field" },
-	["Select Field 2 (Rotation)"] = { vi = "Chọn Bãi 2 (Xoay vòng)", ru = "Поле 2 (Ротация)", es = "Campo 2 (Rotación)", pt = "Campo 2 (Rotação)", id = "Ladang 2 (Rotasi)", th = "ทุ่งที่ 2 (สลับฟาร์ม)", zh = "轮换花田 2", tr = "2. Tarla (Döngü)", tl = "Field 2 (Rotasyon)" },
-	["Select Field 3 (Rotation)"] = { vi = "Chọn Bãi 3 (Xoay vòng)", ru = "Поле 3 (Ротация)", es = "Campo 3 (Rotación)", pt = "Campo 3 (Rotação)", id = "Ladang 3 (Rotasi)", th = "ทุ่งที่ 3 (สลับฟาร์ม)", zh = "轮换花田 3", tr = "3. Tarla (Döngü)", tl = "Field 3 (Rotasyon)" },
-	["Field Rotation Interval (min)"] = { vi = "Thời gian đổi bãi (phút)", ru = "Интервал смены поля (мин)", es = "Intervalo de Rotación (min)", pt = "Intervalo de Rotação (min)", id = "Interval Rotasi (menit)", th = "เวลาสลับทุ่ง (นาที)", zh = "花田轮换间隔 (分钟)", tr = "Tarla Değişim Süresi (dk)", tl = "Oras ng Pagpalit (min)" },
-	["Field Pattern"] = { vi = "Mẫu di chuyển trong Bãi", ru = "Паттерн движения на поле", es = "Patrón de Campo", pt = "Padrão no Campo", id = "Pola Gerak Ladang", th = "รูปแบบการเดินในทุ่ง", zh = "花田走位模式", tr = "Tarla Hareket Deseni", tl = "Pattern sa Field" },
-	["Smart Token AI (Cluster & Link)"] = { vi = "AI Nhặt Token Thông Minh (Cụm & Link)", ru = "Умный ИИ токенов (Кластеры и Link)", es = "IA Inteligente de Tokens", pt = "IA Inteligente de Tokens", id = "AI Token Pintar (Klaster & Link)", th = "AI เก็บโทเค็นอัจฉริยะ (กลุ่ม & Link)", zh = "智能 Token AI (密集区与连锁)", tr = "Akıllı Token Yapay Zekası", tl = "Smart Token AI (Cluster at Link)" },
-	["Prioritizes Token Link clusters, expiring buff tokens, and smooth sweep paths."] = { vi = "Ưu tiên Token Link gần nhiều token, cứu token buff sắp biến mất và đi theo lộ trình mượt.", ru = "Выбирает Token Link в скоплениях, спасает исчезающие баффы и сглаживает маршрут.", es = "Prioriza grupos de Token Link, buffs por expirar y rutas suaves.", pt = "Prioriza grupos de Token Link, buffs expirando e rotas suaves.", id = "Memprioritaskan Token Link di kerumunan dan buff yang hampir hilang.", th = "ให้ความสำคัญ Token Link ใกล้กลุ่มโทเค็นและช่วยเก็บโทเค็นบัฟที่ใกล้หมดเวลา", zh = "优先拾取密集区的 Token Link、即将消失的增益令牌，并保持平滑路线。", tr = "Token Link kümelerini ve süresi dolan güçlendirmeleri önceliklendirir.", tl = "Inuuna ang Token Link clusters at naglalahong buff tokens." },
-	["Select Farm Method"] = { vi = "Chọn Phương thức Farm", ru = "Методы фарма", es = "Métodos de Farmeo", pt = "Métodos de Farm", id = "Pilih Metode Farm", th = "เลือกวิธีฟาร์ม", zh = "选择采集方式", tr = "Farm Yöntemleri", tl = "Paraan ng Pag-farm" },
-	["Bee Token Priority"] = { vi = "Ưu tiên Token Ong", ru = "Приоритет токенов пчёл", es = "Prioridad de Tokens de Abeja", pt = "Prioridade de Tokens", id = "Prioritas Token Lebah", th = "ลำดับความสำคัญโทเค็นผึ้ง", zh = "蜜蜂技能令牌优先级", tr = "Arı Token Önceliği", tl = "Prayoridad ng Bee Token" },
-	["Auto Dig"] = { vi = "Tự động đào (Auto Dig)", ru = "Авто-копание", es = "Cavar Automático", pt = "Escavação Automática", id = "Gali Otomatis", th = "ขุดอัตโนมัติ", zh = "自动挥铲收集", tr = "Otomatik Kazma", tl = "Auto Dig" },
-	["Auto Farm Selected Field"] = { vi = "Tự động Farm Bãi đã chọn", ru = "Авто-фарм выбранного поля", es = "Autofarmear Campo", pt = "Auto Farmar Campo", id = "Auto Farm Ladang", th = "ฟาร์มทุ่งที่เลือกอัตโนมัติ", zh = "自动采集选定花田", tr = "Seçili Tarlayı Otomatik Farmla", tl = "Auto Farm sa Field" },
-	["Auto Use Sprinkler"] = { vi = "Tự đặt Sprinkler", ru = "Авто-разбрызгиватель", es = "Usar Aspersor Auto.", pt = "Usar Aspersor Auto.", id = "Pasang Sprinkler Otomatis", th = "วางสปริงเกอร์อัตโนมัติ", zh = "自动放置洒水器", tr = "Otomatik Fıskiye", tl = "Auto Gamit ng Sprinkler" },
-	["Auto Convert"] = { vi = "Tự về Tổ xả mật", ru = "Авто-конвертация", es = "Convertir Automático", pt = "Converter Automático", id = "Konversi Otomatis", th = "กลับรังแปลงน้ำผึ้งอัตโนมัติ", zh = "自动回巢转换蜂蜜", tr = "Otomatik Dönüştür", tl = "Auto Convert" },
-	["Auto Quests"] = { vi = "Tự làm Nhiệm vụ", ru = "Авто-квесты", es = "Misiones Automáticas", pt = "Missões Automáticas", id = "Misi Otomatis", th = "ทำเควสต์อัตโนมัติ", zh = "自动做任务", tr = "Otomatik Görevler", tl = "Auto Quests" },
-	["Auto Claim Completed Quests"] = { vi = "Tự nhận & trả Nhiệm vụ", ru = "Авто-сдача квестов", es = "Reclamar Misiones Auto.", pt = "Resgatar Missões Auto.", id = "Klaim Misi Selesai", th = "ส่งเควสต์อัตโนมัติ", zh = "自动领取/提交已完成任务", tr = "Tamamlanan Görevleri Al", tl = "Auto Claim ng Misyon" },
-	-- Settings, Theme, Search, Dialog, SaveManager
-	["Theme"] = { vi = "Chủ đề", ru = "Тема", es = "Tema", pt = "Tema", id = "Tema", th = "ธีม", zh = "界面主题", tr = "Tema", tl = "Tema" },
-	["Changes the interface theme."] = { vi = "Đổi bảng màu giao diện.", ru = "Меняет цветовую тему интерфейса.", es = "Cambia el tema de la interfaz.", pt = "Muda o tema da interface.", id = "Mengubah tema antarmuka.", th = "เปลี่ยนธีมสีของหน้าต่าง", zh = "更改界面配色主题。", tr = "Arayüz temasını değiştirir.", tl = "Pinapalitan ang tema ng UI." },
-	["UI Scale"] = { vi = "Tỉ lệ kích thước UI", ru = "Масштаб интерфейса", es = "Escala de Interfaz", pt = "Escala da Interface", id = "Skala UI", th = "ขนาดหน้าต่าง (Scale)", zh = "界面缩放比例", tr = "Arayüz Ölçeği", tl = "Laki ng UI" },
-	["Auto-fits small/mobile screens or sets a custom window scale."] = { vi = "Tự co giãn cho màn hình nhỏ/điện thoại hoặc đặt tỉ lệ tùy chỉnh.", ru = "Автоподстройка под мобильный экран или ручной масштаб.", es = "Ajusta la ventana para móviles o escala personalizada.", pt = "Ajusta a tela para celular ou define escala personalizada.", id = "Menyesuaikan ukuran layar HP atau skala khusus.", th = "ปรับขนาดอัตโนมัติสำหรับมือถือหรือกำหนดเอง", zh = "自动适配手机小屏或手动设置窗口缩放。", tr = "Mobil ekranlara uyarlar veya özel ölçek ayarlar.", tl = "Kusang umaakma sa mobile screen o custom scale." },
-	["Window Transparency"] = { vi = "Độ trong suốt cửa sổ", ru = "Прозрачность окна", es = "Transparencia", pt = "Transparência", id = "Transparansi Jendela", th = "ความโปร่งใสหน้าต่าง", zh = "窗口透明度", tr = "Pencere Şeffaflığı", tl = "Transparency ng Window" },
-	["Adjusts the window transparency."] = { vi = "Điều chỉnh độ mờ/trong suốt của cửa sổ.", ru = "Настраивает прозрачность окна.", es = "Ajusta la transparencia de la ventana.", pt = "Ajusta a transparência da janela.", id = "Mengatur transparansi jendela.", th = "ปรับความโปร่งใสของหน้าต่าง", zh = "调整窗口背景透明度。", tr = "Pencere şeffaflığını ayarlar.", tl = "Inaayos ang transparency ng window." },
-	["Minimize Bind"] = { vi = "Phím thu gọn UI", ru = "Клавиша скрытия", es = "Tecla Minimizar", pt = "Tecla Minimizar", id = "Tombol Minimize", th = "ปุ่มย่อหน้าต่าง", zh = "最小化快捷键", tr = "Küçültme Tuşu", tl = "Keybind sa Pag-minimize" },
-	["Config name"] = { vi = "Tên cấu hình", ru = "Имя конфига", es = "Nombre del perfil", pt = "Nome da config.", id = "Nama konfigurasi", th = "ชื่อไฟล์ตั้งค่า", zh = "配置名称", tr = "Yapılandırma adı", tl = "Pangalan ng config" },
-	["Config list"] = { vi = "Danh sách cấu hình", ru = "Список конфигов", es = "Lista de perfiles", pt = "Lista de configs", id = "Daftar konfigurasi", th = "รายการตั้งค่า", zh = "配置列表", tr = "Yapılandırma listesi", tl = "Listahan ng config" },
-	["Create config"] = { vi = "Tạo cấu hình", ru = "Создать конфиг", es = "Crear perfil", pt = "Criar config.", id = "Buat konfigurasi", th = "สร้างไฟล์ตั้งค่า", zh = "创建配置", tr = "Yapılandırma oluştur", tl = "Gumawa ng config" },
-	["Load config"] = { vi = "Tải cấu hình", ru = "Загрузить конфиг", es = "Cargar perfil", pt = "Carregar config.", id = "Muat konfigurasi", th = "โหลดตั้งค่า", zh = "加载配置", tr = "Yapılandırmayı yükle", tl = "I-load ang config" },
-	["Overwrite config"] = { vi = "Ghi đè cấu hình", ru = "Перезаписать конфиг", es = "Sobrescribir perfil", pt = "Sobrescrever", id = "Timpa konfigurasi", th = "บันทึกทับ", zh = "覆盖配置", tr = "Üzerine yaz", tl = "I-overwrite ang config" },
-	["Refresh list"] = { vi = "Làm mới danh sách", ru = "Обновить список", es = "Actualizar lista", pt = "Atualizar lista", id = "Segarkan daftar", th = "รีเฟรชรายการ", zh = "刷新列表", tr = "Listeyi yenile", tl = "I-refresh ang list" },
-	["Set as autoload"] = { vi = "Đặt tự tải khi mở", ru = "Автозагрузка", es = "Auto-cargar", pt = "Auto-carregar", id = "Muat Otomatis", th = "ตั้งเป็นโหลดอัตโนมัติ", zh = "设为自动加载", tr = "Otomatik yükle yap", tl = "Itakda na autoload" },
-	["Settings Share Code"] = { vi = "Mã chia sẻ cấu hình", ru = "Код экспорта настроек", es = "Código de Ajustes", pt = "Código de Config.", id = "Kode Bagikan Pengaturan", th = "โค้ดแชร์การตั้งค่า", zh = "配置分享码", tr = "Ayar Paylaşım Kodu", tl = "Code ng Settings" },
-	["Copy Settings Code"] = { vi = "Sao chép mã cấu hình", ru = "Копировать код настроек", es = "Copiar Código", pt = "Copiar Código", id = "Salin Kode Pengaturan", th = "คัดลอกโค้ดตั้งค่า", zh = "复制分享码", tr = "Ayar Kodunu Kopyala", tl = "Kopyahin ang Code" },
-	["Import Settings Code"] = { vi = "Nhập mã cấu hình", ru = "Импортировать код", es = "Importar Código", pt = "Importar Código", id = "Impor Kode Pengaturan", th = "นำเข้าโค้ดตั้งค่า", zh = "导入分享码", tr = "Ayar Kodunu İçe Aktar", tl = "I-import ang Code" },
-	["Search..."] = { vi = "Tìm kiếm...", ru = "Поиск...", es = "Buscar...", pt = "Buscar...", id = "Cari...", th = "ค้นหา...", zh = "搜索...", tr = "Ara...", tl = "Maghanap..." },
-	["Close"] = { vi = "Đóng", ru = "Закрыть", es = "Cerrar", pt = "Fechar", id = "Tutup", th = "ปิด", zh = "关闭", tr = "Kapat", tl = "Isara" },
-	["Are you sure you want to unload the interface?"] = { vi = "Bạn có chắc muốn đóng giao diện không?", ru = "Вы уверены, что хотите закрыть интерфейс?", es = "¿Seguro que quieres cerrar la interfaz?", pt = "Tem certeza que deseja fechar a interface?", id = "Yakin ingin menutup antarmuka?", th = "คุณแน่ใจหรือไม่ว่าต้องการปิดหน้าต่างนี้?", zh = "确定要卸载界面吗？", tr = "Arayüzü kapatmak istediğinize emin misiniz?", tl = "Sigurado ka bang isasara ang interface?" },
-	["Yes"] = { vi = "Có", ru = "Да", es = "Sí", pt = "Sim", id = "Ya", th = "ใช่", zh = "是", tr = "Evet", tl = "Oo" },
-	["No"] = { vi = "Không", ru = "Нет", es = "No", pt = "Não", id = "Tidak", th = "ไม่", zh = "否", tr = "Hayır", tl = "Hindi" },
-	["The script has been loaded."] = { vi = "Đã tải xong script.", ru = "Скрипт загружен.", es = "Script cargado.", pt = "Script carregado.", id = "Skrip berhasil dimuat.", th = "โหลดสคริปต์เสร็จสิ้นแล้ว", zh = "脚本已加载完成。", tr = "Script yüklendi.", tl = "Na-load na ang script." },
-	["Quick Start Ready"] = { vi = "Sẵn sàng chạy nhanh", ru = "Быстрый старт готов", es = "Inicio Rápido Listo", pt = "Início Rápido Pronto", id = "Mulai Cepat Siap", th = "พร้อมเริ่มใช้งานด่วน", zh = "快捷启动已就绪", tr = "Hızlı Başlat Hazır", tl = "Handa na ang Quick Start" },
-	["Language Changed"] = { vi = "Đã đổi ngôn ngữ", ru = "Язык изменён", es = "Idioma Cambiado", pt = "Idioma Alterado", id = "Bahasa Diubah", th = "เปลี่ยนภาษาแล้ว", zh = "语言已切换", tr = "Dil Değiştirildi", tl = "Napalitan ang Wika" },
-	-- Pack B: Endgame 2026 Systems
-	["Nectar Pot Banking"] = { vi = "Kho dự trữ Nectar Pot", ru = "Банк Нектара (Горшок)", es = "Banco de Tarro de Néctar", pt = "Banco de Pote de Néctar", id = "Simpanan Nectar Pot", th = "คลังเก็บน้ำหวาน (Nectar Pot)", zh = "花蜜罐储存银行", tr = "Nektar Küpü Bankası", tl = "Bangko ng Nectar Pot" },
-	["Star Saw & Coordinated Boost Orchestrator"] = { vi = "Star Saw & Điều phối Boost Đồng bộ", ru = "Звёздная пила и Оркестратор буста", es = "Sierra Estelar y Orquestador de Boost", pt = "Serra Estelar e Orquestrador de Boost", id = "Star Saw & Orkestrator Boost", th = "Star Saw และระบบบูสต์ครบชุด", zh = "星锯与一键协同增益调度", tr = "Yıldız Testere ve Boost Yöneticisi", tl = "Star Saw at Boost Orchestrator" },
-	["Auto Sticker Stack"] = { vi = "Tự động nạp Sticker Stack", ru = "Авто-стек стикеров", es = "Auto Sticker Stack", pt = "Auto Sticker Stack", id = "Auto Sticker Stack", th = "เติม Sticker Stack อัตโนมัติ", zh = "自动贴纸堆叠增益", tr = "Otomatik Çıkartma Yığını", tl = "Auto Sticker Stack" },
-	["Auto Claim Sticker Inbox"] = { vi = "Tự nhận Sticker từ Hộp thư", ru = "Забирать стикеры из почты", es = "Reclamar Buzón de Stickers", pt = "Resgatar Caixa de Stickers", id = "Klaim Inbox Stiker", th = "รับสติกเกอร์จากกล่องจดหมาย", zh = "自动领取邮箱贴纸", tr = "Çıkartma Gelen Kutusunu Al", tl = "Auto Claim Sticker Inbox" },
-	["Sticker Stack Mode"] = { vi = "Chế độ nạp Sticker Stack", ru = "Режим стека стикеров", es = "Modo de Sticker Stack", pt = "Modo do Sticker Stack", id = "Mode Sticker Stack", th = "โหมดเติม Sticker Stack", zh = "贴纸堆叠模式", tr = "Çıkartma Yığını Modu", tl = "Mode ng Sticker Stack" },
-	["Auto Nectar Pot Banking"] = { vi = "Tự động cất/lấy Nectar Pot", ru = "Авто-банк горшка нектара", es = "Banco Automático de Néctar", pt = "Banco Automático de Néctar", id = "Auto Simpan/Ambil Nectar Pot", th = "เก็บ/ถอนน้ำหวานอัตโนมัติ", zh = "自动存取花蜜罐", tr = "Otomatik Nektar Küpü", tl = "Auto Nectar Pot Banking" },
-	["Auto Star Saw (Stinger)"] = { vi = "Tự kích hoạt Star Saw (Stinger)", ru = "Авто Звёздная пила (Жало)", es = "Auto Sierra Estelar (Aguijón)", pt = "Auto Serra Estelar (Ferrão)", id = "Auto Star Saw (Stinger)", th = "เปิด Star Saw อัตโนมัติ (Stinger)", zh = "自动星锯 (毒刺消包)", tr = "Otomatik Yıldız Testere", tl = "Auto Star Saw (Stinger)" },
-	["Start Coordinated Boost"] = { vi = "Bắt đầu Boost Đồng bộ", ru = "Запустить синхронный буст", es = "Iniciar Boost Coordinado", pt = "Iniciar Boost Coordenado", id = "Mulai Boost Terkoordinasi", th = "เริ่มบูสต์แบบประสานอัตโนมัติ", zh = "启动一键协同大爆发", tr = "Koordineli Boost Başlat", tl = "Simulan ang Coordinated Boost" },
-	["Stop Boost"] = { vi = "Dừng phiên Boost", ru = "Остановить буст", es = "Detener Boost", pt = "Parar Boost", id = "Hentikan Boost", th = "หยุดบูสต์", zh = "停止协同增益", tr = "Boost Durdur", tl = "Itigil ang Boost" },
-	["Use Native Server Auto-Jelly (50x Faster)"] = { vi = "Dùng Auto-Jelly gốc của Server (Nhanh x50)", ru = "Нативный серверный Auto-Jelly (в 50x быстрее)", es = "Usar Auto-Jelly Nativo (50x Más Rápido)", pt = "Usar Auto-Jelly Nativo (50x Mais Rápido)", id = "Gunakan Auto-Jelly Asli Server (50x Cepat)", th = "ใช้ Auto-Jelly ของเซิร์ฟเวอร์ (เร็ว 50x)", zh = "启用官方服务端快速洗蜂 (快 50 倍)", tr = "Sunucu Yerel Auto-Jelly Kullan (50x Hızlı)", tl = "Gamitin ang Native Auto-Jelly (50x Mas Mabilis)" },
-	["Level Lowest Priority Bee Now"] = { vi = "Nâng cấp Ong ưu tiên ngay", ru = "Прокачать приоритетную пчелу", es = "Subir Nivel de Abeja Prioritaria", pt = "Upar Abelha Prioritária Agora", id = "Naikkan Level Lebah Prioritas", th = "อัปเลเวลผึ้งที่สำคัญที่สุดทันที", zh = "立即喂食升级高优低级蜂", tr = "Öncelikli Arıyı Şimdi Yükselt", tl = "I-level Up ang Prayoridad na Bee" },
-}
-
-local I18N_PREFIXES = {
-	{ prefix = "Latest Update: ", map = { vi = "Cập nhật: ", ru = "Обновлено: ", es = "Última Act.: ", pt = "Atualização: ", id = "Pembaruan: ", th = "อัปเดตล่าสุด: ", zh = "最后更新: ", tr = "Son Güncelleme: ", tl = "Huling Update: " } },
-	{ prefix = "Total Updates Logged: ", map = { vi = "Tổng số bản cập nhật: ", ru = "Всего обновлений: ", es = "Total de actualizaciones: ", pt = "Total de atualizações: ", id = "Total pembaruan: ", th = "จำนวนอัปเดตทั้งหมด: ", zh = "已记录更新总数: ", tr = "Toplam güncelleme: ", tl = "Kabuuang update: " } },
-	{ prefix = "Current autoload config: ", map = { vi = "Cấu hình tự tải hiện tại: ", ru = "Автозагрузка конфига: ", es = "Perfil auto-cargado: ", pt = "Config. automática: ", id = "Konfig muat otomatis: ", th = "ค่าโหลดอัตโนมัติ: ", zh = "当前自动加载配置: ", tr = "Otomatik yüklenen: ", tl = "Kasalukuyang autoload: " } },
-	{ prefix = "Took: ", map = { vi = "Mất: ", ru = "Время: ", es = "Tardó: ", pt = "Tempo: ", id = "Waktu: ", th = "ใช้เวลา: ", zh = "耗时: ", tr = "Süre: ", tl = "Inabot: " } },
-	{ prefix = "Search Results (", map = { vi = "Kết quả tìm (", ru = "Результаты (", es = "Resultados (", pt = "Resultados (", id = "Hasil Cari (", th = "ผลลัพธ์ (", zh = "搜索结果 (", tr = "Sonuçlar (", tl = "Resulta (" } },
-}
-
-function Library:NormalizeLanguage(lang)
-	if type(lang) ~= "string" then
-		return "en", "English", "English"
-	end
-	local trimmed = lang:gsub("^%s+", ""):gsub("%s+$", "")
-	local hit = LANGUAGE_ALIASES[trimmed] or LANGUAGE_ALIASES[string.lower(trimmed)]
-	if hit then
-		return hit[1], hit[2], hit[3]
-	end
-	return "en", "English", "English"
-end
-
-function Library:Translate(text)
-	if text == nil then
-		return ""
-	end
-	local s = tostring(text)
-	local code = Library.LanguageCode or "en"
-	if code == "en" or s == "" then
-		return s
-	end
-	local exactEntry = I18N_EXACT[s]
-	if exactEntry and exactEntry[code] then
-		return exactEntry[code]
-	end
-	for _, rule in ipairs(I18N_PREFIXES) do
-		local p = rule.prefix
-		if s:sub(1, #p) == p then
-			local trP = rule.map[code]
-			if trP then
-				return trP .. s:sub(#p + 1)
-			end
-		end
-	end
-	return s
-end
-
-function Library:RegisterTranslatable(target, applyFn)
-	if type(applyFn) ~= "function" then
-		return
-	end
-	table.insert(Library._translatables, {
-		target = target,
-		apply = applyFn,
-	})
-end
-
-function Library:OnLanguageChanged(cb)
-	if type(cb) == "function" then
-		table.insert(Library._onLanguageChanged, cb)
-	end
-end
-
-function Library:SetLanguage(lang)
-	local code, displayName, asciiName = Library:NormalizeLanguage(lang)
-	local changed = (Library.LanguageCode ~= code) or (Library.Language ~= displayName)
-	Library.LanguageCode = code
-	Library.Language = displayName
-	Library.LanguageAscii = asciiName
-	for i = #Library._translatables, 1, -1 do
-		local rec = Library._translatables[i]
-		local tgt = rec.target
-		local alive = true
-		if typeof(tgt) == "Instance" then
-			local okP, par = pcall(function() return tgt.Parent end)
-			if not okP or par == nil then
-				alive = false
-			end
-		end
-		if not alive then
-			table.remove(Library._translatables, i)
-		else
-			pcall(rec.apply)
-		end
-	end
-	if Library._refreshSearchLanguage then
-		pcall(Library._refreshSearchLanguage)
-	end
-	if changed and not Library._settingLanguage then
-		Library._settingLanguage = true
-		for _, cb in ipairs(Library._onLanguageChanged) do
-			pcall(cb, code, asciiName, displayName)
-		end
-		Library._settingLanguage = false
-	end
-	return code, displayName, asciiName
-end
-
-Library.ScaleMode = "Auto"
 	else
 		Library.ScaleMode = modeOrScale
 	end
