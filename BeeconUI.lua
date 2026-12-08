@@ -1972,11 +1972,31 @@ local LANGUAGE_ALIASES = {
 Library.Language = "English"
 Library.LanguageCode = "en"
 Library.LanguageAscii = "English"
+Library.AutoTranslate = true
 Library._translatables = {}
 Library._onLanguageChanged = {}
 Library._settingLanguage = false
 Library._translateCache = {}
 Library._translateCacheCount = 0
+Library._autoCache = {}
+Library._autoCacheLoaded = {}
+Library._autoPending = {}
+Library._autoFailed = {}
+Library._autoQueue = {}
+Library._autoWorkerRunning = false
+Library._autoBackoffUntil = 0
+
+local GOOGLE_LANG_CODES = {
+	vi = "vi",
+	ru = "ru",
+	es = "es",
+	pt = "pt",
+	id = "id",
+	th = "th",
+	zh = "zh-CN",
+	tr = "tr",
+	tl = "tl",
+}
 
 -- BEGIN I18N_DICTIONARY
 local I18N_EXACT = {}
@@ -2137,6 +2157,8 @@ do (function(T)
 	T["Auto Sticker Printer (Basic Egg)"] = { vi = "Tự in Sticker từ Trứng Basic", ru = "Авто-принтер стикеров", es = "Impresora de Stickers Auto.", pt = "Impressora de Adesivos", id = "Printer Stiker Otomatis", th = "พิมพ์สติกเกอร์จากไข่ Basic อัตโนมัติ", zh = "自动使用基础蛋打印贴纸", tr = "Otomatik Çıkartma Yazıcısı", tl = "Auto Sticker Printer" }
 	T["Auto Sticker Stack"] = { vi = "Tự động nạp Sticker Stack", ru = "Авто-стек стикеров", es = "Auto Sticker Stack", pt = "Auto Sticker Stack", id = "Auto Sticker Stack", th = "เติม Sticker Stack อัตโนมัติ", zh = "自动贴纸堆叠增益", tr = "Otomatik Çıkartma Yığını", tl = "Auto Sticker Stack" }
 	T["Auto Store Excess Nectar"] = { vi = "Tự cất Nectar Thừa vào Kho", ru = "Сохранять лишний нектар", es = "Guardar Néctar Excedente", pt = "Guardar Néctar Excedente", id = "Simpan Nektar Berlebih", th = "เก็บน้ำหวานส่วนเกินลงคลังอัตโนมัติ", zh = "花蜜超标时自动存入花蜜罐", tr = "Fazla Nektarı Otomatik Depola", tl = "Auto Store Sobrang Nectar" }
+	T["Auto Translate"] = { vi = "Tự động Dịch (Google Dịch)", ru = "Авто-перевод (Google)", es = "Traducción Automática", pt = "Tradução Automática", id = "Terjemahan Otomatis", th = "แปลภาษาอัตโนมัติ (Google)", zh = "自动翻译陌生文本 (Google)", tr = "Otomatik Çeviri (Google)", tl = "Auto Translate (Google)" }
+	T["Automatically translates unknown text via Google Translate and caches it locally."] = { vi = "Tự động dịch mọi chữ của game chưa có sẵn bằng Google Dịch và lưu cache vào máy.", ru = "Автоматически переводит незнакомый текст через Google Переводчик и кэширует локально.", es = "Traduce automáticamente texto desconocido con Google Translate y lo guarda en caché.", pt = "Traduz automaticamente textos desconhecidos via Google Tradutor e salva em cache.", id = "Otomatis menerjemahkan teks baru lewat Google Translate dan menyimpannya di cache.", th = "แปลข้อความที่ยังไม่มีในระบบอัตโนมัติผ่าน Google Translate และเก็บแคชไว้ในเครื่อง", zh = "自动通过 Google 翻译未收录的游戏文本，并缓存到本地磁盘。", tr = "Bilinmeyen metinleri Google Çeviri ile otomatik çevirir ve yerel önbelleğe kaydeder.", tl = "Kusang isinasalin ang di-kilalang teksto gamit ang Google Translate at sine-save sa cache." }
 	T["Auto Strawberry Dispenser"] = { vi = "Tự nhận Máy Strawberry", ru = "Авто-сбор Клубники", es = "Reclamar Dispensador de Fresas", pt = "Resgatar Dispensador de Morango", id = "Klaim Dispenser Strawberry", th = "รับสตรอว์เบอร์รี่ฟรีอัตโนมัติ", zh = "自动领取免费草莓机", tr = "Çilek Dağıtıcısını Al", tl = "Auto Strawberry Dispenser" }
 	T["Auto Summon Honey Storm"] = { vi = "Tự triệu hồi Bão Mật (Honeystorm)", ru = "Авто Призыв Медового Шторма", es = "Invocar Tormenta de Miel", pt = "Invocar Tempestade de Mel", id = "Panggil Badai Madu Otomatis", th = "เรียกพายุน้ำผึ้งอัตโนมัติ", zh = "自动召唤蜂蜜风暴", tr = "Otomatik Bal Fırtınası Çağır", tl = "Auto Summon Honey Storm" }
 	T["Auto Summon Mythic Meteor Shower"] = { vi = "Tự gọi Mưa Thiên Thạch (Meteor)", ru = "Авто Метеоритный Дождь", es = "Invocar Lluvia de Meteoros", pt = "Invocar Chuva de Meteoros", id = "Panggil Hujan Meteor", th = "เรียกฝนดาวตกอัตโนมัติ", zh = "自动召唤神话流星雨", tr = "Otomatik Meteor Yağmuru Çağır", tl = "Auto Summon Meteor Shower" }
@@ -3548,6 +3570,432 @@ local function translateByRules(s, code)
 	return s
 end
 
+local function refreshAllTranslatables()
+	for i = #Library._translatables, 1, -1 do
+		local rec = Library._translatables[i]
+		local tgt = rec.target
+		local alive = true
+		if typeof(tgt) == "Instance" then
+			local okP, par = pcall(function() return tgt.Parent end)
+			if not okP or par == nil then
+				alive = false
+			end
+		end
+		if not alive then
+			table.remove(Library._translatables, i)
+		else
+			pcall(rec.apply)
+		end
+	end
+	if Library._refreshSearchLanguage then
+		pcall(Library._refreshSearchLanguage)
+	end
+end
+
+local function isCallableFn(f)
+	local t = type(f)
+	return t == "function" or t == "userdata"
+end
+
+local function getJsonService()
+	local hs = httpService
+	if hs == nil and (type(game) == "userdata" or type(game) == "table") then
+		pcall(function() hs = game:GetService("HttpService") end)
+	end
+	if hs == nil and type(_G) == "table" and _G.HttpService then
+		hs = _G.HttpService
+	end
+	return hs
+end
+
+local function urlEncodeStr(str)
+	local hs = getJsonService()
+	if hs and isCallableFn(hs.UrlEncode) then
+		local okE, enc = pcall(hs.UrlEncode, hs, str)
+		if okE and type(enc) == "string" then
+			return enc
+		end
+	end
+	local s = tostring(str or "")
+	s = s:gsub("\r\n", "\n")
+	s = s:gsub("([^%w%-%_%.%~])", function(c)
+		return string.format("%%%02X", string.byte(c))
+	end)
+	return s
+end
+
+local function splitLinesExact(str)
+	local lines = {}
+	local s = tostring(str or ""):gsub("\r", "")
+	if s == "" then return lines end
+	if s:sub(-1) == "\n" then
+		s = s:sub(1, -2)
+	end
+	local i = 1
+	while true do
+		local pos = string.find(s, "\n", i, true)
+		if not pos then
+			table.insert(lines, string.sub(s, i))
+			break
+		end
+		table.insert(lines, string.sub(s, i, pos - 1))
+		i = pos + 1
+	end
+	return lines
+end
+
+local function shouldAutoTranslate(s)
+	if type(s) ~= "string" or #s < 2 or #s > 360 then
+		return false
+	end
+	if s:find("[\128-\255]") ~= nil then
+		return false
+	end
+	if not s:find("[A-Za-z]") then
+		return false
+	end
+	if s:find("https?://") or s:find("rbxassetid://") or s:find("rbxasset://") then
+		return false
+	end
+	if s:sub(1, 7) == "BSSCFG1" or s:match("^0x[%x]+$") or s:match("^#[%x]+$") then
+		return false
+	end
+	if s:find("%d%d:%d%d") or s:find("%d,%d%d%d") then
+		return false
+	end
+	if (s:find("%d+/%d+") and s:find(" | ", 1, true)) or (s:find("%d+%.?%d*%%") and s:find(" | ", 1, true)) then
+		return false
+	end
+	if s:match("^P%d+:") or s:match("^v%d+%.%d+") or s:match("^@[%w_]+$") then
+		return false
+	end
+	if s:find("%(%+%d+%)$") then
+		return false
+	end
+	if s:match("^[^%s]+$") then
+		if #s <= 2 or s:match("^[A-Z][a-z]+[A-Z]") or s:match("^[a-z]+[A-Z]") or s:find("_", 1, true) then
+			return false
+		end
+	end
+	return true
+end
+
+local function getAutoCachePath(code)
+	return "BeeconHub/i18n_cache_" .. tostring(code) .. ".json"
+end
+
+local function loadAutoCache(code)
+	if not code or code == "en" then return end
+	if Library._autoCacheLoaded[code] then return end
+	Library._autoCacheLoaded[code] = true
+	Library._autoCache[code] = Library._autoCache[code] or {}
+	if not isCallableFn(isfile) or not isCallableFn(readfile) then
+		return
+	end
+	local hs = getJsonService()
+	if not hs or not isCallableFn(hs.JSONDecode) then
+		return
+	end
+	pcall(function()
+		local p = getAutoCachePath(code)
+		if isfile(p) then
+			local raw = readfile(p)
+			if type(raw) == "string" and #raw > 2 then
+				local decoded = hs:JSONDecode(raw)
+				if type(decoded) == "table" then
+					local cnt = 0
+					for k, v in pairs(decoded) do
+						if type(k) == "string" and type(v) == "string" and v ~= "" then
+							Library._autoCache[code][k] = v
+							cnt = cnt + 1
+							if cnt >= 2500 then break end
+						end
+					end
+				end
+			end
+		end
+	end)
+end
+
+local function saveAutoCache(code)
+	if not code or code == "en" then return end
+	if not isCallableFn(writefile) then return end
+	local tbl = Library._autoCache[code]
+	if type(tbl) ~= "table" then return end
+	local hs = getJsonService()
+	if not hs or not isCallableFn(hs.JSONEncode) then
+		return
+	end
+	pcall(function()
+		if isCallableFn(isfolder) and isCallableFn(makefolder) then
+			if not isfolder("BeeconHub") then
+				makefolder("BeeconHub")
+			end
+		end
+		writefile(getAutoCachePath(code), hs:JSONEncode(tbl))
+	end)
+end
+
+local function httpGetRaw(url)
+	if type(game) == "userdata" or type(game) == "table" then
+		local okG, resG = pcall(function() return game:HttpGet(url) end)
+		if okG and type(resG) == "string" and resG ~= "" then
+			return true, resG
+		end
+	end
+	local reqFn = request or http_request or (syn and syn.request)
+	if type(reqFn) == "function" then
+		local okR, resp = pcall(reqFn, { Url = url, Method = "GET" })
+		if okR and type(resp) == "table" and type(resp.Body) == "string" and resp.Body ~= "" then
+			return true, resp.Body
+		end
+	end
+	return false, nil
+end
+
+local function fetchGoogleBatch(code, batch, depth)
+	if #batch == 0 then return {} end
+	depth = depth or 0
+	local tl = GOOGLE_LANG_CODES[code] or code
+	local joined = table.concat(batch, "\n")
+	local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" .. urlEncodeStr(tl) .. "&dt=t&q=" .. urlEncodeStr(joined)
+	local okH, body = httpGetRaw(url)
+	if not okH or type(body) ~= "string" then
+		return nil
+	end
+	local hs = getJsonService()
+	if not hs or not isCallableFn(hs.JSONDecode) then
+		return nil
+	end
+	local okJ, j = pcall(hs.JSONDecode, hs, body)
+	if not okJ or type(j) ~= "table" or type(j[1]) ~= "table" then
+		return nil
+	end
+	local parts = {}
+	for _, seg in ipairs(j[1]) do
+		if type(seg) == "table" and type(seg[1]) == "string" then
+			table.insert(parts, seg[1])
+		end
+	end
+	local fullOut = table.concat(parts)
+	if fullOut == "" then
+		return nil
+	end
+	local lines = splitLinesExact(fullOut)
+	if #lines == #batch then
+		local out = {}
+		for i = 1, #batch do
+			local tr = tostring(lines[i] or "")
+			if batch[i]:sub(1, 1) ~= " " and batch[i]:sub(-1) ~= " " then
+				tr = tr:gsub("^%s+", ""):gsub("%s+$", "")
+			end
+			out[i] = (tr ~= "" and tr) or batch[i]
+		end
+		return out
+	elseif #batch == 1 then
+		local clean = fullOut:gsub("[%r\n]+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+		return { (clean ~= "" and clean) or batch[1] }
+	elseif depth < 4 then
+		local mid = math.floor(#batch / 2)
+		local leftBatch, rightBatch = {}, {}
+		for i = 1, mid do table.insert(leftBatch, batch[i]) end
+		for i = mid + 1, #batch do table.insert(rightBatch, batch[i]) end
+		local leftRes = fetchGoogleBatch(code, leftBatch, depth + 1)
+		local rightRes = fetchGoogleBatch(code, rightBatch, depth + 1)
+		if not leftRes or not rightRes then
+			return nil
+		end
+		local merged = {}
+		for _, v in ipairs(leftRes) do table.insert(merged, v) end
+		for _, v in ipairs(rightRes) do table.insert(merged, v) end
+		return merged
+	end
+	return nil
+end
+
+local function drainAutoQueueStep()
+	local activeCode = Library.LanguageCode or "en"
+	if activeCode == "en" or Library.AutoTranslate == false then
+		Library._autoQueue = {}
+		return false, false
+	end
+	local batch = {}
+	local charBudget = 0
+	local remaining = {}
+	for _, item in ipairs(Library._autoQueue) do
+		if item.code == activeCode and #batch < 25 and (charBudget + #item.text) <= 1200 then
+			local cTbl = Library._autoCache[activeCode]
+			if not (cTbl and cTbl[item.text] ~= nil) then
+				table.insert(batch, item.text)
+				charBudget = charBudget + #item.text + 1
+			end
+		elseif item.code == activeCode then
+			table.insert(remaining, item)
+		end
+	end
+	Library._autoQueue = remaining
+	if #batch == 0 then
+		return false, false
+	end
+	loadAutoCache(activeCode)
+	local cTbl = Library._autoCache[activeCode]
+	local pend = Library._autoPending[activeCode]
+	local fail = Library._autoFailed[activeCode]
+	local translated = fetchGoogleBatch(activeCode, batch, 0)
+	if translated then
+		for i, src in ipairs(batch) do
+			if pend then pend[src] = nil end
+			cTbl[src] = translated[i] or src
+		end
+		return true, true
+	else
+		for _, src in ipairs(batch) do
+			if pend then pend[src] = nil end
+			if not fail then
+				Library._autoFailed[activeCode] = {}
+				fail = Library._autoFailed[activeCode]
+			end
+			fail[src] = (fail[src] or 0) + 1
+		end
+		return true, false
+	end
+end
+
+local function spawnAutoWorker()
+	if Library._autoWorkerRunning then
+		return
+	end
+	if type(task) ~= "table" and type(task) ~= "userdata" then
+		return
+	end
+	if type(task.spawn) ~= "function" then
+		return
+	end
+	if os.clock and os.clock() < (Library._autoBackoffUntil or 0) then
+		return
+	end
+	Library._autoWorkerRunning = true
+	task.spawn(function()
+		pcall(function()
+			if task.wait then task.wait(0.08) end
+			local consecutiveFails = 0
+			local dirtyCode = nil
+			local appliedAny = false
+			while #Library._autoQueue > 0 do
+				if Library.AutoTranslate == false or (Library.LanguageCode or "en") == "en" then
+					Library._autoQueue = {}
+					break
+				end
+				local curCode = Library.LanguageCode
+				local processed, okBatch = drainAutoQueueStep()
+				if not processed then
+					break
+				end
+				if okBatch then
+					consecutiveFails = 0
+					dirtyCode = curCode
+					appliedAny = true
+					Library._translateCache = {}
+					Library._translateCacheCount = 0
+					refreshAllTranslatables()
+				else
+					consecutiveFails = consecutiveFails + 1
+					if consecutiveFails >= 3 then
+						Library._autoBackoffUntil = (os.clock and os.clock() or 0) + 60
+						Library._autoQueue = {}
+						break
+					end
+				end
+				if #Library._autoQueue > 0 and task.wait then
+					task.wait(0.15)
+				end
+			end
+			if appliedAny and dirtyCode then
+				saveAutoCache(dirtyCode)
+			end
+		end)
+		Library._autoWorkerRunning = false
+	end)
+end
+
+function Library._flushAutoTranslateSync()
+	local dirtyCode = nil
+	local appliedAny = false
+	while #Library._autoQueue > 0 do
+		local curCode = Library.LanguageCode or "en"
+		local processed, okBatch = drainAutoQueueStep()
+		if not processed then break end
+		if okBatch then
+			dirtyCode = curCode
+			appliedAny = true
+		else
+			break
+		end
+	end
+	if appliedAny and dirtyCode then
+		Library._translateCache = {}
+		Library._translateCacheCount = 0
+		refreshAllTranslatables()
+		saveAutoCache(dirtyCode)
+	end
+	return appliedAny
+end
+
+local function queueAutoTranslate(code, s)
+	if not code or code == "en" or Library.AutoTranslate == false then
+		return false
+	end
+	if not shouldAutoTranslate(s) then
+		return false
+	end
+	if os.clock and os.clock() < (Library._autoBackoffUntil or 0) then
+		return false
+	end
+	loadAutoCache(code)
+	local cTbl = Library._autoCache[code]
+	if cTbl and cTbl[s] ~= nil then
+		return false
+	end
+	Library._autoPending[code] = Library._autoPending[code] or {}
+	if Library._autoPending[code][s] then
+		return true
+	end
+	local fail = Library._autoFailed[code]
+	if fail and (fail[s] or 0) >= 2 then
+		return false
+	end
+	Library._autoPending[code][s] = true
+	table.insert(Library._autoQueue, { code = code, text = s })
+	spawnAutoWorker()
+	return true
+end
+
+function Library:RegisterTranslations(dict)
+	if type(dict) ~= "table" then return end
+	for k, v in pairs(dict) do
+		if type(k) == "string" and type(v) == "table" then
+			I18N_EXACT[k] = v
+		end
+	end
+	Library._translateCache = {}
+	Library._translateCacheCount = 0
+	if (Library.LanguageCode or "en") ~= "en" then
+		refreshAllTranslatables()
+	end
+end
+
+function Library:RegisterTokens(code, list)
+	if type(code) ~= "string" or type(list) ~= "table" then return end
+	I18N_TOKENS[code] = I18N_TOKENS[code] or {}
+	for _, pair in ipairs(list) do
+		if type(pair) == "table" and pair[1] and pair[2] then
+			table.insert(I18N_TOKENS[code], pair)
+		end
+	end
+	Library._translateCache = {}
+	Library._translateCacheCount = 0
+end
+
 function Library:NormalizeLanguage(lang)
 	if type(lang) ~= "string" then
 		return "en", "English", "English"
@@ -3560,7 +4008,7 @@ function Library:NormalizeLanguage(lang)
 	return "en", "English", "English"
 end
 
-function Library:Translate(text)
+function Library:Translate(text, noOnline)
 	if text == nil then
 		return ""
 	end
@@ -3569,6 +4017,7 @@ function Library:Translate(text)
 	if code == "en" or s == "" then
 		return s
 	end
+	loadAutoCache(code)
 	local cache = Library._translateCache
 	if cache then
 		local hit = cache[s]
@@ -3577,7 +4026,31 @@ function Library:Translate(text)
 		end
 	end
 	local res = translateByRules(s, code)
-	if cache then
+	local queued = false
+	if res == s then
+		local autoTbl = Library._autoCache[code]
+		if autoTbl and autoTbl[s] ~= nil then
+			res = autoTbl[s]
+		elseif Library.AutoTranslate ~= false and not noOnline then
+			if s:find("\n", 1, true) then
+				local parts = splitLinesExact(s)
+				if #parts > 1 and #parts <= 8 then
+					local outParts = {}
+					for idx, part in ipairs(parts) do
+						if part ~= "" then
+							outParts[idx] = Library:Translate(part, noOnline)
+						else
+							outParts[idx] = ""
+						end
+					end
+					res = table.concat(outParts, "\n")
+				end
+			else
+				queued = queueAutoTranslate(code, s)
+			end
+		end
+	end
+	if cache and not queued then
 		if (Library._translateCacheCount or 0) >= 2048 then
 			Library._translateCache = {}
 			Library._translateCacheCount = 0
@@ -3612,25 +4085,11 @@ function Library:SetLanguage(lang)
 	Library.LanguageAscii = asciiName
 	Library._translateCache = {}
 	Library._translateCacheCount = 0
-	for i = #Library._translatables, 1, -1 do
-		local rec = Library._translatables[i]
-		local tgt = rec.target
-		local alive = true
-		if typeof(tgt) == "Instance" then
-			local okP, par = pcall(function() return tgt.Parent end)
-			if not okP or par == nil then
-				alive = false
-			end
-		end
-		if not alive then
-			table.remove(Library._translatables, i)
-		else
-			pcall(rec.apply)
-		end
+	Library._autoQueue = {}
+	if code ~= "en" then
+		loadAutoCache(code)
 	end
-	if Library._refreshSearchLanguage then
-		pcall(Library._refreshSearchLanguage)
-	end
+	refreshAllTranslatables()
 	if changed and not Library._settingLanguage then
 		Library._settingLanguage = true
 		for _, cb in ipairs(Library._onLanguageChanged) do
@@ -4181,6 +4640,12 @@ Components.Element = (function()
 			local hasTitle = (Set ~= nil and Set ~= "")
 			Element.Header.Visible = hasTitle
 
+			local curOff = (Element.DescLabel and Element.DescLabel.Size and Element.DescLabel.Size.X.Offset) or 0
+			if curOff < 0 and curOff ~= -24 then
+				Element._descXOffset = curOff
+			end
+			local keepOff = Element._descXOffset or 0
+
 			if not hasTitle then
 				if Element.IconImage then
 					if not Element.DescRow then
@@ -4218,7 +4683,7 @@ Components.Element = (function()
 
 					Element.DescLabel.Parent = Element.DescRow
 					Element.DescLabel.LayoutOrder = 2
-					Element.DescLabel.Size = UDim2.new(1, -24, 0, 14)
+					Element.DescLabel.Size = UDim2.new(1, keepOff - 24, 0, 14)
 				else
 					if Element.DescRow then
 						Element.DescRow:Destroy()
@@ -4227,7 +4692,7 @@ Components.Element = (function()
 					end
 					Element.DescLabel.Parent = Element.LabelHolder
 					Element.DescLabel.LayoutOrder = 2
-					Element.DescLabel.Size = UDim2.new(1, 0, 0, 14)
+					Element.DescLabel.Size = UDim2.new(1, keepOff, 0, 14)
 				end
 			else
 				if Element.DescRow then
@@ -4237,7 +4702,7 @@ Components.Element = (function()
 				end
 				Element.DescLabel.Parent = Element.LabelHolder
 				Element.DescLabel.LayoutOrder = 2
-				Element.DescLabel.Size = UDim2.new(1, 0, 0, 14)
+				Element.DescLabel.Size = UDim2.new(1, keepOff, 0, 14)
 			end
 			if Library.Window and Library.Window.AllElements and Library.Window.AllElements[Element.Frame] then
 				Library.Window.AllElements[Element.Frame].title = Set
@@ -7735,6 +8200,7 @@ ElementsTable.Toggle = (function()
 		}
 
 		local ToggleFrame = Components.Element(Config.Title, Config.Description, self.Container, true, Config)
+		ToggleFrame._descXOffset = -56
 		ToggleFrame.DescLabel.Size = UDim2.new(1, -56, 0, 14)
 
 		Toggle.SetTitle = ToggleFrame.SetTitle
@@ -7908,7 +8374,8 @@ ElementsTable.Dropdown = (function()
 		end
 
 		local DropdownFrame = Components.Element(Config.Title, Config.Description, self.Container, false, Config)
-		DropdownFrame.DescLabel.Size = UDim2.new(1, -186, 0, 14)
+		DropdownFrame._descXOffset = -188
+		DropdownFrame.DescLabel.Size = UDim2.new(1, -188, 0, 14)
 
 		Dropdown.SetTitle = DropdownFrame.SetTitle
 		Dropdown.SetDesc = DropdownFrame.SetDesc
@@ -7962,7 +8429,8 @@ ElementsTable.Dropdown = (function()
 
 		local function translateOpt(v)
 			local s = tostring(v)
-			return (Library.Translate and Library:Translate(s)) or s
+			local largeCatalog = (#(Dropdown.Values or {}) > 12)
+			return (Library.Translate and Library:Translate(s, largeCatalog)) or s
 		end
 		local function displayLen(s)
 			local ok, n = pcall(function() return utf8 and utf8.len(s) end)
@@ -8622,6 +9090,7 @@ ElementsTable.Slider = (function()
 		local Dragging = false
 
 		local SliderFrame = Components.Element(Config.Title, Config.Description, self.Container, false, Config)
+		SliderFrame._descXOffset = -170
 		SliderFrame.DescLabel.Size = UDim2.new(1, -170, 0, 14)
 
 		Slider.Elements = SliderFrame
@@ -9684,6 +10153,7 @@ ElementsTable.Input = (function()
 		}
 
 		local InputFrame = Components.Element(Config.Title, Config.Description, self.Container, false, Config)
+		InputFrame._descXOffset = -176
 		InputFrame.DescLabel.Size = UDim2.new(1, -176, 0, 14)
 
 		Input.SetTitle = InputFrame.SetTitle
@@ -11873,6 +12343,27 @@ local InterfaceManager = {} do
 				InterfaceLanguage:SetValue(initDisp)
 			end
 		end
+
+		if Settings.AutoTranslate == nil then
+			Settings.AutoTranslate = true
+		end
+		Library.AutoTranslate = (Settings.AutoTranslate ~= false)
+
+		section:AddToggle("InterfaceAutoTranslate", {
+			Title = "Auto Translate",
+			Description = "Automatically translates unknown text via Google Translate and caches it locally.",
+			Default = (Settings.AutoTranslate ~= false),
+			Callback = function(Value)
+				Library.AutoTranslate = (Value == true)
+				Settings.AutoTranslate = (Value == true)
+				InterfaceManager:SaveSettings()
+				if Value == true and (Library.LanguageCode or "en") ~= "en" then
+					Library._translateCache = {}
+					Library._translateCacheCount = 0
+					refreshAllTranslatables()
+				end
+			end
+		})
 
 
 
