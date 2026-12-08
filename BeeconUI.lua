@@ -1986,6 +1986,8 @@ do (function(T)
 	T["15 min"] = { vi = "15 phút", ru = "15 мин", es = "15 min", pt = "15 min", id = "15 mnt", th = "15 นาที", zh = "15 分钟", tr = "15 dk", tl = "15 min" }
 	T["30 min (Glitter Refresh)"] = { vi = "30 phút (Làm mới bằng Glitter)", ru = "30 мин (с Glitter)", es = "30 min (Glitter)", pt = "30 min (Glitter)", id = "30 mnt (Glitter)", th = "30 นาที (รีเฟรช Glitter)", zh = "30 分钟 (亮粉续时)", tr = "30 dk (Glitter Yenilemeli)", tl = "30 min (Glitter Refresh)" }
 	T["3600 (min 5)"] = { vi = "3600 (tối thiểu 5)", ru = "3600 (мин. 5)", es = "3600 (mín. 5)", pt = "3600 (mín. 5)", id = "3600 (min 5)", th = "3600 (ขั้นต่ำ 5)", zh = "3600 (最小 5)", tr = "3600 (en az 5)", tl = "3600 (min 5)" }
+	T[">>NONE<<"] = { vi = ">>KHÔNG<<", ru = ">>НЕТ<<", es = ">>NINGUNO<<", pt = ">>NENHUM<<", id = ">>KOSONG<<", th = ">>ไม่มี<<", zh = ">>无<<", tr = ">>YOK<<", tl = ">>WALA<<" }
+	T[">>SELECT<<"] = { vi = ">>CHỌN<<", ru = ">>ВЫБРАТЬ<<", es = ">>ELEGIR<<", pt = ">>ESCOLHER<<", id = ">>PILIH<<", th = ">>เลือก<<", zh = ">>请选择<<", tr = ">>SEÇ<<", tl = ">>PILIIN<<" }
 	T["AI Advisor"] = { vi = "Cố vấn AI", ru = "ИИ-Советник", es = "Asesor IA", pt = "Consultor IA", id = "Penasihat AI", th = "ผู้ช่วย AI", zh = "AI 顾问", tr = "AI Danışman", tl = "AI Tagapayo" }
 	T["AI Advisor Report"] = { vi = "Báo cáo Cố vấn AI", ru = "Отчёт ИИ-Советника", es = "Informe del Asesor IA", pt = "Relatório do Consultor IA", id = "Laporan Penasihat AI", th = "รายงานผู้ช่วย AI", zh = "AI 账号诊断报告", tr = "AI Danışman Raporu", tl = "Ulat ng AI Advisor" }
 	T["AI Provider"] = { vi = "Nhà cung cấp AI", ru = "Провайдер ИИ", es = "Proveedor de IA", pt = "Provedor de IA", id = "Penyedia AI", th = "ผู้ให้บริการ AI", zh = "AI 服务提供商", tr = "AI Sağlayıcı", tl = "AI Provider" }
@@ -2049,10 +2051,10 @@ do (function(T)
 	T["Auto Claim Gingerbread House"] = { vi = "Tự nhận Nhà Bánh Gừng", ru = "Авто Пряничный домик", es = "Reclamar Casa Jengibre", pt = "Resgatar Casa de Gengibre", id = "Klaim Rumah Jahe Otomatis", th = "รับบ้านขนมปังขิงอัตโนมัติ", zh = "自动领取姜饼屋", tr = "Zencefilli Kurabiye Evini Al", tl = "Auto Claim Gingerbread House" }
 	T["Auto Claim Glue Dispenser"] = { vi = "Tự nhận Máy Keo (Glue Dispenser)", ru = "Авто-сбор Раздатчика Клея", es = "Reclamar Dispensador de Pegamento", pt = "Resgatar Dispensador de Cola", id = "Klaim Dispenser Lem", th = "รับกาวฟรี (Glue Dispenser) อัตโนมัติ", zh = "自动领取免费胶水机", tr = "Tutkal Dağıtıcısını Al", tl = "Auto Claim Glue Dispenser" }
 	T["Auto Claim Honey Wreath"] = { vi = "Tự nhận Vòng Hoa Mật (Wreath)", ru = "Авто Медовый венок", es = "Reclamar Corona de Miel", pt = "Resgatar Guirlanda de Mel", id = "Klaim Karangan Madu Otomatis", th = "รับพวงมาลัยน้ำผึ้งอัตโนมัติ", zh = "自动领取蜂蜜花环", tr = "Bal Çelengini Al", tl = "Auto Claim Honey Wreath" }
-	T["Auto Claim Low Nectar"] = { vi = "Tự rút Nectar khi Sắp hết", ru = "Забирать нектар из горшка", es = "Reclamar Néctar Bajo", pt = "Resgatar Néctar Baixo", id = "Ambil Nektar Saat Rendah", th = "ดึงน้ำหวานเมื่อเหลือน้อย", zh = "花蜜较低时自动从罐中提取", tr = "Düşük Nektarı Al", tl = "Auto Claim Mababang Nectar" }
-	T["Auto Claim Nearest Hive"] = { vi = "Tự nhận Tổ Ong Gần nhất", ru = "Авто-захват ближайшего улья", es = "Reclamar Colmena Cercana", pt = "Reivindicar Colmeia Próxima", id = "Klaim Sarang Terdekat", th = "จองรังผึ้งที่ใกล้ที่สุดอัตโนมัติ", zh = "自动认领最近的空蜂巢", tr = "En Yakın Kovanı Al", tl = "Auto Claim Pinakamalapit na Hive" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Auto Claim Low Nectar"] = { vi = "Tự rút Nectar khi Sắp hết", ru = "Забирать нектар из горшка", es = "Reclamar Néctar Bajo", pt = "Resgatar Néctar Baixo", id = "Ambil Nektar Saat Rendah", th = "ดึงน้ำหวานเมื่อเหลือน้อย", zh = "花蜜较低时自动从罐中提取", tr = "Düşük Nektarı Al", tl = "Auto Claim Mababang Nectar" }
+	T["Auto Claim Nearest Hive"] = { vi = "Tự nhận Tổ Ong Gần nhất", ru = "Авто-захват ближайшего улья", es = "Reclamar Colmena Cercana", pt = "Reivindicar Colmeia Próxima", id = "Klaim Sarang Terdekat", th = "จองรังผึ้งที่ใกล้ที่สุดอัตโนมัติ", zh = "自动认领最近的空蜂巢", tr = "En Yakın Kovanı Al", tl = "Auto Claim Pinakamalapit na Hive" }
 	T["Auto Claim Quest"] = { vi = "Tự nhận & Trả Nhiệm vụ", ru = "Авто-сдача квестов", es = "Reclamar Misiones Auto.", pt = "Resgatar Missões Auto.", id = "Klaim Misi Otomatis", th = "รับ/ส่งเควสต์อัตโนมัติ", zh = "自动接取并交付任务", tr = "Görevi Otomatik Al/Teslim Et", tl = "Auto Claim ng Misyon" }
 	T["Auto Claim RBC Rewards"] = { vi = "Tự nhận Quà RBC", ru = "Авто-забор наград RBC", es = "Reclamar Recompensas RBC", pt = "Resgatar Recompensas RBC", id = "Klaim Hadiah RBC Otomatis", th = "รับรางวัล RBC อัตโนมัติ", zh = "自动领取 RBC 结算奖励", tr = "RBC Ödüllerini Otomatik Al", tl = "Auto Claim ng RBC Rewards" }
 	T["Auto Claim Ready Badges"] = { vi = "Tự nhận Huy hiệu Đã xong", ru = "Авто-сбор готовых значков", es = "Reclamar Insignias Listas", pt = "Resgatar Insígnias Prontas", id = "Klaim Lencana Siap Otomatis", th = "รับเหรียญตราที่เสร็จแล้วอัตโนมัติ", zh = "自动领取已完成的徽章", tr = "Hazır Rozetleri Al", tl = "Auto Claim Ready Badges" }
@@ -2121,10 +2123,10 @@ do (function(T)
 	T["Auto Retro Swarm Challenge"] = { vi = "Tự động đánh Retro Swarm", ru = "Авто-Ретро испытание", es = "Auto Desafío Retro", pt = "Auto Desafio Retro", id = "Auto Retro Swarm", th = "ฟาร์ม Retro Challenge อัตโนมัติ", zh = "全自动刷复古蜂群挑战", tr = "Otomatik Retro Mücadelesi", tl = "Auto Retro Swarm Challenge" }
 	T["Auto Return To Lobby On Game Over"] = { vi = "Tự về Sảnh khi Kết thúc ván", ru = "Выходить в лобби в конце", es = "Volver al Lobby al Terminar", pt = "Voltar ao Lobby ao Terminar", id = "Kembali ke Lobi Saat Selesai", th = "กลับล็อบบี้อัตโนมัติเมื่อจบเกม", zh = "结束后自动返回大厅", tr = "Oyun Bitince Lobiye Dön", tl = "Bumalik sa Lobby pagkatapos" }
 	T["Auto Robo Bear Challenge (RBC)"] = { vi = "Tự chạy Thử thách Robo Bear", ru = "Авто Robo Bear (RBC)", es = "Auto Desafío Robo Bear", pt = "Auto Desafio Robo Bear", id = "Auto Tantangan Robo Bear", th = "ฟาร์ม Robo Bear Challenge อัตโนมัติ", zh = "全自动刷机器熊挑战 (RBC)", tr = "Otomatik Robo Bear (RBC)", tl = "Auto Robo Bear Challenge" }
-	T["Auto Robo Party"] = { vi = "Tự đánh Robo Party (Beesmas)", ru = "Авто Robo Party", es = "Auto Robo Party", pt = "Auto Robo Party", id = "Auto Robo Party", th = "ฟาร์ม Robo Party อัตโนมัติ", zh = "自动参与机甲派对挑战", tr = "Otomatik Robo Parti", tl = "Auto Robo Party" }
-	T["Auto Roll Moon Amulet"] = { vi = "Tự quay Bùa Mặt Trăng", ru = "Авто-ролл Луны Амулета", es = "Girar Amuleto Lunar Auto.", pt = "Rolar Amuleto Lunar Auto.", id = "Roll Moon Amulet Otomatis", th = "สุ่มเครื่องรางดวงจันทร์อัตโนมัติ", zh = "自动重洗月亮护身符", tr = "Ay Muskası Otomatik Çevir", tl = "Auto Roll Moon Amulet" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Auto Robo Party"] = { vi = "Tự đánh Robo Party (Beesmas)", ru = "Авто Robo Party", es = "Auto Robo Party", pt = "Auto Robo Party", id = "Auto Robo Party", th = "ฟาร์ม Robo Party อัตโนมัติ", zh = "自动参与机甲派对挑战", tr = "Otomatik Robo Parti", tl = "Auto Robo Party" }
+	T["Auto Roll Moon Amulet"] = { vi = "Tự quay Bùa Mặt Trăng", ru = "Авто-ролл Луны Амулета", es = "Girar Amuleto Lunar Auto.", pt = "Rolar Amuleto Lunar Auto.", id = "Roll Moon Amulet Otomatis", th = "สุ่มเครื่องรางดวงจันทร์อัตโนมัติ", zh = "自动重洗月亮护身符", tr = "Ay Muskası Otomatik Çevir", tl = "Auto Roll Moon Amulet" }
 	T["Auto Roll Mutation"] = { vi = "Tự quay Đột biến Ong", ru = "Авто-ролл мутации", es = "Girar Mutación Auto.", pt = "Rolar Mutação Auto.", id = "Roll Mutasi Otomatis", th = "สุ่มกลายพันธุ์ผึ้งอัตโนมัติ", zh = "自动使用苦莓/霓虹莓洗变异", tr = "Mutasyon Otomatik Çevir", tl = "Auto Roll Mutation" }
 	T["Auto Roll SSA"] = { vi = "Tự quay Bùa Sao Tối Thượng (SSA)", ru = "Авто-ролл SSA", es = "Girar SSA Automático", pt = "Rolar SSA Automático", id = "Roll SSA Otomatis", th = "สุ่มเครื่องราง SSA อัตโนมัติ", zh = "自动重洗终极星芒护身符 (SSA)", tr = "SSA Otomatik Çevir", tl = "Auto Roll SSA" }
 	T["Auto Royal Jelly"] = { vi = "Tự quay Sữa Ong Chúa (Royal Jelly)", ru = "Авто Королевское Желе", es = "Auto Jalea Real", pt = "Auto Geleia Real", id = "Auto Royal Jelly", th = "สุ่มรอยัลเยลลีอัตโนมัติ", zh = "自动刷蜂王浆 (洗蜂)", tr = "Otomatik Arı Sütü (RJ)", tl = "Auto Royal Jelly" }
@@ -2193,10 +2195,10 @@ do (function(T)
 	T["Boss Hunter"] = { vi = "Săn Boss", ru = "Охота на боссов", es = "Cazador de Jefes", pt = "Caçador de Chefes", id = "Pemburu Bos", th = "เน้นล่าบอส", zh = "专攻首领", tr = "Boss Avcısı", tl = "Boss Hunter" }
 	T["Boss Mask Override"] = { vi = "Đổi Mặt nạ khi Đánh Boss", ru = "Маска для босса", es = "Máscara contra Jefe", pt = "Máscara contra Chefe", id = "Masker Khusus Bos", th = "เปลี่ยนหน้ากากเฉพาะบอส", zh = "打该首领时替换面具", tr = "Boss Maskesi Geçersiz Kılma", tl = "Mask Override sa Boss" }
 	T["Bot Status"] = { vi = "Trạng thái Bot", ru = "Статус бота", es = "Estado del Bot", pt = "Status do Bot", id = "Status Bot", th = "สถานะบอท", zh = "脚本状态", tr = "Bot Durumu", tl = "Katayuan ng Bot" }
-	T["Bottom"] = { vi = "Cuối bãi", ru = "Низ", es = "Abajo", pt = "Baixo", id = "Bawah", th = "ด้านล่าง", zh = "下方", tr = "Alt", tl = "Ibaba" }
-	T["Bubble"] = { vi = "Đạp Bong bóng", ru = "Лопать пузыри", es = "Burbujas", pt = "Bolhas", id = "Gelembung", th = "เหยียบฟองสบู่", zh = "踩泡泡", tr = "Baloncuk Patlat", tl = "Bubble" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Bottom"] = { vi = "Cuối bãi", ru = "Низ", es = "Abajo", pt = "Baixo", id = "Bawah", th = "ด้านล่าง", zh = "下方", tr = "Alt", tl = "Ibaba" }
+	T["Bubble"] = { vi = "Đạp Bong bóng", ru = "Лопать пузыри", es = "Burbujas", pt = "Bolhas", id = "Gelembung", th = "เหยียบฟองสบู่", zh = "踩泡泡", tr = "Baloncuk Patlat", tl = "Bubble" }
 	T["Bundle 1 > 6"] = { vi = "Gói 1 > 6 (Rẻ trước)", ru = "Набор 1 > 6", es = "Paquete 1 > 6", pt = "Pacote 1 > 6", id = "Paket 1 > 6", th = "แพ็ก 1 > 6", zh = "礼包 1 > 6 (由低到高)", tr = "Paket 1 > 6", tl = "Bundle 1 > 6" }
 	T["Bundle 6 > 1"] = { vi = "Gói 6 > 1 (Đắt trước)", ru = "Набор 6 > 1", es = "Paquete 6 > 1", pt = "Pacote 6 > 1", id = "Paket 6 > 1", th = "แพ็ก 6 > 1", zh = "礼包 6 > 1 (由高到低)", tr = "Paket 6 > 1", tl = "Bundle 6 > 1" }
 	T["Buy Dapper Bundles Now"] = { vi = "Mua Gói Dapper Bear Ngay", ru = "Купить наборы Dapper сейчас", es = "Comprar Paquetes Dapper Ya", pt = "Comprar Pacotes Dapper Agora", id = "Beli Paket Dapper Sekarang", th = "ซื้อแพ็ก Dapper Bear ทันที", zh = "立即购买符合条件的 Dapper 礼包", tr = "Dapper Paketlerini Şimdi Al", tl = "Bilhin ang Dapper Bundles Ngayon" }
@@ -2265,10 +2267,10 @@ do (function(T)
 	T["Cycle 3 Planter"] = { vi = "Chu kỳ 3: Chọn Chậu", ru = "Цикл 3: Плантер", es = "Ciclo 3: Maceta", pt = "Ciclo 3: Vaso", id = "Siklus 3: Planter", th = "รอบที่ 3: กระถาง", zh = "循环 3：种植盆", tr = "Döngü 3: Saksı", tl = "Cycle 3: Planter" }
 	T["Cycle 4 Field"] = { vi = "Chu kỳ 4: Chọn Bãi", ru = "Цикл 4: Поле", es = "Ciclo 4: Campo", pt = "Ciclo 4: Campo", id = "Siklus 4: Ladang", th = "รอบที่ 4: ทุ่ง", zh = "循环 4：目标花田", tr = "Döngü 4: Tarla", tl = "Cycle 4: Field" }
 	T["Cycle 4 Planter"] = { vi = "Chu kỳ 4: Chọn Chậu", ru = "Цикл 4: Плантер", es = "Ciclo 4: Maceta", pt = "Ciclo 4: Vaso", id = "Siklus 4: Planter", th = "รอบที่ 4: กระถาง", zh = "循环 4：种植盆", tr = "Döngü 4: Saksı", tl = "Cycle 4: Planter" }
-	T["Cycle 5 Field"] = { vi = "Chu kỳ 5: Chọn Bãi", ru = "Цикл 5: Поле", es = "Ciclo 5: Campo", pt = "Ciclo 5: Campo", id = "Siklus 5: Ladang", th = "รอบที่ 5: ทุ่ง", zh = "循环 5：目标花田", tr = "Döngü 5: Tarla", tl = "Cycle 5: Field" }
-	T["Cycle 5 Planter"] = { vi = "Chu kỳ 5: Chọn Chậu", ru = "Цикл 5: Плантер", es = "Ciclo 5: Maceta", pt = "Ciclo 5: Vaso", id = "Siklus 5: Planter", th = "รอบที่ 5: กระถาง", zh = "循环 5：种植盆", tr = "Döngü 5: Saksı", tl = "Cycle 5: Planter" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Cycle 5 Field"] = { vi = "Chu kỳ 5: Chọn Bãi", ru = "Цикл 5: Поле", es = "Ciclo 5: Campo", pt = "Ciclo 5: Campo", id = "Siklus 5: Ladang", th = "รอบที่ 5: ทุ่ง", zh = "循环 5：目标花田", tr = "Döngü 5: Tarla", tl = "Cycle 5: Field" }
+	T["Cycle 5 Planter"] = { vi = "Chu kỳ 5: Chọn Chậu", ru = "Цикл 5: Плантер", es = "Ciclo 5: Maceta", pt = "Ciclo 5: Vaso", id = "Siklus 5: Planter", th = "รอบที่ 5: กระถาง", zh = "循环 5：种植盆", tr = "Döngü 5: Saksı", tl = "Cycle 5: Planter" }
 	T["Cycle Engine Mode"] = { vi = "Chế độ Bộ điều khiển Chu kỳ", ru = "Режим движка циклов", es = "Modo del Motor de Ciclos", pt = "Modo do Motor de Ciclos", id = "Mode Mesin Siklus", th = "โหมดระบบรอบการปลูก", zh = "种植盆自动化调度模式", tr = "Döngü Motoru Modu", tl = "Cycle Engine Mode" }
 	T["Cycle Harvest At %"] = { vi = "Thu hoạch Chu kỳ ở Mức %", ru = "Собирать цикл при %", es = "Cosechar Ciclo al %", pt = "Colher Ciclo em %", id = "Panen Siklus di %", th = "เก็บเกี่ยวตามรอบที่ %", zh = "循环种植盆成熟收获阈值 %", tr = "Döngü Hasat Yüzdesi", tl = "Ani ng Cycle sa %" }
 	T["Cycles"] = { vi = "Theo Chu kỳ (1-5)", ru = "По циклам (1-5)", es = "Ciclos (1-5)", pt = "Ciclos (1-5)", id = "Siklus (1-5)", th = "ตามรอบ (1-5)", zh = "按循环配置 (1-5)", tr = "Döngüler (1-5)", tl = "Mga Cycle" }
@@ -2337,10 +2339,10 @@ do (function(T)
 	T["Field Pattern"] = { vi = "Mẫu di chuyển trong Bãi", ru = "Паттерн движения на поле", es = "Patrón de Campo", pt = "Padrão no Campo", id = "Pola Gerak Ladang", th = "รูปแบบการเดินในทุ่ง", zh = "花田走位模式", tr = "Tarla Hareket Deseni", tl = "Pattern sa Field" }
 	T["Field Priority Mode"] = { vi = "Thứ tự ưu tiên chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad de Campo", pt = "Prioridade de Campo", id = "Mode Prioritas Ladang", th = "ลำดับการเลือกทุ่งฟาร์ม", zh = "花田选择优先级", tr = "Tarla Öncelik Modu", tl = "Paraan ng Prayoridad ng Field" }
 	T["Field Rotation Interval (min)"] = { vi = "Thời gian đổi bãi (phút)", ru = "Интервал смены поля (мин)", es = "Intervalo de Rotación (min)", pt = "Intervalo de Rotação (min)", id = "Interval Rotasi (menit)", th = "เวลาสลับทุ่ง (นาที)", zh = "花田轮换间隔 (分钟)", tr = "Tarla Değişim Süresi (dk)", tl = "Oras ng Pagpalit (min)" }
-	T["Field Selection Priority"] = { vi = "Thứ tự Ưu tiên Chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad Selección de Campo", pt = "Prioridade de Seleção de Campo", id = "Prioritas Pemilihan Ladang", th = "ลำดับความสำคัญในการเลือกทุ่ง", zh = "花田来源优先顺序", tr = "Tarla Seçim Önceliği", tl = "Prayoridad sa Pagpili ng Field" }
-	T["Fields To Benchmark"] = { vi = "Chọn Các bãi Cần đo tốc độ", ru = "Поля для бенчмарка", es = "Campos para Benchmark", pt = "Campos para Testar", id = "Ladang yang Diuji", th = "เลือกทุ่งสำหรับทดสอบ", zh = "参与基准测试的花田", tr = "Karşılaştırılacak Tarlalar", tl = "Mga Field na I-benchmark" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Field Selection Priority"] = { vi = "Thứ tự Ưu tiên Chọn Bãi", ru = "Приоритет выбора поля", es = "Prioridad Selección de Campo", pt = "Prioridade de Seleção de Campo", id = "Prioritas Pemilihan Ladang", th = "ลำดับความสำคัญในการเลือกทุ่ง", zh = "花田来源优先顺序", tr = "Tarla Seçim Önceliği", tl = "Prayoridad sa Pagpili ng Field" }
+	T["Fields To Benchmark"] = { vi = "Chọn Các bãi Cần đo tốc độ", ru = "Поля для бенчмарка", es = "Campos para Benchmark", pt = "Campos para Testar", id = "Ladang yang Diuji", th = "เลือกทุ่งสำหรับทดสอบ", zh = "参与基准测试的花田", tr = "Karşılaştırılacak Tarlalar", tl = "Mga Field na I-benchmark" }
 	T["File IPC (Same PC)"] = { vi = "File IPC (Chung 1 máy)", ru = "Файл IPC (Один ПК)", es = "Archivo IPC (Mismo PC)", pt = "Arquivo IPC (Mesmo PC)", id = "File IPC (1 PC)", th = "ไฟล์ IPC (เครื่องเดียวกัน)", zh = "本地文件通信 (同机多开)", tr = "Dosya IPC (Aynı PC)", tl = "File IPC (Isang PC)" }
 	T["Filipino"] = { vi = "Tiếng Philippines", ru = "Филиппинский", es = "Filipino", pt = "Filipino", id = "Filipino", th = "ฟิลิปปินส์", zh = "菲律宾语 (Filipino)", tr = "Filipince", tl = "Filipino" }
 	T["Fires PromoCodeEvent for all unredeemed Bee Swarm Simulator promo codes."] = { vi = "Gửi yêu cầu PromoCodeEvent để nhận toàn bộ giftcode BSS chưa nhập.", ru = "Отправляет PromoCodeEvent для всех неактивированных промокодов игры.", es = "Canjea mediante PromoCodeEvent todos los códigos pendientes de BSS.", pt = "Resgata via PromoCodeEvent todos os códigos promocionais ainda não usados.", id = "Mengaktifkan semua kode promo Bee Swarm Simulator yang belum ditukar.", th = "ส่งคำสั่ง PromoCodeEvent เพื่อรับโค้ดของขวัญ BSS ที่ยังไม่เคยใช้ทั้งหมด", zh = "通过官方接口一键兑换所有尚未领取的游戏有效兑换码。", tr = "Kullanılmamış tüm Bee Swarm Simulator promosyon kodlarını kullanır.", tl = "Ginagamit ang PromoCodeEvent para i-redeem ang lahat ng di pa nagagamit na code." }
@@ -2409,10 +2411,10 @@ do (function(T)
 	T["Level Lowest Priority Bee Now"] = { vi = "Nâng cấp Ong ưu tiên ngay", ru = "Прокачать приоритетную пчелу", es = "Subir Nivel de Abeja Prioritaria", pt = "Upar Abelha Prioritária Agora", id = "Naikkan Level Lebah Prioritas", th = "อัปเลเวลผึ้งที่สำคัญที่สุดทันที", zh = "立即喂食升级高优低级蜂", tr = "Öncelikli Arıyı Şimdi Yükselt", tl = "I-level Up ang Prayoridad na Bee" }
 	T["Light"] = { vi = "Sáng", ru = "Светлая", es = "Claro", pt = "Claro", id = "Terang", th = "สว่าง", zh = "明亮模式", tr = "Açık", tl = "Maliwanag" }
 	T["Live A/B Field Benchmark"] = { vi = "Thử nghiệm Đo tốc độ Bãi (A/B)", ru = "Живой A/B тест полей", es = "Benchmark en Vivo de Campos", pt = "Benchmark de Campos ao Vivo", id = "Benchmark Lapangan A/B Langsung", th = "ทดสอบเทียบอัตราฟาร์มแต่ละฟิลด์ (A/B)", zh = "实时 A/B 刷田收益基准测试", tr = "Canlı A/B Alan Karşılaştırması", tl = "Live na A/B Field Benchmark" }
-	T["Live Dashboard"] = { vi = "Bảng Thống Kê Trực Tiếp", ru = "Живая панель статуса", es = "Panel en Vivo", pt = "Painel ao Vivo", id = "Dasbor Langsung", th = "แดชบอร์ดข้อมูลสด", zh = "实时状态仪表盘", tr = "Canlı Kontrol Paneli", tl = "Live na Dashboard" }
-	T["Live Priority Queue & Presets"] = { vi = "Hàng đợi Ưu tiên & Mẫu cài sẵn", ru = "Живая очередь и Пресеты", es = "Cola de Prioridad y Perfiles", pt = "Fila de Prioridade e Perfis", id = "Antrean Prioritas & Preset", th = "คิวลำดับความสำคัญ & พรีเซ็ต", zh = "实时任务优先级队列与预设", tr = "Canlı Öncelik Sırası ve Setler", tl = "Live Queue at mga Preset" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Live Dashboard"] = { vi = "Bảng Thống Kê Trực Tiếp", ru = "Живая панель статуса", es = "Panel en Vivo", pt = "Painel ao Vivo", id = "Dasbor Langsung", th = "แดชบอร์ดข้อมูลสด", zh = "实时状态仪表盘", tr = "Canlı Kontrol Paneli", tl = "Live na Dashboard" }
+	T["Live Priority Queue & Presets"] = { vi = "Hàng đợi Ưu tiên & Mẫu cài sẵn", ru = "Живая очередь и Пресеты", es = "Cola de Prioridad y Perfiles", pt = "Fila de Prioridade e Perfis", id = "Antrean Prioritas & Preset", th = "คิวลำดับความสำคัญ & พรีเซ็ต", zh = "实时任务优先级队列与预设", tr = "Canlı Öncelik Sırası ve Setler", tl = "Live Queue at mga Preset" }
 	T["Load config"] = { vi = "Tải cấu hình", ru = "Загрузить конфиг", es = "Cargar perfil", pt = "Carregar config.", id = "Muat konfigurasi", th = "โหลดตั้งค่า", zh = "加载配置", tr = "Yapılandırmayı yükle", tl = "I-load ang config" }
 	T["Loading boss timers..."] = { vi = "Đang tải thời gian hồi Boss...", ru = "Загрузка таймеров боссов...", es = "Cargando tiempos de jefes...", pt = "Carregando tempos dos chefes...", id = "Memuat timer bos...", th = "กำลังโหลดเวลาเกิดบอส...", zh = "正在加载首领刷新计时...", tr = "Boss süreleri yükleniyor...", tl = "Nilo-load ang mga boss timer..." }
 	T["Local Bridge (127.0.0.1)"] = { vi = "Cầu nối Cục bộ (127.0.0.1)", ru = "Локальный мост (127.0.0.1)", es = "Puente Local (127.0.0.1)", pt = "Ponte Local (127.0.0.1)", id = "Bridge Lokal (127.0.0.1)", th = "Local Bridge (127.0.0.1)", zh = "本地桥接服务 (127.0.0.1)", tr = "Yerel Köprü (127.0.0.1)", tl = "Local Bridge (127.0.0.1)" }
@@ -2481,10 +2483,10 @@ do (function(T)
 	T["Ping Discord User ID"] = { vi = "Tag (Ping) ID Discord", ru = "Упоминать Discord ID (Ping)", es = "Mencionar Discord User ID", pt = "Marcar Discord User ID", id = "Tag ID Pengguna Discord", th = "แท็กแจ้งเตือน Discord ID", zh = "在推送中 @Discord 用户", tr = "Discord Kullanıcı ID Etiketle", tl = "I-ping ang Discord ID" }
 	T["Ping Watchdog Threshold (ms)"] = { vi = "Ngưỡng Cảnh báo Ping Cao (ms)", ru = "Порог пинга Watchdog (мс)", es = "Umbral de Ping (ms)", pt = "Limite de Ping (ms)", id = "Batas Peringatan Ping (ms)", th = "เกณฑ์เตือนปิงสูง (ms)", zh = "高延迟警戒阈值 (毫秒)", tr = "Ping İzleyici Eşiği (ms)", tl = "Ping Watchdog Threshold (ms)" }
 	T["Planter & Nectar Focus"] = { vi = "Ưu tiên Chậu & Nectar", ru = "Плантеры и Нектар", es = "Macetas y Néctar", pt = "Vasos e Néctar", id = "Fokus Planter & Nektar", th = "เน้นกระถางและน้ำหวาน", zh = "种植盆与花蜜优先", tr = "Saksı ve Nektar Odaklı", tl = "Pokus sa Planter at Nectar" }
-	T["Planter Cycles (1-5) & Monthly Rewards"] = { vi = "Chu kỳ Chậu cây (1-5) & Quà Tháng", ru = "Циклы плантеров (1-5) и Награды", es = "Ciclos de Macetas (1-5) y Mensual", pt = "Ciclos de Vasos (1-5) e Mensais", id = "Siklus Planter (1-5) & Hadiah Bulanan", th = "รอบปลูกกระถาง (1-5) & รางวัลรายเดือน", zh = "种植盆循环 (1-5) 与月度组合奖励", tr = "Saksı Döngüleri (1-5) ve Aylık Ödüller", tl = "Planter Cycles (1-5) at Buwanang Gantimpala" }
-	T["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Planter Cycles (1-5) & Monthly Rewards"] = { vi = "Chu kỳ Chậu cây (1-5) & Quà Tháng", ru = "Циклы плантеров (1-5) и Награды", es = "Ciclos de Macetas (1-5) y Mensual", pt = "Ciclos de Vasos (1-5) e Mensais", id = "Siklus Planter (1-5) & Hadiah Bulanan", th = "รอบปลูกกระถาง (1-5) & รางวัลรายเดือน", zh = "种植盆循环 (1-5) 与月度组合奖励", tr = "Saksı Döngüleri (1-5) ve Aylık Ödüller", tl = "Planter Cycles (1-5) at Buwanang Gantimpala" }
+	T["Planter Settings"] = { vi = "Cài đặt Chậu cây", ru = "Настройки плантеров", es = "Ajustes de Macetas", pt = "Config. de Vasos", id = "Pengaturan Planter", th = "ตั้งค่ากระถาง", zh = "种植盆设置", tr = "Saksı Ayarları", tl = "Setting ng Planter" }
 	T["Planter Type"] = { vi = "Loại Chậu cây (Planter)", ru = "Тип плантера", es = "Tipo de Maceta", pt = "Tipo de Vaso", id = "Jenis Planter", th = "ชนิดของกระถาง", zh = "种植盆类型", tr = "Saksı Türü", tl = "Uri ng Planter" }
 	T["Planters"] = { vi = "Chậu cây", ru = "Плантеры", es = "Macetas", pt = "Vasos", id = "Planter", th = "กระถาง", zh = "种植盆", tr = "Saksılar", tl = "Mga Planter" }
 	T["Planters & Nectar Condenser"] = { vi = "Chậu cây & Máy Cô đặc Nectar", ru = "Плантеры и Конденсатор нектара", es = "Macetas y Condensador de Néctar", pt = "Vasos e Condensador de Néctar", id = "Planter & Kondensor Nektar", th = "กระถาง & เครื่องกลั่นน้ำหวาน", zh = "种植盆与花蜜浓缩器", tr = "Saksılar ve Nektar Yoğunlaştırıcı", tl = "Mga Planter at Nectar Condenser" }
@@ -2553,10 +2555,10 @@ do (function(T)
 	T["Refresh Safety Report"] = { vi = "Làm mới Báo cáo An toàn", ru = "Обновить отчёт защиты", es = "Actualizar Informe Seguridad", pt = "Atualizar Relatório Segurança", id = "Segarkan Laporan Keamanan", th = "รีเฟรชรายงานความปลอดภัย", zh = "刷新安全检测状态报告", tr = "Güvenlik Raporunu Yenile", tl = "I-refresh ang Safety Report" }
 	T["Refresh list"] = { vi = "Làm mới danh sách", ru = "Обновить список", es = "Actualizar lista", pt = "Atualizar lista", id = "Segarkan daftar", th = "รีเฟรชรายการ", zh = "刷新列表", tr = "Listeyi yenile", tl = "I-refresh ang list" }
 	T["Regular Mobs & Combat Gear"] = { vi = "Quái thường & Trang bị Đánh nhau", ru = "Обычные мобы и Снаряжение", es = "Mobs Normales y Equipo", pt = "Mobs Comuns e Equipamento", id = "Mob Biasa & Gear Tempur", th = "มอนทั่วไป & อุปกรณ์ต่อสู้", zh = "常规怪物与战斗装备切换", tr = "Normal Canavarlar ve Savaş Ekipmanı", tl = "Mga Regular na Mob at Gamit" }
-	T["Reject Unmatched Offers"] = { vi = "Từ chối Giao dịch Không khớp", ru = "Отклонять лишние офферы", es = "Rechazar Ofertas no Válidas", pt = "Recusar Ofertas Diferentes", id = "Tolak Penawaran Tidak Cocok", th = "ปฏิเสธข้อเสนอที่ไม่ตรงกัน", zh = "自动拒绝不匹配的交易请求", tr = "Eşleşmeyen Teklifleri Reddet", tl = "Tanggihan ang Maling Offer" }
-	T["Remote (Instant)"] = { vi = "Từ xa (Kích hoạt ngay ngầm)", ru = "Удалённо (Мгновенно)", es = "Remoto (Instantáneo)", pt = "Remoto (Instantâneo)", id = "Remote (Instan)", th = "ทางไกล (กดทันทีเบื้องหลัง)", zh = "后台远程 (即时触发)", tr = "Uzaktan (Anında)", tl = "Remote (Agaran)" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Reject Unmatched Offers"] = { vi = "Từ chối Giao dịch Không khớp", ru = "Отклонять лишние офферы", es = "Rechazar Ofertas no Válidas", pt = "Recusar Ofertas Diferentes", id = "Tolak Penawaran Tidak Cocok", th = "ปฏิเสธข้อเสนอที่ไม่ตรงกัน", zh = "自动拒绝不匹配的交易请求", tr = "Eşleşmeyen Teklifleri Reddet", tl = "Tanggihan ang Maling Offer" }
+	T["Remote (Instant)"] = { vi = "Từ xa (Kích hoạt ngay ngầm)", ru = "Удалённо (Мгновенно)", es = "Remoto (Instantáneo)", pt = "Remoto (Instantâneo)", id = "Remote (Instan)", th = "ทางไกล (กดทันทีเบื้องหลัง)", zh = "后台远程 (即时触发)", tr = "Uzaktan (Anında)", tl = "Remote (Agaran)" }
 	T["Remote Activation Method"] = { vi = "Cách Kích hoạt Từ xa / Chạy đến", ru = "Метод активации объектов", es = "Método de Activación Remota", pt = "Método de Ativação Remota", id = "Metode Aktivasi Remote", th = "วิธีเปิดใช้งาน Toy / ตู้ / เควสต์", zh = "功能触发方式 (步行/后台远程)", tr = "Uzaktan Tetikleme Yöntemi", tl = "Paraan ng Remote Activation" }
 	T["Remote Activation Mode"] = { vi = "Chế độ kích hoạt Remote", ru = "Режим активации объектов", es = "Modo de Activación Remota", pt = "Modo de Ativação Remota", id = "Mode Aktivasi Remote", th = "โหมดเปิดใช้งาน Toy/Remote", zh = "远程触发模式", tr = "Uzaktan Tetikleme Modu", tl = "Remote Activation Mode" }
 	T["Renders lightweight 3D markers in Workspace showing your active Saturator/Mark anchor & field center."] = { vi = "Hiển thị điểm đánh dấu 3D siêu nhẹ ngay tại vị trí neo Saturator & tâm bãi đang farm.", ru = "Показывает лёгкие 3D-маркеры активного якоря Saturator/Mark и центра поля.", es = "Muestra marcadores 3D ligeros del ancla Saturator/Mark y centro del campo.", pt = "Mostra marcadores 3D leves da âncora Saturator/Mark e centro do campo.", id = "Menampilkan penanda 3D ringan untuk jangkar Saturator/Mark & pusat ladang.", th = "แสดงจุดมาร์กเกอร์ 3D แบบเบาสำหรับจุดตั้ง Saturator/Mark และกลางทุ่ง", zh = "在游戏世界内渲染轻量级 3D 标记，直观展示当前锚点与花田中心。", tr = "Çalışma alanında aktif Saturator/Mark çapasını ve tarla merkezini 3D gösterir.", tl = "Nagpapakita ng magaan na 3D markers ng aktibong Saturator anchor at gitna ng field." }
@@ -2625,10 +2627,10 @@ do (function(T)
 	T["Session Summary"] = { vi = "Tóm tắt phiên", ru = "Итоги сессии", es = "Resumen de Sesión", pt = "Resumo da Sessão", id = "Ringkasan Sesi", th = "สรุปเซสชัน", zh = "本次会话统计", tr = "Oturum Özeti", tl = "Buod ng Sesyon" }
 	T["Set as autoload"] = { vi = "Đặt tự tải khi mở", ru = "Автозагрузка", es = "Auto-cargar", pt = "Auto-carregar", id = "Muat Otomatis", th = "ตั้งเป็นโหลดอัตโนมัติ", zh = "设为自动加载", tr = "Otomatik yükle yap", tl = "Itakda na autoload" }
 	T["Settings"] = { vi = "Cài đặt", ru = "Настройки", es = "Ajustes", pt = "Configurações", id = "Pengaturan", th = "ตั้งค่า", zh = "设置", tr = "Ayarlar", tl = "Mga Setting" }
-	T["Settings Share Code"] = { vi = "Mã chia sẻ cấu hình", ru = "Код экспорта настроек", es = "Código de Ajustes", pt = "Código de Config.", id = "Kode Bagikan Pengaturan", th = "โค้ดแชร์การตั้งค่า", zh = "配置分享码", tr = "Ayar Paylaşım Kodu", tl = "Code ng Settings" }
-	T["Shareable Settings (Copy & Import)"] = { vi = "Chia sẻ Cài đặt (Sao chép & Nhập)", ru = "Обмен настройками", es = "Compartir Ajustes", pt = "Compartilhar Config.", id = "Bagikan Pengaturan", th = "แชร์การตั้งค่า", zh = "分享配置 (复制与导入)", tr = "Ayarları Paylaş", tl = "Ibahagi ang Settings" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Settings Share Code"] = { vi = "Mã chia sẻ cấu hình", ru = "Код экспорта настроек", es = "Código de Ajustes", pt = "Código de Config.", id = "Kode Bagikan Pengaturan", th = "โค้ดแชร์การตั้งค่า", zh = "配置分享码", tr = "Ayar Paylaşım Kodu", tl = "Code ng Settings" }
+	T["Shareable Settings (Copy & Import)"] = { vi = "Chia sẻ Cài đặt (Sao chép & Nhập)", ru = "Обмен настройками", es = "Compartir Ajustes", pt = "Compartilhar Config.", id = "Bagikan Pengaturan", th = "แชร์การตั้งค่า", zh = "分享配置 (复制与导入)", tr = "Ayarları Paylaş", tl = "Ibahagi ang Settings" }
 	T["Shift Lock"] = { vi = "Khóa góc nhìn (Shift Lock)", ru = "Shift Lock", es = "Shift Lock", pt = "Shift Lock", id = "Shift Lock", th = "Shift Lock", zh = "锁定视角 (Shift Lock)", tr = "Shift Lock", tl = "Shift Lock" }
 	T["Show 3D Field Anchor Overlay"] = { vi = "Hiện Đánh dấu Neo Bãi 3D", ru = "Показать 3D-якорь поля", es = "Mostrar Ancla 3D en Campo", pt = "Mostrar Âncora 3D no Campo", id = "Tampilkan Penanda Jangkar 3D", th = "แสดงจุดมาร์กเกอร์สมอฟิลด์ 3D", zh = "显示 3D 花田锚点与中心高亮", tr = "3D Alan Çapasını Göster", tl = "Ipakita ang 3D Field Anchor" }
 	T["Show Active Quests"] = { vi = "Hiện Nhiệm vụ Đang làm", ru = "Показать активные квесты", es = "Mostrar Misiones Activas", pt = "Mostrar Missões Ativas", id = "Tampilkan Misi Aktif", th = "แสดงเควสต์ที่กำลังทำ", zh = "显示进行中任务", tr = "Aktif Görevleri Göster", tl = "Ipakita ang Aktibong Misyon" }
@@ -2697,10 +2699,10 @@ do (function(T)
 	T["Target Bee"] = { vi = "Ong Mục tiêu Cần quay", ru = "Целевая пчела", es = "Abeja Objetivo", pt = "Abelha Alvo", id = "Lebah Target", th = "ผึ้งเป้าหมาย", zh = "目标指定蜜蜂", tr = "Hedef Arı", tl = "Target na Bee" }
 	T["Target Bee Count"] = { vi = "Số Ong Mục tiêu (Mở Cổng)", ru = "Целевое кол-во пчёл", es = "Cantidad Objetivo de Abejas", pt = "Quantidade Alvo de Abelhas", id = "Target Jumlah Lebah", th = "จำนวนผึ้งเป้าหมาย", zh = "自动扩巢目标蜜蜂总数", tr = "Hedef Arı Sayısı", tl = "Target na Bilang ng Bee" }
 	T["Target Hive Level"] = { vi = "Cấp độ Tổ Mục tiêu", ru = "Целевой уровень улья", es = "Nivel Objetivo de Colmena", pt = "Nível Alvo da Colmeia", id = "Target Level Sarang", th = "เลเวลรังเป้าหมาย", zh = "自动升级目标蜂巢等级", tr = "Hedef Kovan Seviyesi", tl = "Target na Hive Level" }
-	T["Target Moon Amulet Stats"] = { vi = "Chỉ số Bùa Mặt Trăng Cần tìm", ru = "Статы Луны Амулета", es = "Estadísticas Amuleto Lunar", pt = "Atributos Amuleto Lunar", id = "Target Stat Moon Amulet", th = "สเตตัส Moon Amulet เป้าหมาย", zh = "目标月亮护身符属性", tr = "Hedef Ay Muskası Özellikleri", tl = "Target na Moon Amulet Stats" }
-	T["Target Mutation"] = { vi = "Loại Đột biến Mục tiêu", ru = "Целевая мутация", es = "Mutación Objetivo", pt = "Mutação Alvo", id = "Target Mutasi", th = "กลายพันธุ์เป้าหมาย", zh = "目标变异属性", tr = "Hedef Mutasyon", tl = "Target na Mutation" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Target Moon Amulet Stats"] = { vi = "Chỉ số Bùa Mặt Trăng Cần tìm", ru = "Статы Луны Амулета", es = "Estadísticas Amuleto Lunar", pt = "Atributos Amuleto Lunar", id = "Target Stat Moon Amulet", th = "สเตตัส Moon Amulet เป้าหมาย", zh = "目标月亮护身符属性", tr = "Hedef Ay Muskası Özellikleri", tl = "Target na Moon Amulet Stats" }
+	T["Target Mutation"] = { vi = "Loại Đột biến Mục tiêu", ru = "Целевая мутация", es = "Mutación Objetivo", pt = "Mutação Alvo", id = "Target Mutasi", th = "กลายพันธุ์เป้าหมาย", zh = "目标变异属性", tr = "Hedef Mutasyon", tl = "Target na Mutation" }
 	T["Target Player To Follow"] = { vi = "Người chơi Mục tiêu để Đi theo", ru = "Игрок для следования", es = "Jugador a Seguir", pt = "Jogador para Seguir", id = "Target Pemain untuk Diikuti", th = "ผู้เล่นเป้าหมายที่จะเดินตาม", zh = "选择要跟随的目标玩家", tr = "Takip Edilecek Oyuncu", tl = "Susundang Manlalaro" }
 	T["Target Rarities"] = { vi = "Độ hiếm Ong Mục tiêu", ru = "Целевая редкость", es = "Rarezas Objetivo", pt = "Raridades Alvo", id = "Target Kelangkaan", th = "ความหายากเป้าหมาย", zh = "洗蜂目标稀有度", tr = "Hedef Nadirlikler", tl = "Target na Rarity" }
 	T["Target SSA Passives"] = { vi = "Nội tại Sao SSA Cần tìm", ru = "Целевые пассивки SSA", es = "Pasivas SSA Objetivo", pt = "Passivas SSA Alvo", id = "Target Pasif SSA", th = "พาซซีฟ SSA เป้าหมาย", zh = "目标终极星芒被动技能", tr = "Hedef SSA Pasifleri", tl = "Target na SSA Passives" }
@@ -2769,10 +2771,10 @@ do (function(T)
 	T["White Field Mask"] = { vi = "Mặt nạ Bãi Trắng", ru = "Маска для белых полей", es = "Máscara Campo Blanco", pt = "Máscara Campo Branco", id = "Masker Ladang Putih", th = "หน้ากากทุ่งสีขาว", zh = "白色花田专用面具", tr = "Beyaz Tarla Maskesi", tl = "Maskara sa White Field" }
 	T["White Hive Gummy"] = { vi = "Tổ Trắng Gummy", ru = "Белый улей Gummy", es = "Colmena Blanca Gummy", pt = "Colmeia Branca Gummy", id = "Hive Putih Gummy", th = "รังขาว Gummy", zh = "白蜂胶星", tr = "Beyaz Gummy", tl = "White Hive Gummy" }
 	T["White Screen (3D Rendering Off)"] = { vi = "Màn hình Trắng (Tắt Render 3D Tiết kiệm Pin/CPU)", ru = "Белый экран (Откл. 3D рендер)", es = "Pantalla Blanca (Sin 3D)", pt = "Tela Branca (Sem Render 3D)", id = "Layar Putih (Matikan 3D)", th = "หน้าจอขาว (ปิด 3D ลดสเปค)", zh = "白屏极简挂机 (关闭 3D 渲染极度省资源)", tr = "Beyaz Ekran (3D Render Kapalı)", tl = "White Screen (Walang 3D Render)" }
-	T["Whitelist Mob Drops"] = { vi = "Chỉ nhặt Đồ từ Boss/Quái đã chọn", ru = "Белый список дропа боссов", es = "Lista Blanca Botín Mobs/Jefes", pt = "Lista Branca Drops Chefes", id = "Daftar Putih Drop Bos/Mob", th = "เก็บของดรอปเฉพาะจากบอส/มอนที่เลือก", zh = "仅拾取选定首领与怪物的掉落", tr = "İzinli Canavar Ganimetleri", tl = "Whitelist ng Mob Drops" }
-	T["Whitelisted Stickers Only"] = { vi = "Chỉ Sticker trong Danh sách", ru = "Только из белого списка", es = "Solo Lista Blanca", pt = "Apenas Lista Branca", id = "Hanya Daftar Putih", th = "เฉพาะสติกเกอร์ที่กำหนด", zh = "仅消耗白名单贴纸", tr = "Yalnızca Beyaz Liste", tl = "Whitelist Lang" }
 end)(I18N_EXACT) end
 do (function(T)
+	T["Whitelist Mob Drops"] = { vi = "Chỉ nhặt Đồ từ Boss/Quái đã chọn", ru = "Белый список дропа боссов", es = "Lista Blanca Botín Mobs/Jefes", pt = "Lista Branca Drops Chefes", id = "Daftar Putih Drop Bos/Mob", th = "เก็บของดรอปเฉพาะจากบอส/มอนที่เลือก", zh = "仅拾取选定首领与怪物的掉落", tr = "İzinli Canavar Ganimetleri", tl = "Whitelist ng Mob Drops" }
+	T["Whitelisted Stickers Only"] = { vi = "Chỉ Sticker trong Danh sách", ru = "Только из белого списка", es = "Solo Lista Blanca", pt = "Apenas Lista Branca", id = "Hanya Daftar Putih", th = "เฉพาะสติกเกอร์ที่กำหนด", zh = "仅消耗白名单贴纸", tr = "Yalnızca Beyaz Liste", tl = "Whitelist Lang" }
 	T["Wind Shrine"] = { vi = "Đền Thờ Gió (Wind Shrine)", ru = "Святилище ветра (Wind Shrine)", es = "Santuario del Viento", pt = "Santuário do Vento", id = "Kuil Angin (Wind Shrine)", th = "ศาลเจ้าสายลม (Wind Shrine)", zh = "风神祭坛自动捐献", tr = "Rüzgar Tapınağı (Wind Shrine)", tl = "Wind Shrine" }
 	T["Window Transparency"] = { vi = "Độ trong suốt cửa sổ", ru = "Прозрачность окна", es = "Transparencia", pt = "Transparência", id = "Transparansi Jendela", th = "ความโปร่งใสหน้าต่าง", zh = "窗口透明度", tr = "Pencere Şeffaflığı", tl = "Transparency ng Window" }
 	T["Yes"] = { vi = "Có", ru = "Да", es = "Sí", pt = "Sim", id = "Ya", th = "ใช่", zh = "是", tr = "Evet", tl = "Oo" }
@@ -2861,6 +2863,12 @@ do (function(M)
 		{ "CLEAN", "SẠCH (AN TOÀN)" },
 		{ "READY!", "SẴN SÀNG!" },
 		{ "ALIVE", "ĐANG SỐNG" },
+		{ ": Ready", ": Sẵn sàng" },
+		{ ": LIVE", ": ĐANG SỐNG" },
+		{ " ready:", " sẵn sàng:" },
+		{ "Main Carry", "Acc Chính (Carry)" },
+		{ "File IPC (Same PC)", "File IPC (Chung 1 máy)" },
+		{ "In-Game Passive (Cross-Device)", "Trong Game (Khác máy)" },
 		{ "pending", "đang chờ" },
 		{ " session)", " phiên)" },
 		{ "/hr | ", "/giờ | " },
@@ -2934,6 +2942,12 @@ do (function(M)
 		{ "CLEAN", "ЧИСТО" },
 		{ "READY!", "ГОТОВО!" },
 		{ "ALIVE", "ЖИВ" },
+		{ ": Ready", ": Готов" },
+		{ ": LIVE", ": В СЕТИ" },
+		{ " ready:", " готово:" },
+		{ "Main Carry", "Основа (Main Carry)" },
+		{ "File IPC (Same PC)", "Файл IPC (Один ПК)" },
+		{ "In-Game Passive (Cross-Device)", "В игре (Другой ПК)" },
 		{ "pending", "в очереди" },
 		{ " session)", " сессия)" },
 		{ "/hr | ", "/ч | " },
@@ -3003,6 +3017,12 @@ do (function(M)
 		{ "CLEAN", "LIMPIO" },
 		{ "READY!", "¡LISTO!" },
 		{ "ALIVE", "VIVO" },
+		{ ": Ready", ": Listo" },
+		{ ": LIVE", ": ACTIVO" },
+		{ " ready:", " listos:" },
+		{ "Main Carry", "Cuenta Principal" },
+		{ "File IPC (Same PC)", "Archivo IPC (Mismo PC)" },
+		{ "In-Game Passive (Cross-Device)", "En Juego (Otro disp.)" },
 		{ "pending", "pendientes" },
 		{ " session)", " sesión)" },
 		{ "/hr | ", "/hr | " },
@@ -3065,6 +3085,12 @@ do (function(M)
 		{ "CLEAN", "LIMPO" },
 		{ "READY!", "PRONTO!" },
 		{ "ALIVE", "VIVO" },
+		{ ": Ready", ": Pronto" },
+		{ ": LIVE", ": VIVO" },
+		{ " ready:", " prontos:" },
+		{ "Main Carry", "Conta Principal" },
+		{ "File IPC (Same PC)", "Arquivo IPC (Mesmo PC)" },
+		{ "In-Game Passive (Cross-Device)", "No Jogo (Outro PC)" },
 		{ "pending", "pendentes" },
 		{ " session)", " sessão)" },
 		{ "/day", "/dia" },
@@ -3121,6 +3147,12 @@ do (function(M)
 		{ "CLEAN", "BERSIH" },
 		{ "READY!", "SIAP!" },
 		{ "ALIVE", "HIDUP" },
+		{ ": Ready", ": Siap" },
+		{ ": LIVE", ": AKTIF" },
+		{ " ready:", " siap:" },
+		{ "Main Carry", "Akun Utama (Carry)" },
+		{ "File IPC (Same PC)", "File IPC (1 PC)" },
+		{ "In-Game Passive (Cross-Device)", "Pasif In-Game" },
 		{ "pending", "menunggu" },
 		{ " session)", " sesi)" },
 		{ "/hr | ", "/jam | " },
@@ -3182,6 +3214,12 @@ do (function(M)
 		{ "CLEAN", "ปลอดภัย" },
 		{ "READY!", "พร้อมเก็บ!" },
 		{ "ALIVE", "มีชีวิตอยู่" },
+		{ ": Ready", ": พร้อม" },
+		{ ": LIVE", ": เกิดแล้ว" },
+		{ " ready:", " พร้อม:" },
+		{ "Main Carry", "ไอดีหลัก (ตัวแบก)" },
+		{ "File IPC (Same PC)", "ไฟล์ IPC (เครื่องเดียว)" },
+		{ "In-Game Passive (Cross-Device)", "ในเกม (ต่างเครื่อง)" },
 		{ "pending", "รอเก็บ" },
 		{ " session)", " รอบนี้)" },
 		{ "/hr | ", "/ชม. | " },
@@ -3248,6 +3286,12 @@ do (function(M)
 		{ "CLEAN", "安全正常" },
 		{ "READY!", "已成熟!" },
 		{ "ALIVE", "存活" },
+		{ ": Ready", ": 已就绪" },
+		{ ": LIVE", ": 存活中" },
+		{ " ready:", " 个就绪:" },
+		{ "Main Carry", "主号 (主力输出)" },
+		{ "File IPC (Same PC)", "本地文件通信 (同机多开)" },
+		{ "In-Game Passive (Cross-Device)", "游戏内被动同步 (跨设备)" },
 		{ "pending", "待拾取" },
 		{ " session)", " 本轮)" },
 		{ "/hr | ", "/时 | " },
@@ -3314,6 +3358,12 @@ do (function(M)
 		{ "CLEAN", "TEMİZ" },
 		{ "READY!", "HAZIR!" },
 		{ "ALIVE", "CANLI" },
+		{ ": Ready", ": Hazır" },
+		{ ": LIVE", ": CANLI" },
+		{ " ready:", " hazır:" },
+		{ "Main Carry", "Ana Taşıyıcı" },
+		{ "File IPC (Same PC)", "Dosya IPC (Aynı PC)" },
+		{ "In-Game Passive (Cross-Device)", "Oyun İçi Pasif" },
 		{ "pending", "bekliyor" },
 		{ " session)", " oturum)" },
 		{ "/hr | ", "/saat | " },
@@ -3372,6 +3422,12 @@ do (function(M)
 		{ "CLEAN", "MALINIS" },
 		{ "READY!", "HANDA NA!" },
 		{ "ALIVE", "BUHAY" },
+		{ ": Ready", ": Handa" },
+		{ ": LIVE", ": BUHAY" },
+		{ " ready:", " handa:" },
+		{ "Main Carry", "Main Carry" },
+		{ "File IPC (Same PC)", "File IPC (Isang PC)" },
+		{ "In-Game Passive (Cross-Device)", "In-Game Passive" },
 		{ "pending", "nakapila" },
 		{ " session)", " sesyon)" },
 		{ "/day", "/araw" },
