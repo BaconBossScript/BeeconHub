@@ -11350,81 +11350,65 @@ local SaveManager = {} do
 
 
 
+	function SaveManager:SanitizeName(name)
+		if type(name) ~= "string" then
+			return nil
+		end
+		local cleaned = name:gsub("^%s+", ""):gsub("%s+$", "")
+		cleaned = cleaned:gsub("[\\/:*?\"<>|%c]+", "_")
+		cleaned = cleaned:gsub("_+", "_"):gsub("[%.%s]+$", "")
+		if cleaned == "" then
+			return nil
+		end
+		return cleaned
+	end
+
 	function SaveManager:Save(name)
-
-
 		if (not name) then
-
-
 			return false, "no config file is selected"
-
-
 		end
 
+		local cleanName = self:SanitizeName(name)
+		if not cleanName then
+			return false, "invalid config name"
+		end
 
+		self:BuildFolderTree()
 
-
-
-		local fullPath = self.Folder .. "/" .. name .. ".json"
-
-
-
-
-
+		local fullPath = self.Folder .. "/" .. cleanName .. ".json"
 		local data = {
-
-
 			objects = {}
-
-
 		}
 
-
-
-
-
-
-
-
 		for idx, option in next, SaveManager.Options do
-
-
 			if self.Parser[option.Type] and not self.Ignore[idx] then
-
-
 				table.insert(data.objects, self.Parser[option.Type].Save(idx, option))
-
-
 			end
-
-
-		end	
-
-
-
-
-
-		local success, encoded = pcall(httpService.JSONEncode, httpService, data)
-
-
-		if not success then
-
-
-			return false, "failed to encode data"
-
-
 		end
 
+		local success, encoded = pcall(httpService.JSONEncode, httpService, data)
+		if not success then
+			return false, "failed to encode data"
+		end
 
+		local okWrite, writeErr = pcall(writefile, fullPath, encoded)
+		if not okWrite and cleanName:find("[^%z\1-\127]") then
+			local asciiName = cleanName:gsub("[^%w%-%._ ]", "_"):gsub("%s+", "_"):gsub("_+", "_"):gsub("^[_%.]+", ""):gsub("[_%.]+$", "")
+			if asciiName == "" then
+				asciiName = "config"
+			end
+			local asciiPath = self.Folder .. "/" .. asciiName .. ".json"
+			local okAscii, asciiErr = pcall(writefile, asciiPath, encoded)
+			if okAscii then
+				return true, asciiName
+			end
+			writeErr = asciiErr
+		end
+		if not okWrite then
+			return false, "unable to write config file: " .. tostring(writeErr)
+		end
 
-
-
-		writefile(fullPath, encoded)
-
-
-		return true
-
-
+		return true, cleanName
 	end
 
 
@@ -11435,33 +11419,37 @@ local SaveManager = {} do
 
 
 		function SaveManager:Load(name)
-
-
-			if (not name) then
-
-
+			if (not name) or type(name) ~= "string" then
 				return false, "no config file is selected"
-
-
 			end
 
+			local trimmed = name:gsub("^%s+", ""):gsub("%s+$", "")
+			if trimmed == "" then
+				return false, "no config file is selected"
+			end
 
+			local file = self.Folder .. "/" .. trimmed .. ".json"
+			local okEx, exists = pcall(isfile, file)
+			if not okEx or not exists then
+				local cleanName = self:SanitizeName(trimmed)
+				if cleanName then
+					local altFile = self.Folder .. "/" .. cleanName .. ".json"
+					local okAlt, altExists = pcall(isfile, altFile)
+					if okAlt and altExists then
+						file = altFile
+						exists = true
+					end
+				end
+			end
+			if not exists then return false, "Create Config Save File" end
 
+			local okRd, raw = pcall(readfile, file)
+			if not okRd or type(raw) ~= "string" then
+				return false, "unable to read config file"
+			end
 
-
-			local file = self.Folder .. "/" .. name .. ".json"
-
-
-			if not isfile(file) then return false, "Create Config Save File" end
-
-
-
-
-
-			local success, decoded = pcall(httpService.JSONDecode, httpService, readfile(file))
-
-
-			if not success then return false, "decode error" end
+			local success, decoded = pcall(httpService.JSONDecode, httpService, raw)
+			if not success or type(decoded) ~= "table" or type(decoded.objects) ~= "table" then return false, "decode error" end
 
 
 
@@ -11522,125 +11510,53 @@ local SaveManager = {} do
 
 
 	function SaveManager:BuildFolderTree()
-
-
-		local paths = {
-
-
-			self.Folder,
-
-
-			self.Folder .. "/"
-
-
-		}
-
-
-
-
-
-		for i = 1, #paths do
-
-
-			local str = paths[i]
-
-
-			if not isfolder(str) then
-
-
-				makefolder(str)
-
-
+		local folderStr = tostring(self.Folder or "FluentSettings"):gsub("\\", "/"):gsub("^/+", ""):gsub("/+$", "")
+		if folderStr == "" then return end
+		local parts = folderStr:split("/")
+		local cur = ""
+		for i = 1, #parts do
+			local seg = parts[i]
+			if seg ~= "" then
+				cur = (cur == "") and seg or (cur .. "/" .. seg)
+				local okChk, exists = pcall(isfolder, cur)
+				if not okChk or not exists then
+					pcall(makefolder, cur)
+				end
 			end
-
-
 		end
-
-
 	end
 
-
-
-
-
 	function SaveManager:RefreshConfigList()
-
-
-		local list = listfiles(self.Folder .. "/")
-
-
-
-
-
-		local out = {}
-
-
-		for i = 1, #list do
-
-
-			local file = list[i]
-
-
-			if file:sub(-5) == ".json" then
-
-
-				local pos = file:find(".json", 1, true)
-
-
-				local start = pos
-
-
-
-
-
-				local char = file:sub(pos, pos)
-
-
-				while char ~= "/" and char ~= "\\" and char ~= "" do
-
-
-					pos = pos - 1
-
-
-					char = file:sub(pos, pos)
-
-
-				end
-
-
-
-
-
-				if char == "/" or char == "\\" then
-
-
-					local name = file:sub(pos + 1, start - 1)
-
-
-					if name ~= "options" then
-
-
-						table.insert(out, name)
-
-
-					end
-
-
-				end
-
-
-			end
-
-
+		self:BuildFolderTree()
+		local okList, list = pcall(listfiles, self.Folder)
+		if not okList or type(list) ~= "table" then
+			okList, list = pcall(listfiles, self.Folder .. "/")
+		end
+		if not okList or type(list) ~= "table" then
+			return {}
 		end
 
-
-
-
+		local out = {}
+		for i = 1, #list do
+			local file = list[i]
+			if type(file) == "string" and file:sub(-5) == ".json" then
+				local pos = file:find(".json", 1, true)
+				local start = pos
+				local char = file:sub(pos, pos)
+				while char ~= "/" and char ~= "\\" and char ~= "" do
+					pos = pos - 1
+					char = file:sub(pos, pos)
+				end
+				if char == "/" or char == "\\" then
+					local name = file:sub(pos + 1, start - 1)
+					if name ~= "options" then
+						table.insert(out, name)
+					end
+				end
+			end
+		end
 
 		return out
-
-
 	end
 
 
@@ -11666,16 +11582,17 @@ local SaveManager = {} do
 
 
 		function SaveManager:LoadAutoloadConfig()
-
-
-			if isfile(self.Folder .. "/autoload.txt") then
-
-
-				local name = readfile(self.Folder .. "/autoload.txt")
-
-
-
-
+			local autoPath = self.Folder .. "/autoload.txt"
+			local okEx, exists = pcall(isfile, autoPath)
+			if okEx and exists then
+				local okRd, name = pcall(readfile, autoPath)
+				if not okRd or type(name) ~= "string" then
+					return
+				end
+				name = name:gsub("^%s+", ""):gsub("%s+$", "")
+				if name == "" then
+					return
+				end
 
 				local success, err = self:Load(name)
 
@@ -11803,7 +11720,7 @@ local SaveManager = {} do
 
 
 
-				local success, err = self:Save(name)
+				local success, errOrName = self:Save(name)
 
 
 				if not success then
@@ -11818,7 +11735,7 @@ local SaveManager = {} do
 						Content = "Config loader",
 
 
-						SubContent = "Failed to save config: " .. err,
+						SubContent = "Failed to save config: " .. tostring(errOrName),
 
 
 						Duration = 7
@@ -11842,7 +11759,7 @@ local SaveManager = {} do
 					Content = "Config loader",
 
 
-					SubContent = string.format("Created config %q", name),
+					SubContent = string.format("Created config %q", tostring(errOrName or name)),
 
 
 					Duration = 7
@@ -11941,7 +11858,7 @@ local SaveManager = {} do
 
 
 
-			local success, err = self:Save(name)
+			local success, errOrName = self:Save(name)
 
 
 			if not success then
@@ -11956,7 +11873,7 @@ local SaveManager = {} do
 					Content = "Config loader",
 
 
-					SubContent = "Failed to overwrite config: " .. err,
+					SubContent = "Failed to overwrite config: " .. tostring(errOrName),
 
 
 					Duration = 7
@@ -11980,7 +11897,7 @@ local SaveManager = {} do
 				Content = "Config loader",
 
 
-				SubContent = string.format("Overwrote config %q", name),
+				SubContent = string.format("Overwrote config %q", tostring(errOrName or name)),
 
 
 				Duration = 7
@@ -12014,50 +11931,40 @@ local SaveManager = {} do
 
 
 		AutoloadButton = section:AddButton({Title = "Set as autoload", Description = "Current autoload config: none", Callback = function()
-
-
 			local name = SaveManager.Options.SaveManager_ConfigList.Value
-
-
-			writefile(self.Folder .. "/autoload.txt", name)
-
-
+			if type(name) ~= "string" or name:gsub("%s+", "") == "" then
+				return self.Library:Notify({
+					Title = "Interface",
+					Content = "Config loader",
+					SubContent = "No config selected",
+					Duration = 5
+				})
+			end
+			self:BuildFolderTree()
+			local okWr, wrErr = pcall(writefile, self.Folder .. "/autoload.txt", name)
+			if not okWr then
+				return self.Library:Notify({
+					Title = "Interface",
+					Content = "Config loader",
+					SubContent = "Failed to set autoload: " .. tostring(wrErr),
+					Duration = 7
+				})
+			end
 			AutoloadButton:SetDesc("Current autoload config: " .. name)
-
-
 			self.Library:Notify({
-
-
 				Title = "Interface",
-
-
 				Content = "Config loader",
-
-
 				SubContent = string.format("Set %q to auto load", name),
-
-
 				Duration = 7
-
-
 			})
-
-
 		end})
 
-
-
-
-
-		if isfile(self.Folder .. "/autoload.txt") then
-
-
-			local name = readfile(self.Folder .. "/autoload.txt")
-
-
-			AutoloadButton:SetDesc("Current autoload config: " .. name)
-
-
+		local okAuto, autoExists = pcall(isfile, self.Folder .. "/autoload.txt")
+		if okAuto and autoExists then
+			local okName, name = pcall(readfile, self.Folder .. "/autoload.txt")
+			if okName and type(name) == "string" and name ~= "" then
+				AutoloadButton:SetDesc("Current autoload config: " .. name)
+			end
 		end
 
 
@@ -12147,78 +12054,36 @@ local InterfaceManager = {} do
 
 
 	function InterfaceManager:BuildFolderTree()
-
-
-		local paths = {}
-
-
-
-
-
-		local parts = self.Folder:split("/")
-
-
+		local folderStr = tostring(self.Folder or "FluentSettings"):gsub("\\", "/"):gsub("^/+", ""):gsub("/+$", "")
+		if folderStr == "" then return end
+		local parts = folderStr:split("/")
+		local cur = ""
 		for idx = 1, #parts do
-
-
-			paths[#paths + 1] = table.concat(parts, "/", 1, idx)
-
-
-		end
-
-
-
-
-
-		table.insert(paths, self.Folder)
-
-
-		table.insert(paths, self.Folder .. "/")
-
-
-
-
-
-		for i = 1, #paths do
-
-
-			local str = paths[i]
-
-
-			if not isfolder(str) then
-
-
-				makefolder(str)
-
-
+			local seg = parts[idx]
+			if seg ~= "" then
+				cur = (cur == "") and seg or (cur .. "/" .. seg)
+				local okChk, exists = pcall(isfolder, cur)
+				if not okChk or not exists then
+					pcall(makefolder, cur)
+				end
 			end
-
-
 		end
-
-
 	end
-
-
-
-
 
 	function InterfaceManager:SaveSettings()
-
-
-		writefile(self.Folder .. "/options.json", httpService:JSONEncode(InterfaceManager.Settings))
-
-
+		self:BuildFolderTree()
+		local okEnc, encoded = pcall(httpService.JSONEncode, httpService, InterfaceManager.Settings)
+		if okEnc and type(encoded) == "string" then
+			pcall(writefile, self.Folder .. "/options.json", encoded)
+		end
 	end
-
-
-
-
 
 	function InterfaceManager:LoadSettings()
 		local path = self.Folder .. "/options.json"
-		if isfile(path) then
-			local data = readfile(path)
+		local okEx, exists = pcall(isfile, path)
+		if okEx and exists then
+			local okRd, data = pcall(readfile, path)
+			if not okRd or type(data) ~= "string" then return end
 			local success, decoded = false, nil
 			if not RunService:IsStudio() then
 				success, decoded = pcall(httpService.JSONDecode, httpService, data)
